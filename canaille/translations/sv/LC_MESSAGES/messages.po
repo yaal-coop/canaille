@@ -1,0 +1,3484 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 Yaal Coop
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-16 16:16+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: canaille/app/combobox.py:31
+#, python-format
+msgid "Remove %(label)s"
+msgstr ""
+
+#: canaille/app/flask.py:63
+msgid "Your password has expired, please choose a new password."
+msgstr ""
+
+#: canaille/app/flask.py:87
+msgid "No SMTP server has been configured"
+msgstr ""
+
+#: canaille/app/flask.py:250
+#, python-format
+msgid "This request should be sent to %(server_name)s"
+msgstr ""
+
+#: canaille/app/forms.py:30
+msgid "This is not a valid URL"
+msgstr ""
+
+#: canaille/app/forms.py:37 canaille/app/forms.py:38
+msgid "This value is a duplicate"
+msgstr ""
+
+#: canaille/app/forms.py:50
+msgid "Not a valid phone number"
+msgstr ""
+
+#: canaille/app/forms.py:59
+#, python-brace-format
+msgid "Field must be at least {minimum_password_length} characters long."
+msgstr ""
+
+#: canaille/app/forms.py:71
+#, python-brace-format
+msgid "Field cannot be longer than {maximum_password_length} characters."
+msgstr ""
+
+#: canaille/app/forms.py:122
+msgid "This password appears on public compromission databases and is not secure."
+msgstr ""
+
+#: canaille/app/forms.py:242
+msgid "The page number is not valid"
+msgstr ""
+
+#: canaille/app/forms.py:270
+msgid "Not a valid datetime value."
+msgstr ""
+
+#: canaille/app/mails_sending_conditions.py:17
+msgid ""
+"Password compromise investigation failed. Please contact the "
+"administrators."
+msgstr ""
+
+#: canaille/app/mails_sending_conditions.py:39
+msgid ""
+"We are sending an email to your administrator about the failure of the "
+"password compromise investigation. Please update your password as soon as"
+" possible. If this still happens, please contact the administrators."
+msgstr ""
+
+#: canaille/backends/ldap/backend.py:175
+#, python-brace-format
+msgid "Could not connect to the LDAP server '{uri}'"
+msgstr ""
+
+#: canaille/backends/ldap/backend.py:182
+#, python-brace-format
+msgid "LDAP authentication failed with user '{user}'"
+msgstr ""
+
+#: canaille/core/auth.py:55 canaille/core/endpoints/auth/otp.py:100
+msgid "Cannot remember the login you attempted to sign in with."
+msgstr ""
+
+#: canaille/core/auth.py:264
+msgid ""
+"This authentication method is not set up for your account. Please contact"
+" your administrator."
+msgstr ""
+
+#: canaille/core/auth.py:301
+msgid "Too many failed attempts. Please try again later."
+msgstr ""
+
+#: canaille/core/auth.py:319 canaille/core/endpoints/account/__init__.py:847
+#, python-format
+msgid "Connection successful. Welcome %(user)s"
+msgstr ""
+
+#: canaille/core/auth.py:334
+msgid "An error happened during your authentication process. Please try again."
+msgstr ""
+
+#: canaille/core/auth.py:368
+msgid "John Doe"
+msgstr ""
+
+#: canaille/core/auth.py:369 canaille/core/endpoints/forms.py:196
+#: canaille/core/endpoints/forms.py:682
+msgid "jdoe"
+msgstr ""
+
+#: canaille/core/auth.py:370
+msgid "john.doe@example.com"
+msgstr ""
+
+#: canaille/core/auth.py:377
+msgid " or "
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:56 canaille/core/mails.py:17
+#, python-brace-format
+msgid "Test email from {website_name}"
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:128 canaille/core/endpoints/admin.py:141
+#: canaille/core/mails.py:68
+#, python-brace-format
+msgid "Password reset on {website_name}"
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:81 canaille/core/endpoints/admin.py:94
+#: canaille/core/mails.py:102
+#, python-brace-format
+msgid "Password initialization on {website_name}"
+msgstr ""
+
+#: canaille/core/mails.py:135
+#, python-brace-format
+msgid "You have been invited to create an account on {website_name}"
+msgstr ""
+
+#: canaille/core/mails.py:166
+#, python-brace-format
+msgid "Confirm your email address on {website_name}"
+msgstr ""
+
+#: canaille/core/mails.py:197
+#, python-brace-format
+msgid "Continue your registration on {website_name}"
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:311 canaille/core/mails.py:230
+#, python-brace-format
+msgid "Compromised password check failure on {website_name}"
+msgstr ""
+
+#: canaille/core/mails.py:267
+#, python-brace-format
+msgid "One-time passcode authentication on {website_name}"
+msgstr ""
+
+#: canaille/core/mails.py:301
+#, python-brace-format
+msgid "Invitation to join {group_name} on {website_name}"
+msgstr ""
+
+#: canaille/core/validators.py:19
+#, python-brace-format
+msgid "The user name '{user_name}' already exists"
+msgstr ""
+
+#: canaille/core/validators.py:28
+#, python-brace-format
+msgid "The email '{email}' is already used"
+msgstr ""
+
+#: canaille/core/validators.py:35
+#, python-brace-format
+msgid "The group '{group}' already exists"
+msgstr ""
+
+#: canaille/core/validators.py:44
+#, python-brace-format
+msgid "The login '{login}' does not exist"
+msgstr ""
+
+#: canaille/core/validators.py:51
+msgid "The user you are trying to remove does not exist."
+msgstr ""
+
+#: canaille/core/validators.py:57
+#, python-brace-format
+msgid "The user '{user}' has already been removed from the group '{group}'"
+msgstr ""
+
+#: canaille/core/validators.py:67
+#, python-brace-format
+msgid ""
+"The user '{user}' cannot be removed, because the group '{group}' must "
+"have at least one member."
+msgstr ""
+
+#: canaille/core/validators.py:81
+#, python-brace-format
+msgid ""
+"The group '{group}' cannot be removed, because it must have at least one "
+"user left."
+msgstr ""
+
+#: canaille/core/validators.py:90
+msgid "No user found with this email address."
+msgstr ""
+
+#: canaille/core/validators.py:102
+msgid "A user with this email address is already a member of this group."
+msgstr ""
+
+#: canaille/core/validators.py:116
+msgid "This file is not a supported image."
+msgstr ""
+
+#: canaille/core/validators.py:123
+msgid "Invalid security code"
+msgstr ""
+
+#: canaille/core/validators.py:131
+#, python-brace-format
+msgid "The user '{user}' is not a member of this group."
+msgstr ""
+
+#: canaille/core/validators.py:143 canaille/templates/core/group.html:90
+msgid "A group must keep at least one owner."
+msgstr ""
+
+#: canaille/core/validators.py:146
+#, python-brace-format
+msgid "Only administrators can remove '{user}' from the owners."
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:23
+#: canaille/templates/core/partial/users.html:15
+msgid "Email"
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:29 canaille/core/endpoints/forms.py:50
+#: canaille/core/endpoints/forms.py:125 canaille/core/endpoints/forms.py:248
+#: canaille/core/endpoints/forms.py:641 canaille/core/endpoints/forms.py:661
+#: canaille/core/endpoints/forms.py:694 canaille/core/endpoints/forms.py:711
+#: canaille/core/endpoints/forms.py:727
+msgid "jane.doe@example.com"
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:42
+msgid "Sending test mail. Please check the recipient mail box."
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:184
+#, python-brace-format
+msgid "Invitation on {website_name}"
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:226 canaille/core/endpoints/admin.py:268
+#, python-brace-format
+msgid "Email confirmation on {website_name}"
+msgstr ""
+
+#: canaille/core/endpoints/admin.py:349
+#, python-brace-format
+msgid "Passcode authentication on {website_name}"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:47 canaille/core/endpoints/forms.py:122
+#: canaille/templates/core/partial/group-members.html:10
+#: canaille/templates/core/partial/users.html:9
+msgid "Login"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:60
+msgid "Remember me"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:64
+msgid "If unchecked, the session will close when the browser is closed"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:76
+msgid "Security code"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:79
+msgid "Enter the security code displayed above"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:105 canaille/core/endpoints/forms.py:152
+#: canaille/core/endpoints/forms.py:318
+#: canaille/templates/core/account/auth/index.html:70
+#: canaille/templates/core/account/auth/password.html:41
+msgid "Password"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:135 canaille/oidc/endpoints/forms.py:48
+msgid "Code"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:141 canaille/core/endpoints/forms.py:755
+msgid "123456"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:166 canaille/core/endpoints/forms.py:333
+msgid "Password confirmation"
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:401
+#: canaille/core/endpoints/forms.py:169 canaille/core/endpoints/forms.py:336
+msgid "Password and confirmation do not match."
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:190
+msgid "Automatic"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:195
+msgid "Username"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:199 canaille/core/endpoints/forms.py:563
+#: canaille/core/endpoints/forms.py:586 canaille/oidc/endpoints/forms.py:276
+#: canaille/templates/core/account/auth/fido2.html:70
+#: canaille/templates/core/partial/group-members.html:13
+#: canaille/templates/core/partial/groups.html:7
+#: canaille/templates/core/partial/users.html:12
+#: canaille/templates/oidc/partial/client_list.html:6
+msgid "Name"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:201
+msgid "Title"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:203
+msgid "Vice president"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:208
+msgid "Given name"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:210
+msgid "John"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:217
+msgid "Family Name"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:220
+msgid "Doe"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:227
+msgid "Display Name"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:230
+msgid "Johnny"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:238 canaille/core/endpoints/forms.py:717
+#: canaille/templates/core/account/edit.html:197
+msgid "Email addresses"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:245 canaille/core/endpoints/forms.py:708
+msgid ""
+"This email will be used as a recovery address to reset the password if "
+"needed"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:259
+msgid "Phone numbers"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:260
+msgid "555-000-555"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:267
+msgid "Address"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:269
+msgid "132, Foobar Street, Gotham City 12401, XX"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:273
+msgid "Street"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:275
+msgid "132, Foobar Street"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:280
+msgid "Postal Code"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:287
+msgid "Locality"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:289
+msgid "Gotham City"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:294
+msgid "Region"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:296
+msgid "North Pole"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:301
+msgid "Photo"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:314
+#: canaille/templates/core/account/add.html:74
+#: canaille/templates/core/account/edit.html:86
+msgid "Delete the photo"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:345
+msgid "User number"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:347 canaille/core/endpoints/forms.py:353
+msgid "1234"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:351
+msgid "Department"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:357
+msgid "Organization"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:359
+msgid "Cogip LTD."
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:364
+msgid "Website"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:366
+msgid "https://mywebsite.example"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:371
+msgid "Preferred language"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:377 canaille/core/endpoints/forms.py:513
+#: canaille/templates/base.html:113
+#: canaille/templates/core/add_group_members.html:21
+#: canaille/templates/core/groups.html:18
+#: canaille/templates/core/groups.html:36
+#: canaille/templates/core/invite_group_member.html:25
+#: canaille/templates/core/partial/group-members.html:16
+#: canaille/templates/core/partial/users.html:18
+msgid "Groups"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:386 canaille/core/endpoints/forms.py:518
+msgid "users, admins …"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:422
+msgid "Account expiration"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:503 canaille/oidc/endpoints/forms.py:171
+#: canaille/oidc/endpoints/forms.py:226 canaille/templates/macro/table.html:22
+msgid "Search"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:541 canaille/core/endpoints/forms.py:554
+msgid "Jane Doe, jane.doe@example.com …"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:548 canaille/oidc/endpoints/forms.py:166
+msgid "Owners"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:566
+msgid "group"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:570 canaille/core/endpoints/forms.py:596
+#: canaille/templates/core/partial/groups.html:8
+msgid "Description"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:603
+msgid "Only members can be owners."
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:610
+msgid "Members"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:618
+msgid "Add members"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:633 canaille/core/endpoints/forms.py:655
+#: canaille/core/endpoints/forms.py:687
+msgid "Email address"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:648
+msgid "Invite as owner"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:681
+msgid "User name"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:685
+msgid "Username editable by the invitee"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:720
+msgid "New email address"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:734
+#: canaille/templates/core/auth/email.html:42
+#: canaille/templates/core/auth/otp.html:35
+#: canaille/templates/core/auth/setup-otp.html:62
+#: canaille/templates/core/auth/setup-otp.html:95
+#: canaille/templates/core/auth/sms.html:42
+msgid "Verify"
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:735
+msgid "Send a verification email to validate this address."
+msgstr ""
+
+#: canaille/core/endpoints/forms.py:749
+msgid "Passcode"
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:55 canaille/core/endpoints/groups.py:287
+msgid "You are not a member of this group."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:95
+#, python-format
+msgid "The group %(group)s has been successfully created."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:104
+msgid "The group couldn't be created. Please check the form and try again."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:178
+#, python-format
+msgid "The group %(group)s has been successfully edited."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:647
+#: canaille/core/endpoints/account/__init__.py:913
+#: canaille/core/endpoints/account/auth/password.py:55
+#: canaille/core/endpoints/groups.py:188
+msgid "Your changes couldn't be saved. Please check the form and try again."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:230
+#, python-format
+msgid "%(user_name)s has been removed from the group %(group_name)s"
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:251
+#, python-format
+msgid "The group %(group)s has been successfully deleted."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:274
+#, python-format
+msgid "You are no longer an owner of the group %(group)s."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:293
+#, python-format
+msgid "You cannot leave %(group)s because you are its last owner."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:303
+#, python-format
+msgid "You cannot leave %(group)s because you are its last member."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:317
+#, python-format
+msgid "You have left %(group)s."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:335
+#, python-format
+msgid "%(num)d member has been added to the group %(group)s."
+msgid_plural "%(num)d members have been added to the group %(group)s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: canaille/core/endpoints/groups.py:346
+msgid "The members couldn't be added. Please check the form and try again."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:397
+#, python-format
+msgid "An invitation email has been sent to %(email)s."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:470
+#: canaille/core/endpoints/groups.py:416 canaille/core/endpoints/groups.py:427
+#: canaille/core/endpoints/groups.py:450
+msgid "The invitation link that brought you here was invalid."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:421
+msgid "The group you were invited to no longer exists."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:433
+#, python-format
+msgid ""
+"You have been invited to join the group '%(group)s'. Please log in to "
+"accept the invitation."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:442
+msgid "This invitation was not sent to you."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:446
+msgid "The invitation link that brought you here has expired."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:455
+#, python-format
+msgid "You are already a member of %(group)s."
+msgstr ""
+
+#: canaille/core/endpoints/groups.py:477
+#, python-format
+msgid "You have successfully joined %(group)s!"
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:127
+#: canaille/core/endpoints/account/__init__.py:151
+msgid "You will receive soon an email to continue the registration process."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:315
+#: canaille/core/endpoints/account/__init__.py:339
+msgid "The registration link that brought you here was invalid."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:323
+msgid "The registration link that brought you here has expired."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:332
+msgid "Your account has already been created."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:346
+msgid "You are already logged in, you cannot create an account."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:434
+msgid "Your account couldn't be created. Please check the form and try again."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:441
+msgid "Your account has been created successfully."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:455
+#: canaille/core/endpoints/account/__init__.py:478
+msgid "The email confirmation link that brought you here is invalid."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:463
+msgid "The email confirmation link that brought you here has expired."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:485
+msgid "This email address has already been confirmed."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:492
+msgid "This email address is already associated with another account."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:499
+msgid "Your email address has been confirmed."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:523
+msgid "The account couldn't be created. Please check the form and try again."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:534
+msgid "User account creation succeeded."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:625
+msgid "This user cannot edit this field"
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:627
+msgid "This user cannot see this field"
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:677
+#: canaille/core/endpoints/account/__init__.py:925
+msgid "Profile updated successfully."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:684
+msgid "This email couldn't be added. Please check the format and try again."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:707
+msgid ""
+"Sending an email to this email address. Please check your inbox and click"
+" on the verification link it contains"
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:717
+msgid "This email couldn't be removed."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:721
+msgid "This email couldn't be removed. You must keep at least one."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:727
+msgid "The email has been successfully deleted."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:796
+#, python-format
+msgid "The user %(user)s has been successfully deleted"
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:820
+msgid "The account has been locked."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:826
+msgid "The account has been unlocked."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:837
+msgid "Locked users cannot be impersonated."
+msgstr ""
+
+#: canaille/core/endpoints/account/__init__.py:987
+#: canaille/core/endpoints/auth/password.py:320
+msgid "Your password has been updated successfully."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/fido2.py:38
+#: canaille/core/endpoints/account/auth/fido2.py:58
+#: canaille/core/endpoints/account/auth/fido2.py:85
+#: canaille/core/endpoints/account/auth/fido2.py:96
+msgid "Credential not found."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/fido2.py:53
+msgid "Name cannot be empty."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/fido2.py:63
+msgid "The passkey has been renamed."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/fido2.py:74
+msgid "All passkeys have been removed."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/fido2.py:91
+msgid "The passkey has been removed."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/otp.py:61
+msgid "Authenticator application passcode authentication has been reset."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/password.py:69
+msgid "Password updated successfully."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/password.py:98
+msgid ""
+"Sending password initialization link at the user email address. It should"
+" be received within a few minutes."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/password.py:106
+msgid ""
+"Sending password initialization code at the user email address. It should"
+" be received within a few minutes."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/password.py:119
+msgid ""
+"Sending password reset link to the user email address. It should be "
+"received within a few minutes."
+msgstr ""
+
+#: canaille/core/endpoints/account/auth/password.py:127
+msgid ""
+"Sending password reset code to the user email address. It should be "
+"received within a few minutes."
+msgstr ""
+
+#: canaille/core/endpoints/auth/__init__.py:83
+#, python-brace-format
+msgid "You switched to {user_name} session."
+msgstr ""
+
+#: canaille/core/endpoints/auth/__init__.py:109
+#: canaille/core/endpoints/auth/password.py:88
+#: canaille/core/endpoints/auth/password.py:100
+msgid "Login failed. Please check your information."
+msgstr ""
+
+#: canaille/core/endpoints/auth/__init__.py:142
+#, python-brace-format
+msgid "You have been disconnected from {user_name} account."
+msgstr ""
+
+#: canaille/core/endpoints/auth/__init__.py:148
+msgid "This session couldn't be closed. Please try again."
+msgstr ""
+
+#: canaille/core/endpoints/auth/__init__.py:153
+msgid "All sessions have been closed."
+msgstr ""
+
+#: canaille/core/endpoints/auth/email.py:74
+#: canaille/core/endpoints/auth/otp.py:56
+#: canaille/core/endpoints/auth/otp.py:74
+#: canaille/core/endpoints/auth/otp.py:139
+#: canaille/core/endpoints/auth/sms.py:74
+msgid "The passcode you entered is invalid. Please try again."
+msgstr ""
+
+#: canaille/core/endpoints/auth/email.py:107
+msgid "Sending new verification code."
+msgstr ""
+
+#: canaille/core/endpoints/auth/fido.py:33
+msgid "This page has expired. Please reload it."
+msgstr ""
+
+#: canaille/core/endpoints/auth/fido.py:232
+#, python-brace-format
+msgid ""
+"Maximum number of passkeys reached ({max}). Please remove one before "
+"adding another."
+msgstr ""
+
+#: canaille/core/endpoints/auth/fido.py:354
+#: canaille/templates/core/account/auth/fido2.html:81
+msgid "My passkey"
+msgstr ""
+
+#: canaille/core/endpoints/auth/fido.py:363
+msgid "Passkey successfully registered."
+msgstr ""
+
+#: canaille/core/endpoints/auth/otp.py:157
+msgid "Authenticator application correctly configured."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:132
+msgid ""
+"Sending password initialization link at your email address. It should be "
+"received within a few minutes."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:141
+msgid ""
+"Sending password initialization code at your email address. It should be "
+"received within a few minutes."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:172
+#: canaille/core/endpoints/auth/password.py:273
+msgid "This code is invalid or has expired. Please request a new one."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:191
+msgid "Could not send the password reset link."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:193
+msgid "Could not send the password reset code."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:199
+msgid ""
+"Sending password reset link to your email address. You should receive it "
+"within a few minutes."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:204
+msgid ""
+"Sending password reset code to your email address. You should receive it "
+"within a few minutes."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:216
+#, python-format
+msgid ""
+"The user '%(user)s' does not have permissions to update their password. "
+"We cannot send a password reset email."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:252
+#, python-format
+msgid "The user '%(user)s' does not have permissions to update their password. "
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:300
+msgid "The password reset link that brought you here was invalid."
+msgstr ""
+
+#: canaille/core/endpoints/auth/password.py:305
+msgid "The password reset code that brought you here was invalid."
+msgstr ""
+
+#: canaille/core/endpoints/auth/sms.py:107
+msgid "The new verification code has been sent."
+msgstr ""
+
+#: canaille/oidc/utils.py:14
+msgid "Info about yourself, such as your name."
+msgstr ""
+
+#: canaille/oidc/utils.py:16
+msgid "Your e-mail address."
+msgstr ""
+
+#: canaille/oidc/utils.py:17
+msgid "Your postal address."
+msgstr ""
+
+#: canaille/oidc/utils.py:18
+msgid "Your phone number."
+msgstr ""
+
+#: canaille/oidc/utils.py:19
+msgid "Groups you belong to."
+msgstr ""
+
+#: canaille/oidc/utils.py:20
+msgid "Read and edit your account, including your password."
+msgstr ""
+
+#: canaille/oidc/endpoints/clients.py:66
+msgid "A new registration token has been generated."
+msgstr ""
+
+#: canaille/oidc/endpoints/clients.py:77
+msgid "The client has not been added. Please check your information."
+msgstr ""
+
+#: canaille/oidc/endpoints/clients.py:108
+msgid "The client has been created."
+msgstr ""
+
+#: canaille/oidc/endpoints/clients.py:163
+msgid "A new management token has been generated."
+msgstr ""
+
+#: canaille/oidc/endpoints/clients.py:175
+msgid "The client has not been edited. Please check your information."
+msgstr ""
+
+#: canaille/oidc/endpoints/clients.py:231
+msgid "The client has been edited."
+msgstr ""
+
+#: canaille/oidc/endpoints/clients.py:240
+msgid "The client has been deleted."
+msgstr ""
+
+#: canaille/oidc/endpoints/clients.py:258
+msgid "The client secret has been renewed. The new secret does not expire."
+msgstr ""
+
+#: canaille/oidc/endpoints/clients.py:266
+#, python-brace-format
+msgid "A token has been created for the client {client_name}."
+msgstr ""
+
+#: canaille/oidc/endpoints/consents.py:75
+#: canaille/oidc/endpoints/consents.py:113
+msgid "This access couldn't be revoked."
+msgstr ""
+
+#: canaille/oidc/endpoints/consents.py:78
+msgid "This access is already revoked."
+msgstr ""
+
+#: canaille/oidc/endpoints/consents.py:85
+#: canaille/oidc/endpoints/consents.py:128
+msgid "The access has been revoked."
+msgstr ""
+
+#: canaille/oidc/endpoints/consents.py:94
+msgid "This access couldn't be restored."
+msgstr ""
+
+#: canaille/oidc/endpoints/consents.py:97
+msgid "This access hasn't been revoked."
+msgstr ""
+
+#: canaille/oidc/endpoints/consents.py:104
+msgid "The access has been restored."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:69
+msgid "This value is not a valid JSON string."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:75
+msgid "This value is not a valid JWK."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:80
+msgid "Private and symmetric keys are not allowed, as the client keys are public."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:88
+msgid "This URL must not have a fragment"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:95 canaille/oidc/endpoints/forms.py:569
+msgid "None"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:105
+#, python-format
+msgid "%(name)s (group)"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:174
+msgid "Jane Doe, admins …"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:176
+msgid ""
+"The users or groups who own this client. For group owners: the group "
+"owner can edit the client, while group members can use it for "
+"authentication. Leave empty for a global client accessible to all users."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:221
+msgid "Token audiences"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:229
+msgid "Client name …"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:231
+msgid ""
+"The other clients that are intended to use the tokens emitted by this "
+"client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:245
+msgid ""
+"You and the groups you own that own this client. The group members can "
+"use the client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:265
+msgid ""
+"You can only add the groups you own, and remove yourself or the groups "
+"you own."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:272
+msgid "You would not be able to edit this client anymore."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:280
+msgid ""
+"This is the name that will be displayed on the web interface, and notably"
+" on the consent page."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:286
+msgid "Contacts"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:293
+msgid "Those are the email addresses of people responsible for the client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:299
+msgid "URI"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:306
+msgid "URL string of a web page providing information about the client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:312
+msgid "Redirect URIs"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:322
+msgid ""
+"URIs for use in redirect-based flows such as the authorization code and "
+"implicit flows."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:340
+#, python-brace-format
+msgid ""
+"Kind of information that the client can request about users. You can pick"
+" among: {scopes}."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:352
+#, python-brace-format
+msgid "You cannot add the {scopes} scopes."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:365
+msgid "You can only add or remove the clients you can edit."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:374
+#, python-brace-format
+msgid "Clients with owners cannot use the {grant_types} grant types."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:379
+msgid "Secret expiration"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:388
+msgid ""
+"Date after which the client secret cannot be used to authenticate "
+"anymore. Leave this empty so the secret never expires."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:394
+msgid "Post logout redirect URIs"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:404
+msgid "URIs that the client may redirect users to after logging them out."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:412
+msgid "Back-channel logout URI"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:416
+msgid "URI where Canaille sends a logout token when a user session ends."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:421
+msgid "Require the session identifier in logout tokens"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:423
+msgid "Only send logout tokens that identify the session of the user."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:427
+msgid "Grant types"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:440
+msgid "Grant types that the client can use at the token endpoint."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:444
+#: canaille/templates/oidc/token_view.html:70
+msgid "Scope"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:448
+msgid "Kind of information that the client can request about users."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:452
+msgid "Response types"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:457
+msgid "Response types that the client can use at the authorization endpoint."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:462
+msgid "Token endpoint authentication method"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:473
+msgid "Authentication method that the client will use at the token endpoint."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:480
+msgid "Logo URI"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:486
+msgid "An URL for the logo of this client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:490
+msgid "Terms of service URI"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:496
+msgid "URL to the terms of service of the client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:500
+msgid "Policy URI"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:506
+msgid "URL to the privacy policy of the client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:510
+msgid "Software ID"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:514
+msgid ""
+"Unique identifier for this client, that should be stable in time and "
+"common for all identity providers."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:519
+msgid "Software Version"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:522
+msgid "The version of the client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:526
+msgid "JSON Web Keys"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:529
+msgid "The public JSON Web Keys of the client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:533
+msgid "JSON Web Keys URI"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:539
+msgid "The URI that points to the public JSON Web Keys of the client."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:543
+msgid "Token endpoint authentication signing algorithm"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:549
+msgid ""
+"JWS algorithm that must be used for signing the JWT used to authenticate "
+"the client at the token endpoint for the private_key_jwt and "
+"client_secret_jwt authentication methods."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:554
+msgid "Sector identifier URI"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:561
+msgid ""
+"URL using the https scheme to be used in calculating pseudonymous "
+"identifiers by the OP. The URL references a file with a single JSON array"
+" of redirect_uri values."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:566
+msgid "Subject type"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:574
+msgid ""
+"Subject identifier type requested for responses to this client. Valid "
+"types include pairwise and public."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:579
+msgid "Application type"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:584
+msgid ""
+"Kind of the application. Web clients must use https redirect URIs. Native"
+" clients can use custom URI schemes or http loopback URLs."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:589
+msgid "ID Token signed response algorithm"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:596
+msgid ""
+"JWS algorithm required for signing the ID Token issued to this client. "
+"The value 'none' must not be used unless the client uses only response "
+"types that return no ID Token from the authorization endpoint."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:601
+msgid "UserInfo signed response algorithm"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:605
+msgid ""
+"JWS algorithm required for signing UserInfo responses. If specified, the "
+"response will be JWT serialized and signed using JWS. If omitted, the "
+"UserInfo response will return the claims as a UTF-8 encoded JSON object "
+"using the application/json content-type."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:610
+msgid "Default maximum authentication age"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:614
+msgid ""
+"Default maximum authentication age in seconds. Specifies that the end-"
+"user must be actively authenticated if the end-user was authenticated "
+"longer ago than the specified number of seconds. The max_age request "
+"parameter overrides this default value."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:619
+msgid "Require auth_time claim"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:622
+msgid ""
+"Boolean value specifying whether the auth_time claim in the ID Token is "
+"required. It is required when the value is true."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:628
+msgid "Default ACR values"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:635
+msgid ""
+"Default requested Authentication Context Class Reference values. Array of"
+" strings that specifies the default acr values that the OP is being "
+"requested to use for processing requests from this client, with the "
+"values appearing in order of preference."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:643
+msgid "Initiate login URI"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:650
+msgid ""
+"URI using the https scheme that a third party can use to initiate a login"
+" by the RP. The URI must accept requests via both GET and POST."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:655
+msgid "Request object signing algorithm"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:659
+msgid ""
+"JWS algorithm that must be used for signing request objects sent to the "
+"OP. All request objects from this client must be rejected if not signed "
+"with this algorithm. This algorithm must be used both when the request "
+"object is passed by value (using the request parameter) and when it is "
+"passed by reference (using the request_uri parameter)."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:665
+msgid "Request URIs"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:677
+msgid ""
+"Array of request_uri values that are pre-registered by the RP for use at "
+"the OP. These URLs must use the https scheme unless the target request "
+"object is signed in a way that is verifiable by the OP. Servers may cache"
+" the contents of the files referenced by these URIs."
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:683
+msgid "Require signed request object"
+msgstr ""
+
+#: canaille/oidc/endpoints/forms.py:686
+msgid ""
+"Indicates whether authorization request needs to be protected as a "
+"request object and provided through either request or request_uri "
+"parameter."
+msgstr ""
+
+#: canaille/oidc/endpoints/oauth.py:381 canaille/oidc/endpoints/oauth.py:418
+msgid "The user code is invalid or has expired."
+msgstr ""
+
+#: canaille/oidc/endpoints/oauth.py:531 canaille/oidc/endpoints/oauth.py:566
+msgid "You have been disconnected"
+msgstr ""
+
+#: canaille/oidc/endpoints/oauth.py:557
+msgid "You have not been disconnected"
+msgstr ""
+
+#: canaille/oidc/endpoints/tokens.py:51
+msgid "The token has successfully been revoked."
+msgstr ""
+
+#: canaille/templates/base.html:30
+msgid "Authorization interface"
+msgstr ""
+
+#: canaille/templates/base.html:51
+msgid "Network error"
+msgstr ""
+
+#: canaille/templates/base.html:54
+#, python-format
+msgid ""
+"%(website_name)s could not be reached. Are you sure to be connected to "
+"the internet?"
+msgstr ""
+
+#: canaille/templates/base.html:68
+#, python-format
+msgid ""
+"Your Canaille instance is not fully configured and not ready for "
+"production.<br> Have a look at your server logs and at the <a "
+"href=\"%(documentation_url)s\">documentation</a> for more details."
+msgstr ""
+
+#: canaille/templates/base.html:79
+msgid "Skip main menu"
+msgstr ""
+
+#: canaille/templates/base.html:92
+msgid "Profile"
+msgstr ""
+
+#: canaille/templates/base.html:99
+msgid "Consents"
+msgstr ""
+
+#: canaille/templates/base.html:106 canaille/templates/core/users.html:18
+#: canaille/templates/core/users.html:44
+msgid "Users"
+msgstr ""
+
+#: canaille/templates/base.html:119
+msgid "Admin"
+msgstr ""
+
+#: canaille/templates/base.html:130 canaille/templates/base.html:145
+#: canaille/templates/base.html:168 canaille/templates/core/login.html:47
+#: canaille/templates/oidc/logout.html:18
+msgid "Log out"
+msgstr ""
+
+#: canaille/templates/base.html:164 canaille/templates/core/auth/base.html:58
+#: canaille/templates/core/auth/fido-setup.html:46
+#: canaille/templates/core/auth/fido.html:41
+#: canaille/templates/core/auth/setup-otp.html:56
+msgid "Switch account"
+msgstr ""
+
+#: canaille/templates/base.html:175
+#: canaille/templates/core/auth/password.html:34
+msgid "Sign in"
+msgstr ""
+
+#: canaille/templates/base.html:202 canaille/templates/core/about.html:22
+#: canaille/templates/core/about.html:33
+msgid "About Canaille"
+msgstr ""
+
+#: canaille/templates/error.html:29
+msgid "Bad request"
+msgstr ""
+
+#: canaille/templates/error.html:31
+msgid "Unauthorized"
+msgstr ""
+
+#: canaille/templates/error.html:33
+msgid "Page not found"
+msgstr ""
+
+#: canaille/templates/error.html:35
+msgid "Technical problem"
+msgstr ""
+
+#: canaille/templates/error.html:41
+msgid "The request you made is invalid"
+msgstr ""
+
+#: canaille/templates/error.html:43
+msgid "You do not have the authorizations to access this page"
+msgstr ""
+
+#: canaille/templates/error.html:45
+msgid "The page you are looking for does not exist"
+msgstr ""
+
+#: canaille/templates/error.html:47
+msgid "Please contact your administrator"
+msgstr ""
+
+#: canaille/templates/core/about.html:35
+msgid "Free and open-source identity provider."
+msgstr ""
+
+#: canaille/templates/core/about.html:38
+#, python-format
+msgid "Version %(version)s"
+msgstr ""
+
+#: canaille/templates/core/about.html:39
+msgid "Documentation"
+msgstr ""
+
+#: canaille/templates/core/about.html:40
+msgid "Source code"
+msgstr ""
+
+#: canaille/templates/core/add_group_members.html:15
+#: canaille/templates/core/add_group_members.html:37
+#, python-format
+msgid "Add members to %(group_name)s"
+msgstr ""
+
+#: canaille/templates/core/add_group_members.html:25
+#: canaille/templates/core/invite_group_member.html:29
+#: canaille/templates/core/invite_group_member.html:65
+#: canaille/templates/core/invite_group_member.html:101
+msgid "View Group"
+msgstr ""
+
+#: canaille/templates/core/add_group_members.html:29
+#: canaille/templates/core/group.html:124
+msgid "Add Members"
+msgstr ""
+
+#: canaille/templates/core/add_group_members.html:42
+msgid ""
+"The users are added to the group right away. To ask them first, invite "
+"them instead."
+msgstr ""
+
+#: canaille/templates/core/add_group_members.html:56
+#: canaille/templates/core/modals/delete-account.html:32
+#: canaille/templates/core/modals/delete-credential.html:30
+#: canaille/templates/core/modals/delete-group.html:22
+#: canaille/templates/core/modals/impersonate-user.html:20
+#: canaille/templates/core/modals/join-group.html:29
+#: canaille/templates/core/modals/leave-group.html:22
+#: canaille/templates/core/modals/lock-account.html:26
+#: canaille/templates/core/modals/remove-group-member.html:22
+#: canaille/templates/core/modals/reset-fido.html:26
+#: canaille/templates/core/modals/reset-otp.html:26
+#: canaille/templates/core/modals/step-down-group-owner.html:21
+#: canaille/templates/oidc/modals/delete-client.html:20
+#: canaille/templates/oidc/modals/revoke-token.html:20
+msgid "Cancel"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:38
+#: canaille/templates/core/add_group_members.html:59
+#: canaille/templates/core/group.html:37 canaille/templates/core/groups.html:28
+#: canaille/templates/core/invite.html:34 canaille/templates/core/users.html:29
+msgid "Add"
+msgstr ""
+
+#: canaille/templates/core/group.html:24 canaille/templates/core/group.html:46
+msgid "Group creation"
+msgstr ""
+
+#: canaille/templates/core/group.html:26 canaille/templates/core/group.html:48
+msgid "Group edition"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:34
+#: canaille/templates/core/group.html:33 canaille/templates/core/groups.html:24
+#: canaille/templates/core/invite.html:30 canaille/templates/core/users.html:25
+msgid "View"
+msgstr ""
+
+#: canaille/templates/core/group.html:54
+msgid "Create a new group"
+msgstr ""
+
+#: canaille/templates/core/group.html:56
+msgid "Edit information about a group"
+msgstr ""
+
+#: canaille/templates/core/group.html:73
+msgid ""
+"Because group cannot be empty, you will be added to the group. You can "
+"remove you later by editing your profile when you will have added other "
+"members to the group."
+msgstr ""
+
+#: canaille/templates/core/group.html:81
+msgid "Delete group"
+msgstr ""
+
+#: canaille/templates/core/group.html:87 canaille/templates/core/group.html:91
+#: canaille/templates/core/modals/step-down-group-owner.html:9
+msgid "Step down as owner"
+msgstr ""
+
+#: canaille/templates/core/group.html:97
+msgid "Create group"
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:101
+#: canaille/templates/core/account/edit.html:185
+#: canaille/templates/core/account/settings.html:110
+#: canaille/templates/core/group.html:99
+#: canaille/templates/oidc/client_edit.html:140
+msgid "Edit"
+msgstr ""
+
+#: canaille/templates/core/group.html:111
+msgid "Group members"
+msgstr ""
+
+#: canaille/templates/core/group.html:119
+#: canaille/templates/core/invite_group_member.html:33
+msgid "Invite Members"
+msgstr ""
+
+#: canaille/templates/core/invite.html:20
+#: canaille/templates/core/invite.html:112
+msgid "Invite a user"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:43
+#: canaille/templates/core/invite.html:38 canaille/templates/core/users.html:34
+msgid "Invite"
+msgstr ""
+
+#: canaille/templates/core/invite.html:50
+#: canaille/templates/core/invite.html:86
+#: canaille/templates/core/invite_group_member.html:53
+msgid "Invitation link"
+msgstr ""
+
+#: canaille/templates/core/invite.html:52
+#: canaille/templates/core/invite_group_member.html:44
+msgid "Invitation sent"
+msgstr ""
+
+#: canaille/templates/core/invite.html:54
+msgid "Invitation not sent"
+msgstr ""
+
+#: canaille/templates/core/invite.html:62
+msgid ""
+"Here is the invitation link you can provide to the user you want to "
+"invite:"
+msgstr ""
+
+#: canaille/templates/core/invite.html:69
+#, python-format
+msgid "This invitation link has been sent to %(email)s."
+msgstr ""
+
+#: canaille/templates/core/invite.html:70
+msgid ""
+"If you need to provide this link by other ways than email, you can copy "
+"it there:"
+msgstr ""
+
+#: canaille/templates/core/invite.html:77
+#, python-format
+msgid ""
+"This invitation link could not be sent to %(email)s due to technical "
+"issues."
+msgstr ""
+
+#: canaille/templates/core/invite.html:78
+msgid ""
+"However you can copy the link there to provide it by other ways than "
+"email:"
+msgstr ""
+
+#: canaille/templates/core/invite.html:89
+#: canaille/templates/core/invite_group_member.html:56
+#: canaille/templates/oidc/client_add.html:60
+#: canaille/templates/oidc/client_edit.html:62
+#: canaille/templates/oidc/client_edit.html:94
+#: canaille/templates/oidc/client_edit.html:121
+#: canaille/templates/oidc/token_view.html:146
+#: canaille/templates/oidc/token_view.html:157
+msgid "Copy"
+msgstr ""
+
+#: canaille/templates/core/invite.html:96
+#: canaille/templates/core/invite.html:143
+msgid "Create a user"
+msgstr ""
+
+#: canaille/templates/core/invite.html:100
+msgid "Invite another user"
+msgstr ""
+
+#: canaille/templates/core/invite.html:117
+msgid ""
+"After this form is sent, the recipient your indicated will receive an "
+"email containing an account creation link."
+msgstr ""
+
+#: canaille/templates/core/invite.html:146
+msgid "Generate a link"
+msgstr ""
+
+#: canaille/templates/core/invite.html:149
+#: canaille/templates/core/invite_group_member.html:104
+msgid "Send the invitation"
+msgstr ""
+
+#: canaille/templates/core/invite_group_member.html:15
+#: canaille/templates/core/invite_group_member.html:79
+#, python-format
+msgid "Invite members to %(group_name)s"
+msgstr ""
+
+#: canaille/templates/core/invite_group_member.html:49
+msgid ""
+"If you need to provide this link by other ways than email, you can copy "
+"it here:"
+msgstr ""
+
+#: canaille/templates/core/invite_group_member.html:68
+msgid "Invite another member"
+msgstr ""
+
+#: canaille/templates/core/invite_group_member.html:84
+msgid ""
+"After this form is sent, the recipient will receive an email containing a"
+" link to join this group."
+msgstr ""
+
+#: canaille/templates/core/account/add.html:20
+#: canaille/templates/core/account/add.html:53
+#: canaille/templates/core/account/edit.html:26
+#: canaille/templates/core/join.html:16 canaille/templates/core/join.html:36
+msgid "User creation"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:56
+#: canaille/templates/core/join.html:38
+msgid "Create a new user account"
+msgstr ""
+
+#: canaille/templates/core/join.html:44
+msgid ""
+"Before you can create an account, please enter a valid email address. "
+"Then you will receive an email containing a link that will allow you to "
+"finish your registration."
+msgstr ""
+
+#: canaille/templates/core/account/add.html:213
+#: canaille/templates/core/auth/firstlogin-code.html:54
+#: canaille/templates/core/auth/firstlogin.html:58
+#: canaille/templates/core/auth/forgotten-password-code.html:56
+#: canaille/templates/core/auth/forgotten-password.html:58
+#: canaille/templates/core/join.html:64
+msgid "Login page"
+msgstr ""
+
+#: canaille/templates/core/auth/forgotten-password-code.html:18
+#: canaille/templates/core/auth/forgotten-password-code.html:31
+#: canaille/templates/core/auth/forgotten-password.html:18
+#: canaille/templates/core/auth/forgotten-password.html:31
+#: canaille/templates/core/auth/password.html:31
+#: canaille/templates/core/join.html:66
+msgid "Forgotten password"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:216
+#: canaille/templates/core/auth/firstlogin-code.html:56
+#: canaille/templates/core/auth/forgotten-password-code.html:58
+#: canaille/templates/core/join.html:69
+msgid "Submit"
+msgstr ""
+
+#: canaille/templates/core/login.html:24
+msgid "Choose an account"
+msgstr ""
+
+#: canaille/templates/core/login.html:39
+msgid "Logged in"
+msgstr ""
+
+#: canaille/templates/core/login.html:53
+msgid "Remove from account list"
+msgstr ""
+
+#: canaille/templates/core/login.html:78
+msgid "Or"
+msgstr ""
+
+#: canaille/templates/core/login.html:84
+msgid "Use another account"
+msgstr ""
+
+#: canaille/templates/core/auth/forgotten-password-code.html:54
+#: canaille/templates/core/auth/forgotten-password.html:56
+#: canaille/templates/core/login.html:96
+msgid "Create an account"
+msgstr ""
+
+#: canaille/templates/core/login.html:103
+#: canaille/templates/core/mails/registration.txt:5
+#: canaille/templates/oidc/device.html:117
+#: canaille/templates/oidc/form_post.html:13
+msgid "Continue"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:61
+#: canaille/templates/core/account/auth/fido2.html:23
+#: canaille/templates/core/account/auth/index.html:22
+#: canaille/templates/core/account/auth/otp.html:23
+#: canaille/templates/core/account/auth/password.html:25
+#: canaille/templates/core/account/edit.html:41
+#: canaille/templates/core/account/settings.html:34
+#: canaille/templates/core/auth/fido-setup.html:23
+#: canaille/templates/core/auth/setup-otp.html:26
+msgid "Personal information"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:72
+#: canaille/templates/core/account/add.html:82
+#: canaille/templates/core/account/edit.html:84
+#: canaille/templates/core/account/edit.html:94
+msgid "Click to upload a photo"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:170
+#: canaille/templates/core/account/auth/fido2.html:27
+#: canaille/templates/core/account/auth/index.html:26
+#: canaille/templates/core/account/auth/otp.html:27
+#: canaille/templates/core/account/auth/password.html:29
+#: canaille/templates/core/account/edit.html:45
+#: canaille/templates/core/account/settings.html:38
+#: canaille/templates/core/account/settings.html:50
+#: canaille/templates/core/auth/fido-setup.html:27
+#: canaille/templates/core/auth/setup-otp.html:30
+msgid "Account settings"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:197
+msgid "User password is not mandatory"
+msgstr ""
+
+#: canaille/templates/core/account/add.html:201
+msgid ""
+"The user will not be able to authenticate unless the password is set, but"
+" they will be able to ask for a password initialization mail."
+msgstr ""
+
+#: canaille/templates/core/account/add.html:203
+msgid "The user will not be able to authenticate unless the password is set."
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:14
+#: canaille/templates/core/account/auth/index.html:13
+#: canaille/templates/core/account/auth/otp.html:14
+#: canaille/templates/core/account/auth/password.html:16
+#: canaille/templates/core/account/edit.html:28
+#: canaille/templates/core/account/edit.html:58
+#: canaille/templates/core/account/settings.html:25
+msgid "My profile"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:16
+#: canaille/templates/core/account/auth/index.html:15
+#: canaille/templates/core/account/auth/otp.html:16
+#: canaille/templates/core/account/auth/password.html:18
+#: canaille/templates/core/account/edit.html:30
+#: canaille/templates/core/account/edit.html:60
+#: canaille/templates/core/account/settings.html:27
+msgid "User profile edition"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:31
+#: canaille/templates/core/account/auth/index.html:30
+#: canaille/templates/core/account/auth/index.html:61
+#: canaille/templates/core/account/auth/otp.html:31
+#: canaille/templates/core/account/auth/password.html:33
+#: canaille/templates/core/account/edit.html:49
+#: canaille/templates/core/account/settings.html:42
+#: canaille/templates/core/auth/fido-setup.html:31
+#: canaille/templates/core/auth/setup-otp.html:34
+msgid "Authentication"
+msgstr ""
+
+#: canaille/templates/core/account/edit.html:66
+msgid "Edit your personal information"
+msgstr ""
+
+#: canaille/templates/core/account/edit.html:68
+msgid "Edit information about a user"
+msgstr ""
+
+#: canaille/templates/core/account/edit.html:195
+msgid "My email addresses"
+msgstr ""
+
+#: canaille/templates/core/account/edit.html:214
+msgid "Remove this email address"
+msgstr ""
+
+#: canaille/templates/core/account/settings.html:53
+#, python-format
+msgid "Created on %(creation_datetime)s"
+msgstr ""
+
+#: canaille/templates/core/account/settings.html:74
+msgid "Unlock"
+msgstr ""
+
+#: canaille/templates/core/account/settings.html:77
+msgid "This user account is locked"
+msgstr ""
+
+#: canaille/templates/core/account/settings.html:80
+msgid "The user won't be able to connect until their account is unlocked."
+msgstr ""
+
+#: canaille/templates/core/account/settings.html:89
+msgid "Lock the account"
+msgstr ""
+
+#: canaille/templates/core/account/settings.html:96
+msgid "Delete the user"
+msgstr ""
+
+#: canaille/templates/core/account/settings.html:98
+msgid "Delete my account"
+msgstr ""
+
+#: canaille/templates/core/account/settings.html:105
+#: canaille/templates/core/modals/impersonate-user.html:21
+msgid "Impersonate"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:39
+#: canaille/templates/core/account/auth/index.html:88
+msgid "Passkeys"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:48
+#, python-format
+msgid "You have %(count)s passkey configured."
+msgid_plural "You have %(count)s passkeys configured."
+msgstr[0] ""
+msgstr[1] ""
+
+#: canaille/templates/core/account/auth/fido2.html:55
+msgid "Passkeys can be used for authentication."
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:59
+msgid ""
+"As they are unrecoverable in case of loss, it is generally recommended to"
+" register at least one additional backup key."
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:71
+msgid "Registered"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:72
+msgid "Last used"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:73
+#: canaille/templates/core/partial/group-members.html:19
+#: canaille/templates/core/partial/groups.html:10
+msgid "Actions"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:82
+msgid "Rename"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:92
+msgid "Never"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:96
+#: canaille/templates/core/modals/delete-account.html:33
+#: canaille/templates/core/modals/delete-group.html:25
+#: canaille/templates/oidc/modals/delete-client.html:21
+msgid "Delete"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:110
+#: canaille/templates/core/account/auth/fido2.html:115
+msgid "Add another key"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:113
+#, python-format
+msgid "Maximum limit reached (%(max)s)"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:119
+msgid "Remove all keys"
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:126
+msgid ""
+"You have no passkey configured. Click on the following button to register"
+" your passkey."
+msgstr ""
+
+#: canaille/templates/core/account/auth/fido2.html:134
+msgid "Set-up"
+msgstr ""
+
+#: canaille/templates/core/account/auth/index.html:43
+msgid "Configured"
+msgstr ""
+
+#: canaille/templates/core/account/auth/index.html:48
+msgid "Not configured"
+msgstr ""
+
+#: canaille/templates/core/account/auth/index.html:64
+msgid "Manage your authentication methods"
+msgstr ""
+
+#: canaille/templates/core/account/auth/index.html:79
+#: canaille/templates/core/account/auth/otp.html:39
+msgid "Authenticator application"
+msgstr ""
+
+#: canaille/templates/core/account/auth/otp.html:46
+msgid ""
+"You have configured an authenticator application. If you cannot access "
+"this application anymore, you can reset its configuration. After this, "
+"you will be able to set up a new authenticator application configuration."
+msgstr ""
+
+#: canaille/templates/core/account/auth/otp.html:55
+msgid "Reset"
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:47
+msgid ""
+"You can change your password here by typing it once in each field below. "
+"The longer the password, the stronger it is. A good password is a long "
+"password that you will remember, not a complicated password that your use"
+" for all your accounts."
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:67
+#: canaille/templates/core/account/auth/password.html:88
+msgid "Send mail"
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:71
+msgid "This user does not have a password yet"
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:74
+msgid "You can solve this by:"
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:76
+msgid "setting a password using this form;"
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:77
+msgid "sending the user a password initialization mail, by clicking this button;"
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:78
+msgid ""
+"or simply waiting for the user to sign-in a first time, and then receive "
+"a password initialization mail."
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:81
+msgid "The user will not be able to authenticate unless the password is set"
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:91
+#: canaille/templates/core/auth/reset-password.html:33
+#: canaille/templates/core/auth/reset-password.html:41
+#: canaille/templates/core/mails/admin.html:101
+#: canaille/templates/core/mails/reset.html:19
+msgid "Password reset"
+msgstr ""
+
+#: canaille/templates/core/account/auth/password.html:93
+msgid ""
+"If the user has forgotten his password, you can send him a password reset"
+" email by clicking this button."
+msgstr ""
+
+#: canaille/templates/core/auth/base.html:36
+#, python-format
+msgid "Sign in at %(website)s"
+msgstr ""
+
+#: canaille/templates/core/auth/base.html:39
+msgid "Manage your information and your authorizations"
+msgstr ""
+
+#: canaille/templates/core/auth/email.html:16
+msgid "Email verification code."
+msgstr ""
+
+#: canaille/templates/core/auth/email.html:24
+msgid "Check your mailbox"
+msgstr ""
+
+#: canaille/templates/core/auth/email.html:26
+msgid ""
+"If the login you filled exists, an email containing a verification code "
+"has been sent to your mail address. Please fill the code in the following"
+" form to continue."
+msgstr ""
+
+#: canaille/templates/core/auth/email.html:39
+#: canaille/templates/core/auth/sms.html:39
+msgid "Send another code"
+msgstr ""
+
+#: canaille/templates/core/auth/fido-setup.html:37
+#: canaille/templates/core/auth/fido-setup.html:66
+msgid "Passkey registration"
+msgstr ""
+
+#: canaille/templates/core/auth/fido-setup.html:51
+#: canaille/templates/core/auth/fido-setup.html:81
+msgid "Register"
+msgstr ""
+
+#: canaille/templates/core/auth/fido.html:15
+msgid "Passkey authentication"
+msgstr ""
+
+#: canaille/templates/core/auth/fido.html:25
+msgid "Use your passkey"
+msgstr ""
+
+#: canaille/templates/core/auth/fido.html:27
+msgid ""
+"Insert your passkey or use your device biometric authentication, then "
+"press the button below, and finally authenticate with your passkey."
+msgstr ""
+
+#: canaille/templates/core/auth/fido.html:46
+msgid "Authenticate"
+msgstr ""
+
+#: canaille/templates/core/auth/firstlogin-code.html:19
+#: canaille/templates/core/auth/firstlogin-code.html:32
+#: canaille/templates/core/auth/firstlogin.html:27
+msgid "First login"
+msgstr ""
+
+#: canaille/templates/core/auth/firstlogin-code.html:39
+msgid "Please enter the password initialization code you received via email."
+msgstr ""
+
+#: canaille/templates/core/auth/firstlogin.html:35
+msgid ""
+"It seems this is the first time you are logging here. In order to "
+"finalize your account configuration, you need to set a password to your "
+"account. We will send you an email containing a link that will allow you "
+"to set a password. Please click on the \"Send the initialization email\" "
+"button below to send the email."
+msgstr ""
+
+#: canaille/templates/core/auth/firstlogin.html:42
+msgid ""
+"It seems this is the first time you are logging here. In order to "
+"finalize your account configuration, you need to set a password to your "
+"account. We will send you an email containing a code that will allow you "
+"to set a password. Please click on the \"Send the initialization email\" "
+"button below to send the email."
+msgstr ""
+
+#: canaille/templates/core/auth/firstlogin.html:60
+msgid "I already have a code"
+msgstr ""
+
+#: canaille/templates/core/auth/firstlogin.html:62
+msgid "Send the initialization email"
+msgstr ""
+
+#: canaille/templates/core/auth/forgotten-password-code.html:38
+msgid "Please enter the reset password code you received via email."
+msgstr ""
+
+#: canaille/templates/core/auth/forgotten-password.html:38
+msgid ""
+"After this form is sent, if the email address or the login you provided "
+"exists, you will receive an email containing a link or code that will "
+"allow you to reset your password."
+msgstr ""
+
+#: canaille/templates/core/auth/forgotten-password.html:61
+msgid "Send again"
+msgstr ""
+
+#: canaille/templates/core/auth/forgotten-password.html:63
+#: canaille/templates/core/mails/admin.html:46
+msgid "Send"
+msgstr ""
+
+#: canaille/templates/core/auth/otp.html:15
+msgid "One-time passcode authentication."
+msgstr ""
+
+#: canaille/templates/core/auth/otp.html:23
+msgid "Open your authenticator application"
+msgstr ""
+
+#: canaille/templates/core/auth/otp.html:25
+msgid ""
+"Generate a one-time passcode with your authenticator application and fill"
+" it in the form below."
+msgstr ""
+
+#: canaille/templates/core/auth/password.html:11
+msgid "Please enter your password for this account."
+msgstr ""
+
+#: canaille/templates/core/auth/setup-otp.html:40
+msgid "Authenticator application set-up."
+msgstr ""
+
+#: canaille/templates/core/auth/setup-otp.html:79
+msgid "Set up multi-factor authentication."
+msgstr ""
+
+#: canaille/templates/core/auth/sms.html:16
+msgid "SMS verification code."
+msgstr ""
+
+#: canaille/templates/core/auth/sms.html:24
+msgid "Check your messages"
+msgstr ""
+
+#: canaille/templates/core/auth/sms.html:26
+msgid ""
+"If the login you filled exists, a SMS containing a verification code has "
+"been sent to your phone number. Please fill the code in the following "
+"form to continue."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_errors.html:18
+msgid ""
+"Please click the button below first, then touch your passkey when "
+"prompted."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_errors.html:25
+msgid "Failed to parse the passkey options."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_errors.html:32
+msgid "The operation was cancelled or timed out."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_errors.html:39
+msgid "This passkey is already registered."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_errors.html:46
+msgid "Your browser does not support passkeys."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_errors.html:53
+msgid "Security error. Make sure you are using HTTPS."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_errors.html:60
+msgid "An unknown error occurred."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_setup_content.html:12
+msgid "Set up passkey authentication"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_setup_content.html:14
+msgid "Follow these steps to register your passkey:"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_setup_content.html:16
+msgid ""
+"Insert your passkey (YubiKey, USB key, etc.) or prepare your biometric "
+"device (fingerprint, face recognition)."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_setup_content.html:17
+msgid "Optionally, choose a name for the key."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_setup_content.html:18
+msgid "Click the \"Register\" button below."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/fido_setup_content.html:19
+msgid ""
+"Follow your device's prompts: touch your passkey or use your biometric "
+"authentication."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:3
+msgid "Authenticator application configuration"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:5
+#, python-format
+msgid ""
+"You need to install an authenticator application to generate one-time "
+"passcodes for %(website_name)s."
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:6
+msgid ""
+"Then, configure the authenticator application with one of the following "
+"methods:"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:14
+msgid "1 - Automatic configuration"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:17
+msgid ""
+"If the authenticator application is installed on the device that you are "
+"currently using, you can configure it by clicking on this button:"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:24
+msgid "Open authenticator application"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:32
+msgid "2 - QR Code scanning"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:35
+msgid ""
+"If the previous button did not work or if your authenticator application "
+"is installed on another device, please open it and use it to scan the "
+"following qrcode:"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:40
+msgid "Secret token"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:48
+msgid "3 - Secret token"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:51
+msgid ""
+"If your device cannot scan images, you can configure your authenticator "
+"application by manually copying this secret token:"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:60
+msgid "Copy secret"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:70
+msgid "Passcode confirmation"
+msgstr ""
+
+#: canaille/templates/core/auth/partials/otp_setup_content.html:72
+msgid ""
+"Once your authenticator application is correctly configured, you need to "
+"generate a one-time passcode and fill it in the form below."
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:5
+#: canaille/templates/core/mails/admin.html:11
+msgid "Emails"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:16
+#: canaille/templates/oidc/client_add.html:30
+#: canaille/templates/oidc/client_edit.html:32
+#: canaille/templates/oidc/client_list.html:18
+#: canaille/templates/oidc/client_list.html:24
+#: canaille/templates/oidc/client_list.html:38
+#: canaille/templates/oidc/token_list.html:26
+#: canaille/templates/oidc/token_view.html:30
+msgid "Applications"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:20
+#: canaille/templates/oidc/client_add.html:35
+#: canaille/templates/oidc/client_edit.html:37
+#: canaille/templates/oidc/client_list.html:29
+#: canaille/templates/oidc/token_list.html:20
+#: canaille/templates/oidc/token_list.html:30
+#: canaille/templates/oidc/token_list.html:38
+#: canaille/templates/oidc/token_view.html:34
+msgid "Tokens"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:29
+msgid "Mail sending test"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:36
+msgid ""
+"This form will send a dummy email to the address you want. This should be"
+" used for testing mail configuration."
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:54
+msgid "No mail server has been configured. The mail sending test is disabled."
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:65
+msgid "Email preview"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:77
+#: canaille/templates/core/mails/test.html:19
+#: canaille/templates/core/mails/test.txt:1
+msgid "Connectivity test"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:89
+#: canaille/templates/core/mails/firstlogin.html:19
+#: canaille/templates/core/mails/reset.txt:1
+msgid "Password initialization"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:113
+#: canaille/templates/core/mails/email-confirmation.txt:1
+msgid "Email verification"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:125
+msgid "Invitation"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:137
+#: canaille/templates/core/mails/registration.html:19
+#: canaille/templates/core/mails/registration.txt:1
+msgid "Registration"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:150
+#: canaille/templates/core/mails/compromised_password_check_failure.html:19
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:1
+msgid "Compromised password check failure"
+msgstr ""
+
+#: canaille/templates/core/mails/admin.html:163
+msgid "Email one-time passcode"
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:28
+#, python-format
+msgid ""
+"Our services were unable to verify if the %(user_name)s's password is "
+"compromised."
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:31
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:5
+#, python-format
+msgid ""
+"You have to check manually if the new password of the user %(user_name)s "
+"is compromised."
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:32
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:6
+msgid "Follow this steps :"
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:33
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:7
+msgid "1. click on the link above \"Check if password is compromised\"."
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:40
+#: canaille/templates/core/mails/compromised_password_check_failure.html:75
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:13
+msgid "Check if password is compromised"
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:47
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:8
+#, python-format
+msgid ""
+"2. in the page that will open, search the following hashed password in "
+"the page : %(hashed_password)s"
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:48
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:9
+msgid "3. if the password is in the list :"
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:49
+msgid "3.1. open this link and reset user's password."
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:57
+#, python-format
+msgid "Reset %(user_name)s's password"
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.html:64
+#, python-format
+msgid "3.2. send an email to the user to explain the situation : %(user_email)s"
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:3
+#, python-format
+msgid ""
+"Our services were unable to verify if the "
+"%(site_url)s/profile/%(user_name)s/settings's password is compromised."
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:10
+#, python-format
+msgid ""
+"3.1. open this link %(site_url)s/profile/%(user_name)s/settings and reset"
+" user's password."
+msgstr ""
+
+#: canaille/templates/core/mails/compromised_password_check_failure.txt:11
+#, python-format
+msgid "3.2. send an email to the user to explain the situation : %(user_email)s."
+msgstr ""
+
+#: canaille/templates/core/mails/email-confirmation.html:19
+msgid "Email address confirmation"
+msgstr ""
+
+#: canaille/templates/core/mails/email-confirmation.html:27
+#, python-format
+msgid ""
+"You added an email address to your account on %(site_name)s. Please click"
+" on the \"Validate email address\" button below to confirm your email "
+"address."
+msgstr ""
+
+#: canaille/templates/core/mails/email-confirmation.html:39
+msgid "Validate email address"
+msgstr ""
+
+#: canaille/templates/core/mails/email-confirmation.txt:3
+#, python-format
+msgid ""
+"You added an email address to your account on %(site_name)s. Please click"
+" on the link below to confirm your email address."
+msgstr ""
+
+#: canaille/templates/core/mails/email-confirmation.txt:8
+msgid "Verification link"
+msgstr ""
+
+#: canaille/templates/core/mails/email_otp.html:19
+#: canaille/templates/core/mails/email_otp.txt:1
+msgid "One-time passcode authentication"
+msgstr ""
+
+#: canaille/templates/core/mails/email_otp.html:27
+#, python-format
+msgid ""
+"Someone, probably you, asked for a one-time passcode at %(site_name)s. If"
+" you did not ask for this email, please ignore it. If you did, please "
+"enter the one-time passcode below at %(site_name)s to complete your "
+"authentication."
+msgstr ""
+
+#: canaille/templates/core/mails/email_otp.html:30
+msgid "Your one-time passcode"
+msgstr ""
+
+#: canaille/templates/core/mails/email_otp.txt:3
+#, python-format
+msgid ""
+"Please enter the one-time passcode below at %(site_name)s to complete "
+"your authentication."
+msgstr ""
+
+#: canaille/templates/core/mails/email_otp.txt:5
+msgid "One-time passcode"
+msgstr ""
+
+#: canaille/templates/core/mails/firstlogin.html:28
+#: canaille/templates/core/mails/firstlogin.txt:4
+#, python-format
+msgid ""
+"In order to finalize your account configuration at %(site_name)s, we need"
+" to setup your password. Please enter the code below at %(site_name)s."
+msgstr ""
+
+#: canaille/templates/core/mails/firstlogin.html:31
+#: canaille/templates/core/mails/firstlogin.txt:5
+#: canaille/templates/core/mails/reset.html:30
+#: canaille/templates/core/mails/reset.txt:5
+msgid "Your code"
+msgstr ""
+
+#: canaille/templates/core/mails/firstlogin.html:44
+#, python-format
+msgid ""
+"In order to finalize your account configuration at %(site_name)s, we need"
+" to setup your password. Please click on the \"Initialize password\" "
+"button below and follow the instructions."
+msgstr ""
+
+#: canaille/templates/core/mails/firstlogin.html:55
+#: canaille/templates/core/mails/firstlogin.txt:1
+#: canaille/templates/core/mails/firstlogin.txt:9
+#: canaille/templates/core/mails/invitation.txt:5
+#: canaille/templates/core/mails/reset.txt:10
+msgid "Initialize password"
+msgstr ""
+
+#: canaille/templates/core/mails/firstlogin.txt:7
+#: canaille/templates/core/mails/reset.txt:8
+#, python-format
+msgid ""
+"In order to finalize your account configuration at %(site_name)s, we need"
+" to setup your password. Please click on the link below and follow the "
+"instructions."
+msgstr ""
+
+#: canaille/templates/core/mails/group_invitation.html:19
+#: canaille/templates/core/mails/group_invitation.txt:1
+msgid "Group Invitation"
+msgstr ""
+
+#: canaille/templates/core/mails/group_invitation.html:27
+#, python-format
+msgid ""
+"%(inviter_name)s has invited you to join the group \"%(group_name)s\" on "
+"%(site_name)s. To accept this invitation, click on the \"Join Group\" "
+"button below."
+msgstr ""
+
+#: canaille/templates/core/mails/group_invitation.html:31
+#: canaille/templates/core/mails/group_invitation.txt:5
+msgid "You will be an owner of this group, and you will be able to manage it."
+msgstr ""
+
+#: canaille/templates/core/mails/group_invitation.html:41
+#: canaille/templates/core/mails/group_invitation.txt:10
+msgid "Join Group"
+msgstr ""
+
+#: canaille/templates/core/mails/group_invitation.txt:3
+#, python-format
+msgid ""
+"%(inviter_name)s has invited you to join the group \"%(group_name)s\" on "
+"%(site_name)s."
+msgstr ""
+
+#: canaille/templates/core/mails/group_invitation.txt:8
+msgid "To accept this invitation, click on the link below:"
+msgstr ""
+
+#: canaille/templates/core/mails/invitation.html:19
+#: canaille/templates/core/mails/invitation.txt:1
+msgid "Account creation"
+msgstr ""
+
+#: canaille/templates/core/mails/invitation.html:27
+#, python-format
+msgid ""
+"You have been invited to create an account at %(site_name)s. To proceed "
+"you can click on the \"Create my account\" button below and follow the "
+"instructions."
+msgstr ""
+
+#: canaille/templates/core/mails/invitation.html:38
+msgid "Create my account"
+msgstr ""
+
+#: canaille/templates/core/mails/invitation.txt:3
+#, python-format
+msgid ""
+"You have been invited to create an account at %(site_name)s. To proceed "
+"you can click on the link below and follow the instructions."
+msgstr ""
+
+#: canaille/templates/core/mails/registration.html:27
+#, python-format
+msgid ""
+"You've started the registration process at %(site_name)s. To proceed you "
+"can click on the \"Continue account creation\" button below and follow "
+"the instructions."
+msgstr ""
+
+#: canaille/templates/core/mails/registration.html:38
+msgid "Continue account creation"
+msgstr ""
+
+#: canaille/templates/core/mails/registration.txt:3
+#, python-format
+msgid ""
+"You've started the registration process at %(site_name)s. To proceed you "
+"can click on the link below and follow the instructions."
+msgstr ""
+
+#: canaille/templates/core/mails/reset.html:27
+#: canaille/templates/core/mails/reset.txt:4
+#, python-format
+msgid ""
+"Someone, probably you, asked for a password reinitialization at "
+"%(site_name)s. If you did not ask for this email, please ignore it. If "
+"you need to reset your password, please enter the code below at "
+"%(site_name)s."
+msgstr ""
+
+#: canaille/templates/core/mails/reset.html:43
+#, python-format
+msgid ""
+"Someone, probably you, asked for a password reinitialization link at "
+"%(site_name)s. If you did not ask for this email, please ignore it. If "
+"you need to reset your password, please click on the \"Reset password\" "
+"button below and follow the instructions."
+msgstr ""
+
+#: canaille/templates/core/mails/reset.html:54
+msgid "Reset password"
+msgstr ""
+
+#: canaille/templates/core/mails/test.html:27
+#: canaille/templates/core/mails/test.txt:3
+#, python-format
+msgid ""
+"This email is a test to check that you receive communications from "
+"%(site_name)s."
+msgstr ""
+
+#: canaille/templates/core/modals/delete-account.html:9
+msgid "Account deletion"
+msgstr ""
+
+#: canaille/templates/core/modals/delete-account.html:14
+#, python-format
+msgid ""
+"Are you sure you want to delete the account of %(user_name)s? This action"
+" is unrevokable and all the data about this user will be removed."
+msgstr ""
+
+#: canaille/templates/core/modals/delete-account.html:18
+msgid ""
+"Are you sure you want to delete your account? This action is unrevokable "
+"and all your data will be removed forever."
+msgstr ""
+
+#: canaille/templates/core/modals/delete-account.html:24
+msgid "The groups whose only member is this account will be deleted."
+msgstr ""
+
+#: canaille/templates/core/modals/delete-account.html:26
+msgid "The clients owned only by this account or by these groups will be deleted."
+msgstr ""
+
+#: canaille/templates/core/modals/delete-credential.html:10
+msgid "Delete passkey"
+msgstr ""
+
+#: canaille/templates/core/modals/delete-credential.html:15
+#, python-format
+msgid "Are you sure you want to delete the passkey \"%(name)s\"?"
+msgstr ""
+
+#: canaille/templates/core/modals/delete-credential.html:19
+msgid "Are you sure you want to delete this passkey?"
+msgstr ""
+
+#: canaille/templates/core/modals/delete-credential.html:25
+msgid "This action cannot be undone."
+msgstr ""
+
+#: canaille/templates/core/modals/delete-credential.html:32
+#: canaille/templates/core/modals/reset-fido.html:28
+#: canaille/templates/core/modals/reset-otp.html:28
+msgid "Confirm"
+msgstr ""
+
+#: canaille/templates/core/modals/delete-group.html:9
+msgid "Group deletion"
+msgstr ""
+
+#: canaille/templates/core/modals/delete-group.html:13
+#, python-format
+msgid ""
+"Are you sure you want to delete the group \"%(group_name)s\"? This action"
+" is unrevokable and all the data about this group will be removed."
+msgstr ""
+
+#: canaille/templates/core/modals/impersonate-user.html:9
+msgid "Account impersonation"
+msgstr ""
+
+#: canaille/templates/core/modals/impersonate-user.html:13
+#, python-format
+msgid ""
+"Are you sure you want to open a session as %(user_name)s? Every action "
+"you will perform will be attributed to them. Log out to get back to your "
+"own session."
+msgstr ""
+
+#: canaille/templates/core/modals/join-group.html:9
+msgid "Join group"
+msgstr ""
+
+#: canaille/templates/core/modals/join-group.html:14
+#, python-format
+msgid ""
+"You have been invited to join the group \"%(group_name)s\" as an owner. "
+"You will be able to manage it. Do you want to join it?"
+msgstr ""
+
+#: canaille/templates/core/modals/join-group.html:19
+#, python-format
+msgid ""
+"You have been invited to join the group \"%(group_name)s\". Do you want "
+"to join it?"
+msgstr ""
+
+#: canaille/templates/core/modals/join-group.html:32
+msgid "Join"
+msgstr ""
+
+#: canaille/templates/core/modals/leave-group.html:9
+msgid "Leave group"
+msgstr ""
+
+#: canaille/templates/core/modals/leave-group.html:13
+#, python-format
+msgid ""
+"Are you sure you want to leave the group \"%(group_name)s\"? You will no "
+"longer have access to this group unless you are invited again."
+msgstr ""
+
+#: canaille/templates/core/modals/leave-group.html:25
+#: canaille/templates/core/partial/groups.html:40
+msgid "Leave"
+msgstr ""
+
+#: canaille/templates/core/modals/lock-account.html:9
+msgid "Account locking"
+msgstr ""
+
+#: canaille/templates/core/modals/lock-account.html:14
+#, python-format
+msgid ""
+"Are you sure you want to lock the account of %(user_name)s ? The user "
+"won't be able to login until their account is unlocked."
+msgstr ""
+
+#: canaille/templates/core/modals/lock-account.html:18
+msgid ""
+"Are you sure you want to lock your account? You won't be able to login "
+"until your account is unlocked."
+msgstr ""
+
+#: canaille/templates/core/modals/lock-account.html:27
+msgid "Lock"
+msgstr ""
+
+#: canaille/templates/core/modals/remove-group-member.html:10
+msgid "Group member deletion"
+msgstr ""
+
+#: canaille/templates/core/modals/remove-group-member.html:14
+#, python-format
+msgid ""
+"Are you sure you want to remove %(user_name)s from the group "
+"\"%(group_name)s\"?"
+msgstr ""
+
+#: canaille/templates/core/modals/remove-group-member.html:25
+#: canaille/templates/core/partial/group-members.html:76
+#: canaille/templates/core/partial/group-members.html:81
+msgid "Remove"
+msgstr ""
+
+#: canaille/templates/core/modals/reset-fido.html:9
+msgid "Passkey reset"
+msgstr ""
+
+#: canaille/templates/core/modals/reset-fido.html:14
+#, python-format
+msgid "Are you sure you want to remove the passkey for %(user_name)s?"
+msgstr ""
+
+#: canaille/templates/core/modals/reset-fido.html:18
+msgid "Are you sure you want to remove your passkey?"
+msgstr ""
+
+#: canaille/templates/core/modals/reset-otp.html:9
+msgid "One-time passcode authentication reset"
+msgstr ""
+
+#: canaille/templates/core/modals/reset-otp.html:14
+#, python-format
+msgid ""
+"Are you sure you want to reset the authenticator application "
+"configuration for %(user_name)s?"
+msgstr ""
+
+#: canaille/templates/core/modals/reset-otp.html:18
+msgid ""
+"Are you sure you want to reset your authenticator application "
+"configuration?"
+msgstr ""
+
+#: canaille/templates/core/modals/step-down-group-owner.html:13
+#, python-format
+msgid ""
+"Are you sure you want to stop being an owner of the group "
+"\"%(group_name)s\"? Only an administrator or another owner can make you "
+"an owner again."
+msgstr ""
+
+#: canaille/templates/core/modals/step-down-group-owner.html:24
+msgid "Step down"
+msgstr ""
+
+#: canaille/templates/core/partial/captcha_field.html:31
+msgid "Listen to the audio security code"
+msgstr ""
+
+#: canaille/templates/core/partial/captcha_field.html:35
+msgid "Refresh the security code"
+msgstr ""
+
+#: canaille/templates/core/partial/group-members.html:30
+#: canaille/templates/core/partial/users.html:29
+msgid "This account is locked"
+msgstr ""
+
+#: canaille/templates/core/partial/group-members.html:49
+msgid "Group owner"
+msgstr ""
+
+#: canaille/templates/core/partial/group-members.html:80
+msgid "Groups must have at least one member"
+msgstr ""
+
+#: canaille/templates/core/partial/group-members.html:96
+#: canaille/templates/core/partial/groups.html:54
+#: canaille/templates/core/partial/users.html:81
+#: canaille/templates/oidc/partial/client_list.html:51
+#: canaille/templates/oidc/partial/token_list.html:45
+msgid "No item matches your request"
+msgstr ""
+
+#: canaille/templates/core/partial/group-members.html:98
+#: canaille/templates/core/partial/groups.html:56
+#: canaille/templates/core/partial/users.html:83
+#: canaille/templates/oidc/partial/client_list.html:53
+#: canaille/templates/oidc/partial/token_list.html:47
+msgid "Maybe try with different criteria?"
+msgstr ""
+
+#: canaille/templates/core/partial/group-members.html:101
+#: canaille/templates/core/partial/groups.html:59
+#: canaille/templates/core/partial/users.html:86
+#: canaille/templates/oidc/partial/client_list.html:56
+#: canaille/templates/oidc/partial/token_list.html:50
+#: canaille/templates/oidc/trusted_list.html:120
+msgid "There is nothing here"
+msgstr ""
+
+#: canaille/templates/core/partial/groups.html:9
+msgid "Number of members"
+msgstr ""
+
+#: canaille/templates/core/sms/sms_otp.txt:1
+#, python-format
+msgid "Here is the one-time passcode you requested for %(website_name)s: %(otp)s"
+msgstr ""
+
+#: canaille/templates/macro/form.html:89 canaille/templates/macro/form.html:90
+msgid "Toggle password visibility"
+msgstr ""
+
+#: canaille/templates/macro/form.html:99 canaille/templates/macro/form.html:213
+#: canaille/templates/oidc/client_edit.html:102
+msgid "This field is not editable"
+msgstr ""
+
+#: canaille/templates/macro/form.html:103
+msgid "This field is required"
+msgstr ""
+
+#: canaille/templates/macro/form.html:122
+msgid "Remove this field"
+msgstr ""
+
+#: canaille/templates/macro/form.html:127
+msgid "Add another field"
+msgstr ""
+
+#: canaille/templates/macro/form.html:152
+msgid "Password strength"
+msgstr ""
+
+#: canaille/templates/macro/table.html:11
+msgid "Search…"
+msgstr ""
+
+#: canaille/templates/macro/table.html:62
+msgid "Page"
+msgstr ""
+
+#: canaille/templates/macro/table.html:109
+#, python-format
+msgid "%(nb_items_formatted)s item"
+msgid_plural "%(nb_items_formatted)s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: canaille/templates/oidc/auth.html:37
+#, python-format
+msgid "Re-authenticate for %(client)s"
+msgstr ""
+
+#: canaille/templates/oidc/auth.html:39
+#, python-format
+msgid "Sign in to %(client)s"
+msgstr ""
+
+#: canaille/templates/oidc/auth.html:54
+#, python-format
+msgid ""
+"The application %(client_name)s requires that you sign in to your "
+"%(website_name)s account."
+msgstr ""
+
+#: canaille/templates/oidc/auth.html:64
+#, python-format
+msgid ""
+"You are already logged in, but %(client_name)s is requesting identity "
+"confirmation."
+msgstr ""
+
+#: canaille/templates/oidc/auth.html:80
+msgid "Privacy policy"
+msgstr ""
+
+#: canaille/templates/oidc/auth.html:88
+#: canaille/templates/oidc/authorize.html:74
+#: canaille/templates/oidc/consent_list.html:107
+#: canaille/templates/oidc/trusted_list.html:105
+msgid "Terms of service"
+msgstr ""
+
+#: canaille/templates/oidc/authorize.html:29
+#, python-format
+msgid "The application %(name)s is requesting access to:"
+msgstr ""
+
+#: canaille/templates/oidc/authorize.html:34
+#, python-format
+msgid "The application %(application_name)s does not allow user authentication."
+msgstr ""
+
+#: canaille/templates/oidc/authorize.html:39
+#: canaille/templates/oidc/authorize.html:81
+#: canaille/templates/oidc/device.html:89
+#, python-format
+msgid "You are logged in as %(name)s"
+msgstr ""
+
+#: canaille/templates/oidc/authorize.html:61
+#, python-format
+msgid "Read %(application_name)s's privacy policy :"
+msgstr ""
+
+#: canaille/templates/oidc/authorize.html:65
+#: canaille/templates/oidc/consent_list.html:99
+#: canaille/templates/oidc/trusted_list.html:97
+msgid "Policy"
+msgstr ""
+
+#: canaille/templates/oidc/authorize.html:70
+#, python-format
+msgid "Read %(application_name)s's terms of service :"
+msgstr ""
+
+#: canaille/templates/oidc/authorize.html:88
+#: canaille/templates/oidc/device.html:97
+msgid "Deny"
+msgstr ""
+
+#: canaille/templates/oidc/authorize.html:91
+msgid "Switch user"
+msgstr ""
+
+#: canaille/templates/oidc/authorize.html:94
+#: canaille/templates/oidc/device.html:100
+msgid "Accept"
+msgstr ""
+
+#: canaille/templates/oidc/client_add.html:20
+#: canaille/templates/oidc/client_add.html:70
+#: canaille/templates/oidc/client_list.html:45
+msgid "Add an application"
+msgstr ""
+
+#: canaille/templates/oidc/client_add.html:45
+msgid "Registration token"
+msgstr ""
+
+#: canaille/templates/oidc/client_add.html:48
+msgid ""
+"This token can be used to register a new application through the OAuth "
+"2.0 Dynamic Client Registration Protocol."
+msgstr ""
+
+#: canaille/templates/oidc/client_add.html:49
+#: canaille/templates/oidc/client_edit.html:51
+msgid "Read more…"
+msgstr ""
+
+#: canaille/templates/oidc/client_add.html:56
+#: canaille/templates/oidc/client_edit.html:58
+#: canaille/templates/oidc/client_edit.html:117
+msgid "Renew"
+msgstr ""
+
+#: canaille/templates/oidc/client_add.html:77
+msgid "Create"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:22
+#: canaille/templates/oidc/client_edit.html:71
+msgid "Edit an application"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:47
+msgid "Management token"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:50
+msgid ""
+"This token can be used to edit the application details through the OAuth "
+"2.0 Dynamic Client Registration Management Protocol."
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:73
+msgid ""
+"The domain of this application is trusted and thus it bypasses user "
+"consent"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:75
+msgid "Trusted"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:79
+msgid "This application cannot authenticate anymore until its secret is renewed"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:81
+msgid "Expired secret"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:89
+msgid "ID"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:99
+msgid "Issued at"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:112
+msgid "Secret"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:133
+msgid "New access token"
+msgstr ""
+
+#: canaille/templates/oidc/client_edit.html:137
+msgid "Delete the client"
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:25
+#: canaille/templates/oidc/consent_list.html:31
+#: canaille/templates/oidc/consent_list.html:45
+#: canaille/templates/oidc/trusted_list.html:27
+#: canaille/templates/oidc/trusted_list.html:33
+msgid "My consents"
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:36
+#: canaille/templates/oidc/trusted_list.html:38
+#: canaille/templates/oidc/trusted_list.html:47
+msgid "Pre-authorized applications"
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:48
+msgid "Consult and revoke the authorization you gave to websites."
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:66
+msgid "From:"
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:69
+msgid "Revoked:"
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:74
+msgid "Had access to:"
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:76
+#: canaille/templates/oidc/trusted_list.html:75
+msgid "Has access to:"
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:114
+msgid "Restore access"
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:119
+#: canaille/templates/oidc/trusted_list.html:111
+msgid "Revoke access"
+msgstr ""
+
+#: canaille/templates/oidc/consent_list.html:129
+msgid "You did not authorize applications yet."
+msgstr ""
+
+#: canaille/templates/oidc/device.html:33
+msgid "Device authorized"
+msgstr ""
+
+#: canaille/templates/oidc/device.html:37
+#, python-format
+msgid "You may now go back to %(name)s on your device."
+msgstr ""
+
+#: canaille/templates/oidc/device.html:43
+msgid "Device authorization denied"
+msgstr ""
+
+#: canaille/templates/oidc/device.html:47
+msgid "The authorization request has been denied. You may close this page."
+msgstr ""
+
+#: canaille/templates/oidc/device.html:58
+#, python-format
+msgid "The device %(name)s is requesting access to:"
+msgstr ""
+
+#: canaille/templates/oidc/device.html:84
+msgid "Make sure this code matches the one displayed on your device."
+msgstr ""
+
+#: canaille/templates/oidc/device.html:110
+msgid "Authorize a device"
+msgstr ""
+
+#: canaille/templates/oidc/device.html:112
+msgid "Enter the code displayed on your device to authorize it."
+msgstr ""
+
+#: canaille/templates/oidc/form_post.html:12
+msgid "You are being redirected to the application."
+msgstr ""
+
+#: canaille/templates/oidc/form_post.html:20
+msgid "Redirecting"
+msgstr ""
+
+#: canaille/templates/oidc/logout.html:19
+msgid "Do you want to log out?"
+msgstr ""
+
+#: canaille/templates/oidc/logout.html:23
+#, python-format
+msgid "You are currently logged in as %(username)s."
+msgstr ""
+
+#: canaille/templates/oidc/logout.html:25
+#, python-format
+msgid "The application %(client_name)s wants to disconnect your account."
+msgstr ""
+
+#: canaille/templates/oidc/logout.html:36
+msgid "Stay logged"
+msgstr ""
+
+#: canaille/templates/oidc/logout.html:39
+msgid "Logout"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:20
+#: canaille/templates/oidc/token_view.html:41
+msgid "Token details"
+msgstr ""
+
+#: canaille/templates/oidc/partial/token_list.html:6
+#: canaille/templates/oidc/token_view.html:48
+msgid "Application"
+msgstr ""
+
+#: canaille/templates/oidc/partial/token_list.html:7
+#: canaille/templates/oidc/token_view.html:56
+msgid "Subject"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:80
+msgid "Audience"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:94
+msgid "Issue date"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:98
+msgid "Access token expiration date"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:103
+#: canaille/templates/oidc/token_view.html:115
+msgid "This token has expired."
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:110
+msgid "Refresh token expiration date"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:122
+msgid "Revokation date"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:128
+msgid "Revoke token"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:131
+msgid "This token has not been revoked"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:137
+msgid "Token type"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:141
+msgid "Access token"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:152
+msgid "Refresh token"
+msgstr ""
+
+#: canaille/templates/oidc/token_view.html:154
+msgid "No refresh token"
+msgstr ""
+
+#: canaille/templates/oidc/trusted_list.html:50
+msgid "Those applications automatically have authorizations to access you data."
+msgstr ""
+
+#: canaille/templates/oidc/trusted_list.html:65
+#: canaille/templates/oidc/trusted_list.html:70
+msgid "Trusted application"
+msgstr ""
+
+#: canaille/templates/oidc/modals/delete-client.html:9
+msgid "Client deletion"
+msgstr ""
+
+#: canaille/templates/oidc/modals/delete-client.html:13
+#, python-format
+msgid ""
+"Are you sure you want to delete the client %(client_name)s? This action "
+"is unrevokable and all the data about this client will be removed."
+msgstr ""
+
+#: canaille/templates/oidc/modals/revoke-token.html:9
+msgid "Token revokation"
+msgstr ""
+
+#: canaille/templates/oidc/modals/revoke-token.html:13
+msgid "Are you sure you want to revoke this token? This action is unrevokable."
+msgstr ""
+
+#: canaille/templates/oidc/modals/revoke-token.html:21
+msgid "Revoke"
+msgstr ""
+
+#: canaille/templates/oidc/partial/client_list.html:7
+msgid "URL"
+msgstr ""
+
+#: canaille/templates/oidc/partial/client_list.html:8
+#: canaille/templates/oidc/partial/token_list.html:8
+msgid "Created"
+msgstr ""
+
+#: canaille/templates/oidc/partial/client_list.html:17
+msgid "Application logo"
+msgstr ""
+
+#: canaille/templates/oidc/partial/client_list.html:26
+msgid "This application is trusted"
+msgstr ""
+
+#: canaille/templates/oidc/partial/client_list.html:29
+msgid "The secret of this application has expired"
+msgstr ""
+
+#: canaille/templates/oidc/partial/token_list.html:5
+msgid "Token"
+msgstr ""
