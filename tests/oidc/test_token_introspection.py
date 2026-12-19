@@ -80,6 +80,7 @@ def test_client_access_token_introspection(testclient, client, oidc_token):
 
 
 def test_refresh_token_introspection(testclient, user, client, token):
+    """The response has the expiration of the refresh token, and no token type."""
     res = testclient.post(
         "/oauth/introspect",
         params={"token": token.refresh_token},
@@ -89,7 +90,6 @@ def test_refresh_token_introspection(testclient, user, client, token):
     assert {
         "active": True,
         "client_id": client.client_id,
-        "token_type": token.type,
         "username": user.formatted_name,
         "scope": token.get_scope(),
         "sub": user.user_name,

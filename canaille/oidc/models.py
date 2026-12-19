@@ -20,6 +20,7 @@ from .basemodels import Client as BaseClient
 from .basemodels import Consent as BaseConsent
 from .basemodels import DeviceCode as BaseDeviceCode
 from .basemodels import Token as BaseToken
+from .jose import get_client_jwks
 from .utils import USER_SCOPES
 
 OWNED_CLIENT_FORBIDDEN_GRANT_TYPES = {
@@ -121,17 +122,16 @@ class Client(BaseClient, ClientMixin):
             client_secret.encode(), self.client_secret.encode()
         )
 
+    def get_client_secret(self):
+        """Per OIDC Core §10.1, the secret signs the JWTs that use an HMAC algorithm."""
+        return self.client_secret if self.has_usable_secret() else None
+
+    def get_jwks(self):
+        return get_client_jwks(self)
+
     def check_endpoint_auth_method(self, method, endpoint):
         if endpoint in ("token", "device_authorization"):
-            return (
-                method == self.token_endpoint_auth_method
-                # Workaround: authlib names both JWT methods "client_assertion_jwt".
-                or (
-                    method == "client_assertion_jwt"
-                    and self.token_endpoint_auth_method
-                    in ("client_secret_jwt", "private_key_jwt")
-                )
-            )
+            return method == self.token_endpoint_auth_method
         return True
 
     def check_response_type(self, response_type):

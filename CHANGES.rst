@@ -12,6 +12,23 @@ Security
 - Clients without a scope can only get the scopes that users can consent to.
   Clients that need other scopes, such as the SCIM scopes, must list them in their scope.
 
+Changed
+^^^^^^^
+- Logged out users who follow an authorization request with an error,
+  such as an unsupported response type, must log in first.
+  Then the error is sent to the client, per RFC 9700 §4.11.2.
+- The authorization endpoint responds with HTTP 400 instead of 404
+  to a missing or unknown ``client_id``.
+  The error page does not show the unregistered redirect URI anymore.
+- The password grant responds with ``invalid_grant`` instead of ``invalid_request``
+  to a wrong username or password, per RFC 6749 §5.2.
+- The device code grant responds with ``invalid_grant`` to an unknown or used device code,
+  per RFC 6749 §5.2.
+  Device authorization requests get an ``invalid_scope`` error when the client cannot get any scope.
+- The introspection response of a refresh token has no ``token_type``.
+- Dynamic client registration refuses response types without the grant type they need,
+  such as the ``code`` response type without the ``authorization_code`` grant type.
+
 [0.5.0b2] - 2026-11-16
 -----------------------
 

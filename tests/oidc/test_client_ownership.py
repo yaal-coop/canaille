@@ -1890,8 +1890,8 @@ def test_select_account_in_request_object(
     assert res.template == "core/login.html"
 
 
-def test_unsupported_response_type_for_logged_out_users(testclient, client):
-    """Logged out users get an error page for unsupported response types.
+def test_unsupported_response_type_for_logged_out_users(testclient, user, client):
+    """Logged out users get the unsupported response type error after the login.
 
     Per RFC 9700 §4.11.2, they are not redirected to the client before they log in.
     """
@@ -1904,6 +1904,15 @@ def test_unsupported_response_type_for_logged_out_users(testclient, client):
             nonce="somenonce",
             redirect_uri=client.redirect_uris[0],
         ),
-        status=400,
-    )
-    assert res.template == "error.html"
+        status=302,
+    ).follow()
+    assert res.template == "core/login.html"
+
+    res.form["login"] = "user"
+    res = res.form.submit(name="answer", value="accept", status=302).follow()
+    res.form["password"] = "correct horse battery staple"
+    res = res.form.submit(name="answer", value="accept", status=302).follow(status=303)
+    assert res.location.startswith(client.redirect_uris[0])
+    assert parse_qs(urlsplit(res.location).query)["error"] == [
+        "unsupported_response_type"
+    ]

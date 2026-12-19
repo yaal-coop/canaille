@@ -294,6 +294,7 @@ def test_jwt_not_issued_here(testclient, backend, logged_user, client, user):
 
     assert res.json == {
         "error": "invalid_request",
+        "error_description": "The id_token_hint is invalid.",
     }
 
 

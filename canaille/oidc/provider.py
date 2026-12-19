@@ -4,7 +4,7 @@ import time
 import uuid
 
 from authlib import oauth2
-from authlib.integrations.flask_oauth2 import AuthorizationServer
+from authlib.integrations import flask_oauth2
 from authlib.integrations.flask_oauth2 import ResourceProtector
 from authlib.oauth2 import form_post
 from authlib.oauth2 import multiple_response_types
@@ -22,13 +22,11 @@ from authlib.oauth2 import rfc9101
 from authlib.oauth2 import rfc9207
 from authlib.oauth2 import rfc9470
 from authlib.oauth2.rfc6749 import AccessDeniedError
-from authlib.oauth2.rfc6749 import InvalidClientError
 from authlib.oauth2.rfc6749 import InvalidGrantError
 from authlib.oauth2.rfc6749 import InvalidScopeError
 from authlib.oauth2.rfc6749 import OAuth2Response
 from authlib.oauth2.rfc6749 import UnauthorizedClientError
 from authlib.oauth2.rfc7591 import InvalidClientMetadataError
-from authlib.oauth2.rfc9101.errors import InvalidRequestObjectError
 from authlib.oidc import backchannel
 from authlib.oidc import core as oidc_core
 from authlib.oidc import prompt_create
@@ -39,7 +37,7 @@ from flask import current_app
 from flask import g
 from flask import request
 from flask import url_for
-from joserfc.jwk import OctKey
+from joserfc.errors import MissingKeyError
 from werkzeug.security import gen_salt
 
 from canaille.app import models
@@ -56,10 +54,8 @@ from canaille.scim import scim_base_url
 
 from .jose import SYMMETRIC_ALGORITHMS
 from .jose import build_client_management_token
-from .jose import client_secret_key
 from .jose import decode_server_token
 from .jose import get_alg_for_key
-from .jose import get_client_jwks
 from .jose import make_default_okp_jwk
 from .jose import make_default_rsa_jwk
 from .jose import server_jwks
@@ -196,7 +192,9 @@ def save_authorization_code(code, request):
     return code.code
 
 
-class JWTClientAuth(rfc7523.JWTBearerClientAssertion):
+class JWTClientAuthMixin:
+    """Per OIDC Core §9, clients authenticate with a JWT signed with their secret or their private key."""
+
     def __call__(self, query_client, request):
         """Authenticate no client without SERVER_NAME, as the audience could not be checked."""
         if not current_app.config["SERVER_NAME"]:
@@ -216,29 +214,26 @@ class JWTClientAuth(rfc7523.JWTBearerClientAssertion):
         cache.set(key, 1, timeout=JWT_JTI_CACHE_LIFETIME)
         return True
 
-    def resolve_client_public_key(self, client):
-        """Per OIDC Core §9, client_secret_jwt assertions are signed with the client secret."""
-        # Workaround: authlib handles client_secret_jwt and private_key_jwt as one
-        # "client_assertion_jwt" method, so the key depends on the registered method.
-        if client.token_endpoint_auth_method == "client_secret_jwt":
-            key = client_secret_key(client)
-            if not key:
-                raise InvalidClientError()
 
-            return key
+class ClientSecretJWTAuth(JWTClientAuthMixin, oidc_core.ClientSecretJWTAuthentication):
+    pass
 
-        jwk = get_client_jwks(client)
-        if not jwk:
-            raise InvalidClientError(description="No matching JWK")
 
-        return jwk
+class PrivateKeyJWTAuth(JWTClientAuthMixin, oidc_core.PrivateKeyJWTAuthentication):
+    pass
+
+
+JWT_CLIENT_AUTH_METHODS = [
+    ClientSecretJWTAuth.CLIENT_AUTH_METHOD,
+    PrivateKeyJWTAuth.CLIENT_AUTH_METHOD,
+]
 
 
 class AuthorizationCodeGrant(rfc6749.AuthorizationCodeGrant):
     TOKEN_ENDPOINT_AUTH_METHODS = [
         "client_secret_basic",
         "client_secret_post",
-        JWTClientAuth.CLIENT_AUTH_METHOD,
+        *JWT_CLIENT_AUTH_METHODS,
         "none",
     ]
 
@@ -271,7 +266,7 @@ class ClientCredentialsGrant(rfc6749.ClientCredentialsGrant):
     TOKEN_ENDPOINT_AUTH_METHODS = [
         "client_secret_basic",
         "client_secret_post",
-        JWTClientAuth.CLIENT_AUTH_METHOD,
+        *JWT_CLIENT_AUTH_METHODS,
     ]
 
 
@@ -342,10 +337,6 @@ def get_consent(client, user):
 class OIDCGrantMixin:
     """Shared implementation of the authlib JWT config API for OIDC grants."""
 
-    def resolve_client_private_key(self, client):
-        jwk, _ = _get_signing_key(client)
-        return jwk
-
     def get_client_algorithm(self, client):
         _, alg = _get_signing_key(client)
         return alg
@@ -357,10 +348,6 @@ class OIDCGrantMixin:
             "iss": get_issuer(),
             "aud": audience[0] if len(audience) == 1 else audience,
         }
-
-    def get_encode_header(self, client):
-        jwk, alg = _get_signing_key(client)
-        return {"alg": alg, "kid": jwk.kid}
 
 
 class OpenIDCode(OIDCGrantMixin, oidc_core.OpenIDCode):
@@ -381,7 +368,7 @@ class PasswordGrant(rfc6749.ResourceOwnerPasswordCredentialsGrant):
     TOKEN_ENDPOINT_AUTH_METHODS = [
         "client_secret_basic",
         "client_secret_post",
-        JWTClientAuth.CLIENT_AUTH_METHOD,
+        *JWT_CLIENT_AUTH_METHODS,
         "none",
     ]
 
@@ -410,7 +397,7 @@ class RefreshTokenGrant(rfc6749.RefreshTokenGrant):
     TOKEN_ENDPOINT_AUTH_METHODS = [
         "client_secret_basic",
         "client_secret_post",
-        JWTClientAuth.CLIENT_AUTH_METHOD,
+        *JWT_CLIENT_AUTH_METHODS,
         "none",
     ]
     INCLUDE_NEW_REFRESH_TOKEN = True
@@ -464,13 +451,6 @@ class JWTBearerGrant(rfc7523.JWTBearerGrant):
 
     def resolve_issuer_client(self, issuer):
         return Backend.instance.get(models.Client, client_id=issuer)
-
-    def resolve_client_public_key(self, client):
-        key_set = get_client_jwks(client)
-        if not key_set:
-            raise InvalidGrantError(description="The client has no public key.")
-
-        return key_set
 
     def get_audiences(self):
         """RFC 7523 §3 uses the token endpoint, and draft-ietf-oauth-rfc7523bis the issuer."""
@@ -541,7 +521,7 @@ class DeviceAuthorizationEndpoint(rfc8628.DeviceAuthorizationEndpoint):
     CLIENT_AUTH_METHODS = [
         "client_secret_basic",
         "client_secret_post",
-        JWTClientAuth.CLIENT_AUTH_METHOD,
+        *JWT_CLIENT_AUTH_METHODS,
         "none",
     ]
 
@@ -579,17 +559,17 @@ class DeviceAuthorizationEndpoint(rfc8628.DeviceAuthorizationEndpoint):
         return url_for("oidc.endpoints.device", _external=True)
 
     def save_device_credential(self, client_id, scope, data):
-        client = Backend.instance.get(models.Client, client_id=client_id)
-        allowed_scope = client.get_allowed_scope(scope)
-        if scope and not allowed_scope:
+        """Per RFC 6749 §3.3, refuse a request without a scope that the client can get."""
+        if not scope:
             raise InvalidScopeError()
 
+        client = Backend.instance.get(models.Client, client_id=client_id)
         device_code = models.DeviceCode(
             device_code_id=gen_salt(48),
             device_code=data["device_code"],
             user_code=data["user_code"],
             client=client,
-            scope=allowed_scope.split(),
+            scope=scope.split(),
             status="pending",
             issue_date=datetime.datetime.now(datetime.UTC),
             lifetime=data["expires_in"],
@@ -603,7 +583,7 @@ class DeviceCodeGrant(rfc8628.DeviceCodeGrant):
     TOKEN_ENDPOINT_AUTH_METHODS = [
         "client_secret_basic",
         "client_secret_post",
-        JWTClientAuth.CLIENT_AUTH_METHOD,
+        *JWT_CLIENT_AUTH_METHODS,
         "none",
     ]
 
@@ -653,11 +633,9 @@ class DeviceCodeGrant(rfc8628.DeviceCodeGrant):
         Backend.instance.save(credential)
         return last_polled is not None and (now - last_polled) < interval
 
-    def create_token_response(self):
-        # The device_code is single use: drop it once a token has been issued.
-        response = super().create_token_response()
-        Backend.instance.delete(self.request.credential)
-        return response
+    def delete_device_credential(self, credential):
+        """Per RFC 8628 §3.5, the device code can only be used once."""
+        Backend.instance.delete(credential)
 
 
 def query_client(client_id):
@@ -689,27 +667,18 @@ class BearerTokenValidator(rfc6750.BearerTokenValidator):
 
 
 def query_token(token, token_type_hint):
-    if token_type_hint == "access_token":
-        return Backend.instance.get(models.Token, access_token=token)
-    elif token_type_hint == "refresh_token":
+    """Return the token of the given type."""
+    if token_type_hint == "refresh_token":
         return Backend.instance.get(models.Token, refresh_token=token)
 
-    item = Backend.instance.get(models.Token, access_token=token)
-    if item:
-        return item
-
-    item = Backend.instance.get(models.Token, refresh_token=token)
-    if item:
-        return item
-
-    return None
+    return Backend.instance.get(models.Token, access_token=token)
 
 
 class RevocationEndpoint(rfc7009.RevocationEndpoint):
     CLIENT_AUTH_METHODS = [
         "client_secret_basic",
         "client_secret_post",
-        JWTClientAuth.CLIENT_AUTH_METHOD,
+        *JWT_CLIENT_AUTH_METHODS,
     ]
 
     def query_token(self, token, token_type_hint):
@@ -720,35 +689,18 @@ class RevocationEndpoint(rfc7009.RevocationEndpoint):
         Backend.instance.save(token)
 
 
-class IntrospectedRefreshToken:
-    """A token found by its refresh token, with the expiration of the refresh token."""
-
-    def __init__(self, token):
-        self.token = token
-
-    def __getattr__(self, name):
-        return getattr(self.token, name)
-
-    def is_expired(self):
-        return self.token.refresh_token_expire_date < datetime.datetime.now(
-            datetime.UTC
-        )
-
-    def get_expires_at(self):
-        return self.token.refresh_token_expire_date.timestamp()
-
-
 class IntrospectionEndpoint(rfc7662.IntrospectionEndpoint):
     CLIENT_AUTH_METHODS = [
         "client_secret_basic",
         "client_secret_post",
-        JWTClientAuth.CLIENT_AUTH_METHOD,
+        *JWT_CLIENT_AUTH_METHODS,
     ]
 
     def query_token(self, token, token_type_hint):
+        """Ignore the refresh tokens that the refresh token grant would refuse."""
         item = query_token(token, token_type_hint)
-        if item and item.refresh_token == token:
-            return IntrospectedRefreshToken(item)
+        if token_type_hint == "refresh_token" and item and item.is_revoked():
+            return None
 
         return item
 
@@ -771,6 +723,12 @@ class IntrospectionEndpoint(rfc7662.IntrospectionEndpoint):
         if token.subject:
             response["username"] = token.subject.formatted_name
             response["sub"] = generate_user_claims(token.subject).get("sub")
+        return response
+
+    def introspect_refresh_token(self, token):
+        """Per RFC 7662 §2.2, exp is the expiration of the refresh token."""
+        response = super().introspect_refresh_token(token)
+        response["exp"] = token.refresh_token_expire_date.timestamp()
         return response
 
 
@@ -1026,17 +984,16 @@ class UserInfoEndpoint(oidc_core.UserInfoEndpoint):
     def get_issuer(self):
         return get_issuer()
 
+    def get_server_metadata(self):
+        from .metadata import openid_configuration
+
+        return openid_configuration()
+
     def generate_user_info(self, user, scope, claims):
         return UserInfo(generate_user_claims(user)).filter(scope, claims)
 
-    def resolve_private_key(self):
-        return server_jwks(include_inactive=False)
-
 
 class EndSessionEndpoint(rpinitiated.EndSessionEndpoint):
-    def get_server_jwks(self):
-        return server_jwks(include_inactive=True)
-
     def end_session(self, end_session_request):
         logout_user()
 
@@ -1091,23 +1048,7 @@ class JWTAuthenticationRequest(OpenIDJWTAuthenticationRequest):
         if client.request_object_signing_alg not in SYMMETRIC_ALGORITHMS:
             return None
 
-        return client.client_secret if client.has_usable_secret() else None
-
-    def resolve_client_public_key(self, client):
-        # Workaround: authlib 1.9 does not call resolve_client_secret
-        # for symmetric signatures.
-        if client.request_object_signing_alg in SYMMETRIC_ALGORITHMS:
-            secret = self.resolve_client_secret(client)
-            if not secret:
-                raise InvalidRequestObjectError()
-
-            return OctKey.import_key(secret)
-
-        jwk = get_client_jwks(client)
-        if not jwk and (client.jwks or client.jwks_uri):
-            raise InvalidRequestObjectError(description="No matching JWK")
-
-        return jwk
+        return client.get_client_secret()
 
     def get_client_request_uris(self, client):
         return client.request_uris or []
@@ -1140,6 +1081,20 @@ class JWTAuthenticationRequest(OpenIDJWTAuthenticationRequest):
         return client.client_metadata.get("require_signed_request_object", False)
 
 
+class AuthorizationServer(flask_oauth2.AuthorizationServer):
+    def resolve_jwks(self):
+        """Return the active keys, and the inactive keys that still verify the past JWTs."""
+        return server_jwks(include_inactive=True)
+
+    def resolve_signing_key(self, alg):
+        """Sign with an active key only."""
+        key = server_jwks(include_inactive=False).pick_random_key(alg)
+        if key is None:
+            raise MissingKeyError(f"No active key can sign with '{alg}'.")
+
+        return key
+
+
 authorization = AuthorizationServer()
 require_oauth = ResourceProtector()
 
@@ -1168,13 +1123,10 @@ def access_token_audiences(client, audience, scope):
 class JWTAccessTokenGenerator(rfc9068.JWTBearerTokenGenerator):
     """Per RFC 9068, access tokens are JWTs that resource servers can verify."""
 
-    def get_jwks(self):
-        return server_jwks(include_inactive=False)
-
-    def get_audiences(self, client, user, scope):
+    def get_audiences(self, client, user, scope, request):
         return access_token_audiences(client, client.audience, scope)
 
-    def get_extra_claims(self, client, grant_type, user, scope):
+    def get_extra_claims(self, client, grant_type, user, scope, request):
         if not user:
             return {}
 
@@ -1186,15 +1138,19 @@ class JWTAccessTokenGenerator(rfc9068.JWTBearerTokenGenerator):
         return user_info
 
 
-def generate_access_token(client, grant_type, user, scope, expires_in):
+def generate_access_token(client, grant_type, user, scope, expires_in, request):
     if current_app.config["CANAILLE_OIDC"]["ACCESS_TOKEN_TYPE"] == "plain":
         return gen_salt(48)
 
     # Per RFC 9068 §4, resource servers must support RS256.
     jwks = server_jwks(include_inactive=False)
     alg = "RS256" if jwks.pick_random_key("RS256") else _get_signing_key(None)[1]
-    generator = JWTAccessTokenGenerator(issuer=get_issuer(), alg=alg)
-    return generator.access_token_generator(client, grant_type, user, scope, expires_in)
+    generator = JWTAccessTokenGenerator(
+        issuer=get_issuer(), alg=alg, server=authorization
+    )
+    return generator.access_token_generator(
+        client, grant_type, user, scope, expires_in, request
+    )
 
 
 def access_token_lifetime(client, grant_type):
@@ -1254,8 +1210,10 @@ def setup_oauth(app):
             )
 
     authorization.register_client_auth_method(
-        JWTClientAuth.CLIENT_AUTH_METHOD,
-        JWTClientAuth(),
+        ClientSecretJWTAuth.CLIENT_AUTH_METHOD, ClientSecretJWTAuth()
+    )
+    authorization.register_client_auth_method(
+        PrivateKeyJWTAuth.CLIENT_AUTH_METHOD, PrivateKeyJWTAuth()
     )
 
     require_oauth.register_token_validator(BearerTokenValidator())

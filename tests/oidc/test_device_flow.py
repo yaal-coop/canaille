@@ -499,7 +499,10 @@ def test_device_authorization_unknown_scope(testclient, client, backend):
 
 
 def test_device_consent_revocation(testclient, logged_user, client, backend):
-    """Revoking the consent invalidates the approved device codes."""
+    """Revoking the consent invalidates the approved device codes.
+
+    Per RFC 6749 §5.2, an unknown device code is an invalid grant.
+    """
     enable_device_grant(client, backend)
     device_code = approve_device(testclient, client)
 
@@ -508,7 +511,7 @@ def test_device_consent_revocation(testclient, logged_user, client, backend):
 
     assert not backend.get(models.DeviceCode, device_code=device_code)
     res = poll(testclient, client, device_code, status=400)
-    assert res.json["error"] == "invalid_request"
+    assert res.json["error"] == "invalid_grant"
     backend.delete(consent)
 
 

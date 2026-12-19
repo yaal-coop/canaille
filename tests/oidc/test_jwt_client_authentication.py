@@ -214,7 +214,7 @@ def test_client_no_jwks(
     )
     assert res.json == {
         "error": "invalid_client",
-        "error_description": "No matching JWK",
+        "error_description": "No public key to verify a JWT signed with an asymmetric algorithm.",
     }
 
 
@@ -416,7 +416,10 @@ def test_client_secret_jwt_expired_secret(
     )
 
     assert res.status_code == 400
-    assert res.json == {"error": "invalid_client"}
+    assert res.json == {
+        "error": "invalid_client",
+        "error_description": "No client secret to verify a JWT signed with an HMAC algorithm.",
+    }
     assert (
         "canaille",
         logging.SECURITY,
@@ -445,7 +448,7 @@ def test_private_key_jwt_refuses_client_secret(
 def test_private_key_jwt_ignores_symmetric_keys(
     testclient, client, client_jwk, authorization, backend, caplog
 ):
-    """Per RFC 7591 §2, the client JWK set is public, so its symmetric keys cannot sign assertions."""
+    """Per RFC 7591 §2, the client JWK set is public, so assertions signed with its symmetric keys are refused."""
     oct_key = OctKey.import_key(gen_salt(48), {"kid": "symmetric"})
     client.token_endpoint_auth_method = "private_key_jwt"
     client.jwks = json.dumps(KeySet([client_jwk, oct_key]).as_dict(private=False))
@@ -460,12 +463,6 @@ def test_private_key_jwt_ignores_symmetric_keys(
 
     assert res.status_code == 400
     assert res.json["error"] == "invalid_client"
-    assert (
-        "canaille",
-        logging.SECURITY,
-        f"Client {client.client_id} has symmetric keys in its JWK set. "
-        "They are ignored.",
-    ) in caplog.record_tuples
 
 
 def test_private_key_jwt_with_several_keys(testclient, client, authorization, backend):

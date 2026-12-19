@@ -329,7 +329,7 @@ def test_request_object_with_unreachable_jwks_uri(
         ),
         status=400,
     )
-    res.mustcontain("No matching JWK")
+    res.mustcontain("No public key to verify a Request Object")
 
 
 def test_request_object_ignores_symmetric_keys(

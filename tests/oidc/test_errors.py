@@ -22,7 +22,7 @@ def test_missing_client_id(testclient, logged_user, client, trusted_client, back
             nonce="somenonce",
             redirect_uri="https://client.test/redirect1",
         ),
-        status=404,
+        status=400,
     )
     assert "Missing 'client_id' parameter." in str(res.html)
 
@@ -40,7 +40,7 @@ def test_invalid_client(
             nonce="somenonce",
             redirect_uri="https://client.test/redirect1",
         ),
-        status=404,
+        status=400,
     )
     res.mustcontain("The client does not exist on this server.")
 
@@ -69,9 +69,7 @@ def test_invalid_redirect_uri(testclient, logged_user, client, backend):
         ),
         status=400,
     )
-    assert "Redirect URI https://invalid.test is not supported by client." in str(
-        res.html
-    )
+    assert "Redirect URI is not supported by client." in str(res.html)
 
 
 def test_internal_server_error_is_logged(testclient, caplog, monkeypatch):

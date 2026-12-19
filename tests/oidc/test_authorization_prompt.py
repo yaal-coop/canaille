@@ -508,14 +508,14 @@ def test_unsupported_prompt_with_unknown_redirect_uri(
         ),
         status=400,
     )
-    res.mustcontain("Redirect URI https://attacker.test/callback is not supported")
+    res.mustcontain("Redirect URI is not supported by client.")
 
     testclient.get(
         "/oauth/authorize",
         params=dict(
             prompt="unsupported", redirect_uri="https://attacker.test/callback"
         ),
-        status=404,
+        status=400,
     )
 
 

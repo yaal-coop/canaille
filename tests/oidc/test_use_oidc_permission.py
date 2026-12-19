@@ -96,3 +96,18 @@ def test_tokens_without_use_oidc(testclient, user, client, token, backend):
         headers={"Authorization": f"Bearer {token.access_token}"},
         status=401,
     )
+
+
+def test_refresh_token_introspection_without_use_oidc(
+    testclient, user, client, token, backend
+):
+    """The refresh token of a user who lost USE_OIDC is not active."""
+    remove_use_oidc(testclient, backend, user)
+
+    res = testclient.post(
+        "/oauth/introspect",
+        params=dict(token=token.refresh_token),
+        headers={"Authorization": f"Basic {client_credentials(client)}"},
+        status=200,
+    )
+    assert res.json == {"active": False}

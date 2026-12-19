@@ -136,7 +136,7 @@ def test_update(testclient, backend, client, user, client_jwk):
 
     assert client.redirect_uris != ["https://newname.example.test/callback"]
     assert client.token_endpoint_auth_method != "none"
-    assert client.grant_types != ["refresh_token"]
+    assert client.grant_types != ["authorization_code", "refresh_token"]
     assert client.response_types != ["code"]
     assert client.client_name != "new name"
     assert client.client_uri != "https://newname.example.test"
@@ -153,7 +153,7 @@ def test_update(testclient, backend, client, user, client_jwk):
         "client_id": client.client_id,
         "redirect_uris": ["https://newname.example.test/callback"],
         "token_endpoint_auth_method": "none",
-        "grant_types": ["refresh_token"],
+        "grant_types": ["authorization_code", "refresh_token"],
         "response_types": ["code"],
         "client_name": "new name",
         "client_uri": "https://newname.example.test",
@@ -195,7 +195,7 @@ def test_update(testclient, backend, client, user, client_jwk):
         "request_uris": [],
         "require_auth_time": True,
         "token_endpoint_auth_method": "none",
-        "grant_types": ["refresh_token"],
+        "grant_types": ["authorization_code", "refresh_token"],
         "response_types": ["code"],
         "client_name": "new name",
         "client_uri": "https://newname.example.test",
@@ -224,7 +224,7 @@ def test_update(testclient, backend, client, user, client_jwk):
 
     assert client.redirect_uris == ["https://newname.example.test/callback"]
     assert client.token_endpoint_auth_method == "none"
-    assert client.grant_types == ["refresh_token"]
+    assert client.grant_types == ["authorization_code", "refresh_token"]
     assert client.response_types == ["code"]
     assert client.client_name == "new name"
     assert client.client_uri == "https://newname.example.test"

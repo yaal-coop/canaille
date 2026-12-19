@@ -13,7 +13,6 @@ from .provider import RESPONSE_MODES_SUPPORTED
 from .provider import AuthorizationCodeGrant
 from .provider import CodeChallenge
 from .provider import IntrospectionEndpoint
-from .provider import JWTClientAuth
 from .provider import RevocationEndpoint
 from .provider import get_issuer
 from .utils import prompt_values_supported
@@ -25,44 +24,25 @@ class AuthorizationServerMetadata(
     pass
 
 
-def client_auth_methods(authlib_methods):
-    """Return the client authentication method names from the authlib ones."""
-    # Workaround: authlib names both client_secret_jwt and private_key_jwt
-    # "client_assertion_jwt", which is not a registered method name.
-    methods = []
-    for method in authlib_methods:
-        if method == JWTClientAuth.CLIENT_AUTH_METHOD:
-            methods.extend(["client_secret_jwt", "private_key_jwt"])
-        else:
-            methods.append(method)
-    return methods
-
-
 def oauth_authorization_server():
     payload = {
         "issuer": get_issuer(),
         "authorization_endpoint": url_for("oidc.endpoints.authorize", _external=True),
         "token_endpoint": url_for("oidc.endpoints.issue_token", _external=True),
-        "token_endpoint_auth_methods_supported": client_auth_methods(
-            AuthorizationCodeGrant.TOKEN_ENDPOINT_AUTH_METHODS
-        ),
+        "token_endpoint_auth_methods_supported": AuthorizationCodeGrant.TOKEN_ENDPOINT_AUTH_METHODS,
         "token_endpoint_auth_signing_alg_values_supported": supported_verification_algorithms(
             excluded=["none"]
         ),
         "userinfo_endpoint": url_for("oidc.endpoints.userinfo", _external=True),
         "revocation_endpoint": url_for("oidc.endpoints.revoke_token", _external=True),
-        "revocation_endpoint_auth_methods_supported": client_auth_methods(
-            RevocationEndpoint.CLIENT_AUTH_METHODS
-        ),
+        "revocation_endpoint_auth_methods_supported": RevocationEndpoint.CLIENT_AUTH_METHODS,
         "revocation_endpoint_auth_signing_alg_values_supported": supported_verification_algorithms(
             excluded=["none"]
         ),
         "introspection_endpoint": url_for(
             "oidc.endpoints.introspect_token", _external=True
         ),
-        "introspection_endpoint_auth_methods_supported": client_auth_methods(
-            IntrospectionEndpoint.CLIENT_AUTH_METHODS
-        ),
+        "introspection_endpoint_auth_methods_supported": IntrospectionEndpoint.CLIENT_AUTH_METHODS,
         "introspection_endpoint_auth_signing_alg_values_supported": supported_verification_algorithms(
             excluded=["none"]
         ),

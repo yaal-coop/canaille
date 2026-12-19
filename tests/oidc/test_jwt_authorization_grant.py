@@ -129,7 +129,7 @@ def test_client_without_keys(
     res = request_tokens(testclient, assertion(client, logged_user, client_jwk), 400)
     assert res.json == {
         "error": "invalid_grant",
-        "error_description": "The client has no public key.",
+        "error_description": "No public key to verify a JWT signed with an asymmetric algorithm.",
     }
 
 

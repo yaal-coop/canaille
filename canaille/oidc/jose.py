@@ -9,7 +9,6 @@ from joserfc import jwk
 from joserfc import jws
 from joserfc import jwt
 from joserfc.errors import JoseError
-from joserfc.jwk import OctKey
 from joserfc.jwk import OKPKey
 from joserfc.jwk import RSAKey
 
@@ -107,14 +106,6 @@ def asymmetric_keys(key_set):
 def has_private_keys(key_set):
     """Whether the key set holds private or symmetric keys."""
     return any(key.is_private for key in key_set.keys)
-
-
-def client_secret_key(client):
-    """Return the client secret as an HMAC key, or :data:`None` if it cannot be used."""
-    if not client.has_usable_secret():
-        return None
-
-    return OctKey.import_key(client.client_secret)
 
 
 def read_client_jwks(client):

@@ -18,6 +18,7 @@ from canaille.app.flask import dramatiq
 from canaille.app.http import http
 from canaille.backends import Backend
 from canaille.oidc.provider import _get_signing_key
+from canaille.oidc.provider import authorization
 from canaille.oidc.provider import get_issuer
 from canaille.oidc.userinfo import generate_user_claims
 
@@ -33,10 +34,6 @@ class LogoutSender(BackchannelLogoutSender):
 
     def get_issuer(self):
         return get_issuer()
-
-    def resolve_client_private_key(self, client):
-        key, _ = _get_signing_key(client)
-        return key
 
     def get_client_algorithm(self, client):
         _, alg = _get_signing_key(client)
@@ -68,7 +65,7 @@ class LogoutSender(BackchannelLogoutSender):
             send_logout_token.send(client.client_id, uri, logout_token)
 
 
-logout_sender = LogoutSender()
+logout_sender = LogoutSender(authorization)
 
 
 @dramatiq.actor

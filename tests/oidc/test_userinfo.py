@@ -1,5 +1,6 @@
 from unittest import mock
 
+import pytest
 from joserfc import jwt
 
 from canaille.oidc.configuration import UserInfoMappingSettings
@@ -44,8 +45,10 @@ def test_get_userinfo(testclient, token, user, foo_group, backend):
     }
 
 
-def test_get_userinfo_jwt(testclient, token, user, client, backend, server_jwk):
-    client.userinfo_signed_response_alg = "RS256"
+@pytest.mark.parametrize("alg", ["RS256", "PS256"])
+def test_get_userinfo_jwt(testclient, token, user, client, backend, server_jwk, alg):
+    """UserInfo responses are signed with the algorithms of the discovery metadata."""
+    client.userinfo_signed_response_alg = alg
     backend.save(client)
 
     res = testclient.get(
