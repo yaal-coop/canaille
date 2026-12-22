@@ -6,6 +6,8 @@ Security
 - Users who started to add a passkey or an authenticator application from their profile,
   then stopped and logged out, could log in again on the same browser with this factor only.
 - Adding an authenticator application does not count as a new login anymore.
+- On a shared browser, users who set up an authenticator application during the login
+  could get the same secret as the previous user who tried to log in.
 - Canaille does not start when ``AUTHENTICATION_FACTORS`` is empty.
   Before, an empty list allowed anyone to log in without any factor.
 

@@ -205,6 +205,10 @@ class AuthenticationSession:
             # Update existing session with new parameters
             for key, value in kwargs.items():
                 setattr(g.auth, key, value)
+            if "user_name" in kwargs:
+                # Never reuse for a user what was generated for another one.
+                g.auth.data.pop("otp_user_secret", None)
+                g.auth.data.pop("fido_challenge", None)
             return g.auth
         else:
             # Create new session
