@@ -106,4 +106,16 @@ This page displays a form to get the user identifier.
             {% endblock %}
         {% endcall %}
     </div>
+
+    {% if has_passkey_login %}
+        {% block passkey_login %}
+            <div class="ui horizontal divider">{{ _("Or") }}</div>
+            <div class="ui center aligned basic segment">
+                <button type="submit" form="loginform" name="action" value="passkey" class="ui button" id="passkey-login" hx-boost="false" formnovalidate>
+                    <i class="key icon"></i>
+                    {% trans %}Log in with a passkey{% endtrans %}
+                </button>
+            </div>
+        {% endblock %}
+    {% endif %}
 {% endblock %}

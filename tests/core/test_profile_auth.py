@@ -199,3 +199,13 @@ def test_profile_auth_without_the_password_factor(testclient, logged_user):
 
     res = testclient.get("/profile/user/auth", status=302)
     assert res.location == "/profile/user/auth/otp"
+
+
+def test_profile_auth_page_without_passkeys(testclient, logged_user):
+    """The page is displayed when passkeys are not an authentication factor."""
+    testclient.app.config["CANAILLE"]["JAVASCRIPT"] = True
+    testclient.app.config["CANAILLE"]["AUTHENTICATION_FACTORS"] = ["password", "otp"]
+
+    res = testclient.get("/profile/user/auth", status=200)
+    res.mustcontain("Authenticator application")
+    res.mustcontain(no="Passkeys")

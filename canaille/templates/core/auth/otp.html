@@ -34,3 +34,7 @@ Displays a form that asks for the multi-factor authentication code.
 {% block auth_right_buttons %}
     <button type="submit" class="ui primary button">{{ _("Verify") }}</button>
 {% endblock %}
+
+{% block auth_alternatives %}
+    {% include 'core/auth/partials/passkey_login.html' %}
+{% endblock %}

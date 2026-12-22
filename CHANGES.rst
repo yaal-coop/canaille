@@ -13,6 +13,10 @@ Security
   could get the same secret as the previous user who tried to log in.
 - Locked users could set up an authenticator application or a passkey during the login,
   and use it after their account was unlocked.
+- When ``fido2`` is the first authentication factor, passkeys must check the user with a PIN or biometrics.
+  Users whose security key has no PIN cannot log in anymore.
+  To allow them again, set :attr:`~canaille.core.configuration.CoreSettings.FIDO_USER_VERIFICATION` to ``preferred``.
+- Locked users cannot pass the passkey step anymore.
 - Canaille does not start when :attr:`~canaille.core.configuration.CoreSettings.AUTHENTICATION_FACTORS` is empty.
   Before, an empty list allowed anyone to log in without any factor.
 - Users who started to add a passkey or an authenticator application from their profile,
@@ -20,6 +24,13 @@ Security
 - Adding an authenticator application does not count as a new login anymore.
 - Clients without a scope can only get the scopes that users can consent to.
   Clients that need other scopes, such as the SCIM scopes, must list them in their scope.
+
+Added
+^^^^^
+- Users can log in with a passkey, without typing their login. :issue:`312`
+  :attr:`~canaille.core.configuration.CoreSettings.AUTHENTICATION_FACTORS` can be a list of paths,
+  such as ``[["password", "otp"], ["fido2"]]``.
+  Passkeys registered before may need to be deleted and registered again.
 
 Fixed
 ^^^^^

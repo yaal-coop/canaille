@@ -15,6 +15,7 @@ from canaille.app.session import login_user
 from canaille.app.templating import render_template
 from canaille.backends import Backend
 from canaille.core.auth import auth_step
+from canaille.core.auth import authentication_paths
 from canaille.core.auth import clear_passcode_failures
 from canaille.core.auth import get_user_from_login
 from canaille.core.auth import has_too_many_passcode_failures
@@ -319,10 +320,9 @@ def reset(user, token):
 
     flash(_("Your password has been updated successfully."), "success")
 
-    # Only auto-login if password is the sole authentication factor.
+    # Only auto-login if the password alone is enough to log in.
     # Otherwise, require full authentication to prevent MFA bypass.
-    auth_factors = current_app.config["CANAILLE"]["AUTHENTICATION_FACTORS"]
-    if auth_factors == ["password"]:
+    if ["password"] in authentication_paths():
         login_user(user)
         return redirect(
             session.pop(

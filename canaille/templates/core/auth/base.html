@@ -52,18 +52,21 @@
                         {% block auth_form_content %}{% endblock %}
 
                         {% block auth_buttons %}
-                            <div class="ui left floated stackable buttons">
-                                {% block auth_left_buttons %}
-                                    <a type="button" class="ui button" href="{{ url_for('core.auth.login') }}">
-                                        {% trans %}Switch account{% endtrans %}
-                                    </a>
-                                {% endblock %}
-                            </div>
-                            <div class="ui right floated stackable buttons">
-                                {% block auth_right_buttons %}{% endblock %}
+                            <div class="ui basic fitted clearing segment">
+                                <div class="ui left floated stackable buttons">
+                                    {% block auth_left_buttons %}
+                                        <a type="button" class="ui button" href="{{ url_for('core.auth.login') }}">
+                                            {% trans %}Switch account{% endtrans %}
+                                        </a>
+                                    {% endblock %}
+                                </div>
+                                <div class="ui right floated stackable buttons">
+                                    {% block auth_right_buttons %}{% endblock %}
+                                </div>
                             </div>
                         {% endblock %}
                     {% endcall %}
+                    {% block auth_alternatives %}{% endblock %}
                 {% endblock %}
             </div>
         </div>

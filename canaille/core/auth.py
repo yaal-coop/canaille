@@ -14,6 +14,7 @@ from canaille.app.i18n import gettext as _
 from canaille.app.session import is_user_in_login_history
 from canaille.app.session import login_user
 from canaille.backends import Backend
+from canaille.core.configuration import get_authentication_paths
 from canaille.core.models import User
 
 AUTHENTICATION_FACTORS = {}
@@ -23,6 +24,46 @@ PASSCODE_MAX_FAILURES = 5
 
 PASSCODE_LOCK_DURATION = datetime.timedelta(minutes=15)
 """How long wrong passcodes are counted after the last one."""
+
+
+def authentication_paths() -> list[list[str]]:
+    """Return the configured authentication paths."""
+    return get_authentication_paths(
+        current_app.config["CANAILLE"]["AUTHENTICATION_FACTORS"]
+    )
+
+
+def is_factor_configured(factor) -> bool:
+    """Indicate whether an authentication path uses the factor."""
+    return any(factor in path for path in authentication_paths())
+
+
+def passkey_path() -> list[str] | None:
+    """Return the path that users can start with a passkey, without a login."""
+    return next(
+        (path for path in authentication_paths() if path[:1] == ["fido2"]), None
+    )
+
+
+def login_path() -> list[str]:
+    """Return the path of the users who type their login."""
+    paths = authentication_paths()
+    return next((path for path in paths if path[:1] != ["fido2"]), paths[0])
+
+
+def warn_about_weak_passkey_login(app) -> None:
+    """Warn when passkeys can replace the other factors without user verification."""
+    verification = app.config["CANAILLE"]["FIDO_USER_VERIFICATION"]
+    with app.app_context():
+        if verification in (None, "required") or not passkey_path():
+            return
+
+    app.logger.warning(
+        "Users can log in with a passkey as first authentication factor, "
+        f"but FIDO_USER_VERIFICATION is '{verification}'. "
+        "A stolen security key can be enough to pass this step. "
+        "Unset FIDO_USER_VERIFICATION or set it to 'required'."
+    )
 
 
 def needs_password_initialization(user):
@@ -79,7 +120,10 @@ def auth_step(step_name=None):
 @dataclass
 class AuthenticationSession:
     user_name: str | None
-    """The user name attempting to log-in."""
+    """The user name attempting to log-in.
+
+    It is unset until a passkey identifies the user.
+    """
 
     remaining: list[str]
     """The remaining auth factors to succeed before logging in."""
@@ -111,6 +155,9 @@ class AuthenticationSession:
     ui_locales: str | None = None
     """Space-separated list of preferred UI languages."""
 
+    user_id: str | None = None
+    """The identifier of the user, when a passkey identified them."""
+
     _user: User | None = None
 
     def __init__(
@@ -126,8 +173,10 @@ class AuthenticationSession:
         known_user=None,
         remember=None,
         ui_locales=None,
+        user_id=None,
     ):
         self.user_name = user_name
+        self.user_id = user_id
         self.data = data or {}
         self.template = template or "core/auth/base.html"
         self.welcome_flash = welcome_flash if welcome_flash is not None else True
@@ -145,9 +194,7 @@ class AuthenticationSession:
         current_step_start_dt=None,
         current_step_try_dt=None,
     ) -> None:
-        self.remaining = (
-            remaining or current_app.config["CANAILLE"]["AUTHENTICATION_FACTORS"]
-        )
+        self.remaining = remaining or list(login_path())
         self.achieved = achieved or []
         self.current_step_start_dt = current_step_start_dt or None
         self.current_step_try_dt = current_step_try_dt or None
@@ -176,6 +223,9 @@ class AuthenticationSession:
 
         if self.ui_locales:
             payload["ui_locales"] = self.ui_locales
+
+        if self.user_id:
+            payload["user_id"] = self.user_id
 
         return payload
 
@@ -232,9 +282,23 @@ class AuthenticationSession:
 
     @property
     def user(self):
-        if not self._user:
+        if self._user or self.user_name is None:
+            return self._user
+
+        if self.user_id:
+            from canaille.app import models
+
+            self._user = Backend.instance.get(models.User, id=self.user_id)
+        else:
             self._user = get_user_from_login(self.user_name)
         return self._user
+
+    def identify(self, user) -> None:
+        """Set the user, when a passkey identified them."""
+        self.user_name = user.user_name
+        self.user_id = user.id
+        self.known_user = is_user_in_login_history(user.user_name)
+        self._user = user
 
     def set_step_started(self) -> None:
         self.current_step_start_dt = datetime.datetime.now(datetime.UTC)
@@ -253,12 +317,36 @@ class AuthenticationSession:
         self.remaining.pop(0)
 
 
+def _has_factor(user, factor) -> bool:
+    match factor:
+        case "password":
+            return user.has_password()
+        case "otp":
+            return bool(user.secret_token)
+        case "email":
+            return bool(user.emails)
+        case "sms":
+            return bool(user.phone_numbers)
+        case "fido2":
+            return current_app.features.has_fido and user.has_webauthn_credential()
+    return False
+
+
+def _can_complete_a_path(user) -> bool:
+    return any(
+        all(_has_factor(user, factor) for factor in path)
+        for path in authentication_paths()
+    )
+
+
 def can_enroll_factor(step, has_factor) -> bool:
     """Indicate whether the user of the authentication session can enroll a factor.
 
     Logged-in users can enroll factors on their own account from their profile.
     During the login, users can only enroll their first factor of a kind,
     at the matching step, after another step succeeded.
+    Users who can already log in with another path cannot enroll factors during
+    the login. Else a stolen password would be enough to skip their passkey.
     """
     if not g.auth.user or not g.auth.is_current_step(step):
         return False
@@ -269,7 +357,11 @@ def can_enroll_factor(step, has_factor) -> bool:
     if g.auth.is_enrollment:
         return bool(g.session) and g.session.user.id == g.auth.user.id
 
-    return bool(g.auth.achieved) and not has_factor
+    return (
+        bool(g.auth.achieved)
+        and not has_factor
+        and not _can_complete_a_path(g.auth.user)
+    )
 
 
 def refuse_factor_enrollment():
@@ -277,14 +369,18 @@ def refuse_factor_enrollment():
     current_app.logger.security(
         f"Authentication factor enrollment refused for {g.auth.user_name}"
     )
-    del g.auth
-    flash(
-        _(
+    if _can_complete_a_path(g.auth.user):
+        message = _(
+            "This authentication method is not set up for your account. "
+            "Please use another method to log in."
+        )
+    else:
+        message = _(
             "This authentication method is not set up for your account. "
             "Please contact your administrator."
-        ),
-        "error",
-    )
+        )
+    del g.auth
+    flash(message, "error")
     return redirect(url_for("core.auth.login"))
 
 

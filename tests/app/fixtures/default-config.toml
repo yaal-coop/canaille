@@ -207,6 +207,17 @@ DATABASE = "memory"
 # Valid factors are password, otp, email, sms and fido2.
 #
 #     AUTHENTICATION_FACTORS = ["password", "otp"]
+#
+# This can also be a list of paths. Users log in when they complete one path. For
+# instance, users can log in with a password and a one-time passcode, or with a
+# passkey only:
+#
+#     AUTHENTICATION_FACTORS = [["password", "otp"], ["fido2"]]
+#
+# When a path starts with fido2, the login page has a button to log in with a
+# passkey, without typing a login. Users who type their login follow the other
+# path. There can be one path that starts with fido2, and one path that starts
+# with another factor.
 # AUTHENTICATION_FACTORS = ["password"]
 
 # The OTP method to use if otp is set in AUTHENTICATION_FACTORS. If set to TOTP,
@@ -228,7 +239,11 @@ DATABASE = "memory"
 # - required: User verification (PIN/biometric) is required.
 # - preferred: User verification is preferred but not required.
 # - discouraged: User verification should not be used.
-# FIDO_USER_VERIFICATION = "preferred"
+#
+# If unset, user verification is required when fido2 is the first authentication
+# factor, and preferred when it comes after another factor. Without user
+# verification, a stolen security key is enough to pass this step.
+# FIDO_USER_VERIFICATION =
 
 # Attestation conveyance preference for FIDO2/WebAuthn.
 #

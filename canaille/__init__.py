@@ -36,6 +36,7 @@ def create_app(
     from .app.templating import setup_jinja
     from .app.templating import setup_themer
     from .backends import setup_backend
+    from .core.auth import warn_about_weak_passkey_login
     from .core.models import setup_group_signals
     from .core.photo import setup_photo_normalization
 
@@ -60,6 +61,7 @@ def create_app(
         setup_photo_normalization()
         setup_group_signals()
         setup_security(app)
+        warn_about_weak_passkey_login(app)
         setup_flask_converters(app)
         setup_flask_blueprints(app)
         setup_jinja(app)

@@ -215,6 +215,10 @@ function initWebAuthn(mode, button) {
             button.classList.remove('loading');
         }
     });
+
+    if (button.dataset.autoAuthenticate !== undefined) {
+        button.click();
+    }
 }
 
 // Initialize on page load and HTMX page swaps

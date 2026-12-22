@@ -42,3 +42,7 @@ Displays a form that asks for the multi-factor authentication code.
         {{ _("Verify") }}
     {% endcall %}
 {% endblock %}
+
+{% block auth_alternatives %}
+    {% include 'core/auth/partials/passkey_login.html' %}
+{% endblock %}

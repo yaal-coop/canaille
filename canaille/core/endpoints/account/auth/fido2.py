@@ -12,6 +12,7 @@ from canaille.app.i18n import gettext as _
 from canaille.app.templating import render_template
 from canaille.backends import Backend
 from canaille.core.auth import AuthenticationSession
+from canaille.core.auth import is_factor_configured
 from canaille.core.endpoints.forms import Fido2CredentialsForm
 
 from . import bp
@@ -127,7 +128,7 @@ def profile_auth_fido2(user, edited_user):
     if not current_app.features.has_fido:
         abort(404)
 
-    if "fido2" not in current_app.config["CANAILLE"]["AUTHENTICATION_FACTORS"]:
+    if not is_factor_configured("fido2"):
         abort(404)
 
     menuitem = "profile" if user.id == edited_user.id else "users"

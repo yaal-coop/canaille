@@ -1,0 +1,12 @@
+{#
+Displays a link to log in with a passkey, on the first step of the usual login.
+#}
+{% if has_passkey_login and not g.auth.achieved %}
+    <div class="ui horizontal divider">{{ _("Or") }}</div>
+    <div class="ui center aligned basic segment">
+        <a href="{{ url_for('core.auth.fido2.passkey') }}" class="ui button" id="passkey-login" hx-boost="false">
+            <i class="key icon"></i>
+            {% trans %}Log in with a passkey{% endtrans %}
+        </a>
+    </div>
+{% endif %}

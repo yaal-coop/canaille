@@ -22,6 +22,7 @@ from canaille.core.auth import AuthenticationSession
 from canaille.core.auth import get_user_from_login
 from canaille.core.auth import login_placeholder
 from canaille.core.auth import needs_password_initialization
+from canaille.core.auth import passkey_path
 from canaille.core.auth import redirect_to_next_auth_step
 
 from ..forms import LoginForm
@@ -43,6 +44,7 @@ bp.register_blueprint(fido.bp)
 def global_processor():
     return {
         "menu": False,
+        "has_passkey_login": current_app.features.has_fido and bool(passkey_path()),
     }
 
 
@@ -85,7 +87,7 @@ def login(username=None):
             )
             return redirect(url_for("core.account.profile_edition", edited_user=user))
 
-    g.auth = AuthenticationSession.update(user_name=username)
+    g.auth = AuthenticationSession.update(user_name=username, user_id=None)
     g.auth.reset_auth_steps()
 
     if username:
@@ -98,6 +100,10 @@ def login(username=None):
     form = LoginForm(request.form or None)
     form["login"].render_kw["placeholder"] = login_placeholder()
 
+    if form.action.data == "passkey":
+        g.auth.remember = form.remember.data
+        return redirect(url_for("core.auth.fido2.passkey"))
+
     if not form.validate_on_submit():
         if not request.form or form.mutated:
             return render_template(
@@ -108,7 +114,9 @@ def login(username=None):
 
         flash(_("Login failed. Please check your information."), "error")
         return render_template(
-            "core/login.html", form=form, login_history=get_login_history()
+            "core/login.html",
+            form=form,
+            login_history=get_login_history(),
         )
 
     user = get_user_from_login(form.login.data)
