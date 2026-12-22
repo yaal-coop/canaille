@@ -47,6 +47,9 @@ def auth_step(step_name=None):
 
         @wraps(view_function)
         def decorator(*args, **kwargs):
+            if g.auth and g.auth.is_enrollment:
+                g.auth = None
+
             if not g.auth:
                 if g.session:
                     return redirect(url_for("core.account.index"))
@@ -198,7 +201,7 @@ class AuthenticationSession:
     @classmethod
     def update(cls, **kwargs):
         """Update existing AuthenticationSession from g.auth or create a new one with given parameters."""
-        if g.auth:
+        if g.auth and not g.auth.is_enrollment:
             # Update existing session with new parameters
             for key, value in kwargs.items():
                 setattr(g.auth, key, value)
@@ -209,6 +212,14 @@ class AuthenticationSession:
 
     def save(self) -> None:
         session["auth"] = self.serialize()
+
+    @property
+    def is_enrollment(self) -> bool:
+        """Whether a logged-in user is adding a factor from their profile.
+
+        Such a session skips the other factors, so it must never be used to log in.
+        """
+        return bool(self.data.get("enrollment"))
 
     @property
     def current_step(self):
@@ -247,7 +258,7 @@ def can_enroll_factor(step, has_factor) -> bool:
     if not g.auth.user or not g.auth.is_current_step(step):
         return False
 
-    if g.auth.data.get("enrollment"):
+    if g.auth.is_enrollment:
         return bool(g.session) and g.session.user.id == g.auth.user.id
 
     return bool(g.auth.achieved) and not has_factor
