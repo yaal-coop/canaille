@@ -457,3 +457,18 @@ def test_get_login_history_from_cookie_corrupted_cookie(testclient):
     ):
         result = _get_login_history_from_cookie()
         assert result == []
+
+
+def test_known_user_is_forgotten_when_the_login_changes(testclient, user, admin):
+    """The name of a user who never logged in on the device is not displayed."""
+    with testclient.session_transaction() as session:
+        session["login_history"] = ["user"]
+
+    res = testclient.get("/login/user", status=302).follow(status=200)
+    assert user.name in res.text
+
+    res = testclient.get("/login", status=200)
+    res.form["login"] = "admin"
+    res = res.form.submit(status=302).follow(status=200)
+    assert "admin" in res.text
+    assert admin.name not in res.text

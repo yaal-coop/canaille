@@ -202,6 +202,8 @@ class AuthenticationSession:
             # Update existing session with new parameters
             for key, value in kwargs.items():
                 setattr(g.auth, key, value)
+            if "user_name" in kwargs:
+                g.auth.known_user = is_user_in_login_history(g.auth.user_name)
             return g.auth
         else:
             # Create new session

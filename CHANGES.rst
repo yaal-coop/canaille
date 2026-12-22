@@ -12,6 +12,11 @@ Security
 - Clients without a scope can only get the scopes that users can consent to.
   Clients that need other scopes, such as the SCIM scopes, must list them in their scope.
 
+Fixed
+^^^^^
+- The login page does not show the name and photo of users who never logged in on the device,
+  when another user had been selected before.
+
 Changed
 ^^^^^^^
 - Logged out users who follow an authorization request with an error,
