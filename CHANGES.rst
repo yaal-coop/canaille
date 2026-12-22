@@ -8,6 +8,8 @@ Security
 - Adding an authenticator application does not count as a new login anymore.
 - On a shared browser, users who set up an authenticator application during the login
   could get the same secret as the previous user who tried to log in.
+- Locked users could set up an authenticator application or a passkey during the login,
+  and use it after their account was unlocked.
 - Canaille does not start when ``AUTHENTICATION_FACTORS`` is empty.
   Before, an empty list allowed anyone to log in without any factor.
 
