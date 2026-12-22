@@ -6,16 +6,19 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: canaille 0.4.2\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: contact@yaal.coop\n"
 "POT-Creation-Date: 2026-10-29 22:17+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-22 14:54+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/canaille/"
+"documentation/sv/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sv\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../development/changelog.rst:2
 #: e92584806f6d4142a7c351d7753e9cf7
@@ -3914,7 +3917,7 @@ msgstr ""
 #: 85999893801547758c42adc6ffe9d7d4
 #: f140581299904ae6aaadd46da8068f4a
 msgid "Documentation"
-msgstr ""
+msgstr "Dokumentation"
 
 #: ../../CONTRIBUTING.rst:239
 #: 7fcae2f0573e40f0bf530e1a97ac182c
@@ -4545,7 +4548,7 @@ msgstr ""
 #: 4740eeb37810461a9cef3a25ab73ebe9
 #: 4740eeb37810461a9cef3a25ab73ebe9
 msgid "Group edition"
-msgstr ""
+msgstr "Redigera grupp"
 
 #: ../features.rst:63
 #: de74ad452cf94c628959493f1b6fa069
@@ -4648,7 +4651,7 @@ msgstr ""
 #: ../features.rst:130
 #: 0a4ed25a01a34bc7b5caee083db6cbb4
 msgid "Account locking"
-msgstr ""
+msgstr "Lås konto"
 
 #: ../features.rst:132
 #: 9be8eb76d4cf47c186e6aa463ea555c6
@@ -4683,7 +4686,7 @@ msgstr ""
 #: ../features.rst:146
 #: 0ebc292cac554d6f99d974193b78e77f
 msgid "Account deletion"
-msgstr ""
+msgstr "Ta bort konto"
 
 #: ../features.rst:148
 #: 64e7a71008bf448f956789f578b2913d
@@ -4722,7 +4725,7 @@ msgstr ""
 #: ../features.rst:170
 #: dab6d7e200004262b3bcc4f3c7521250
 msgid "Password reset"
-msgstr ""
+msgstr "Återställ lösenord"
 
 #: ../features.rst:172
 #: 5545d67caf5c4db0bc169367c1275b90
@@ -4732,7 +4735,7 @@ msgstr ""
 #: ../features.rst:178
 #: c8fe5aec1cfc432cbca825b1c0d4664b
 msgid "Password initialization"
-msgstr ""
+msgstr "Ställa in lösenord"
 
 #: ../features.rst:185
 #: ../../<autotemplate>:1
@@ -5055,7 +5058,7 @@ msgstr ""
 #: ../features.rst:387
 #: a91b89b9e89e44aebb18f31859b3d3e7
 msgid "Token revokation"
-msgstr ""
+msgstr "Återkallande av token"
 
 #: ../features.rst:388
 #: 7e5f97bacc06416a99d72e929a5e3615
@@ -6021,7 +6024,7 @@ msgstr ""
 #: ../howtos/provisioning.rst:55
 #: 494895c7629e4d94a582e1b39484cd53
 msgid "Authentication"
-msgstr ""
+msgstr "Autentisering"
 
 #: ../howtos/provisioning.rst:57
 #: 8e441a5f8520408798da693277df41c6
@@ -6305,7 +6308,7 @@ msgstr ""
 #: ../howtos/sso.rst:103
 #: 5706c1ab60404e97b3a330c366c71de5
 msgid "Owners"
-msgstr ""
+msgstr "Ägare"
 
 #: ../howtos/sso.rst:105
 #: 93720212035c45cf8fa5036c997b55d5
@@ -6390,34 +6393,34 @@ msgstr ""
 #: ../howtos/sso.rst:151
 #: 9be0da0011fc4b95828be2d69af91f12
 msgid "Name"
-msgstr ""
+msgstr "Namn"
 
 #: ../howtos/sso.rst:153
 #: 45145b888f7f4d07a20ccbe7e85d0bcd
 msgid "This is the name that will be displayed on the web interface, and notably on the consent page."
-msgstr ""
+msgstr "Namnet som visas i webbgränssnittet, bland annat på samtyckessidan."
 
 #: ../howtos/sso.rst:156
 #: 9867d50410944d799f7bc9cd29a23eea
 msgid "Contacts"
-msgstr ""
+msgstr "Kontaktpersoner"
 
 #: ../howtos/sso.rst:158
 #: 463c171575d64136837b2ac93004e244
 msgid "Those are the email addresses of people responsible for the client."
-msgstr ""
+msgstr "E-postadresser till personer som ansvarar för klienten."
 
 #: ../howtos/sso.rst:161
 #: 5edc975d4f8a494a967296114e4111b7
 msgid "URI"
-msgstr ""
+msgstr "URI"
 
 #: ../../canaille/oidc/basemodels.py:docstring of canaille.oidc.basemodels.Client.client_uri:1
 #: ../howtos/sso.rst:163
 #: 6fc49492b3f3401eb074bde581853282
 #: 140708f271d14ca0881ef28e19fe4386
 msgid "URL string of a web page providing information about the client."
-msgstr ""
+msgstr "URL till en webbsida med information om klienten."
 
 #: ../howtos/sso.rst:167
 #: 36cd370180ae4453814d2c3520b9cd1f
@@ -6427,32 +6430,34 @@ msgstr ""
 #: ../howtos/sso.rst:171
 #: 5b2ba15ac9e44674b28f91d8c18798df
 msgid "Redirect URIs"
-msgstr ""
+msgstr "Omdirigerings-URI:er"
 
 #: ../howtos/sso.rst:173
 #: 3911a6edcc044bfe82d894027b38d032
 msgid "URIs for use in redirect-based flows such as the authorization code and implicit flows."
 msgstr ""
+"URI:er som används i omdirigeringsbaserade flöden, till exempel "
+"auktoriseringskodflödet och det implicita flödet."
 
 #: ../howtos/sso.rst:176
 #: 1f3a6da9b9b649a3882b163aec87fb36
 msgid "Post logout redirect URIs"
-msgstr ""
+msgstr "Omdirigerings-URI:er efter utloggning"
 
 #: ../howtos/sso.rst:178
 #: 8846aaddd79341c58d9696362fa88605
 msgid "URIs that the client may redirect users to after logging them out."
-msgstr ""
+msgstr "URI:er som klienten får omdirigera användare till efter utloggning."
 
 #: ../howtos/sso.rst:183
 #: 5fd7ec331a9a4b52a68981e1c0d133ba
 msgid "Grant types"
-msgstr ""
+msgstr "Beviljandetyper"
 
 #: ../howtos/sso.rst:185
 #: 980b47ade9ec46f682095e6249ae5045
 msgid "Grant types that the client can use at the token endpoint."
-msgstr ""
+msgstr "Beviljandetyper som klienten kan använda vid tokenändpunkten."
 
 #: ../howtos/sso.rst:187
 #: 9637c3aeb9134097ada901fc5be24a9e
@@ -6494,7 +6499,7 @@ msgstr ""
 #: 28f76a2762744166944853c80c65f7c8
 #: 28f76a2762744166944853c80c65f7c8
 msgid "Scope"
-msgstr ""
+msgstr "Omfattning"
 
 #: ../howtos/sso.rst:203
 #: 476a2ce432f345e88bfd77c0c44af7b3
@@ -6504,12 +6509,12 @@ msgstr ""
 #: ../howtos/sso.rst:207
 #: ba6a769b5d9b4a2da346892448f04399
 msgid "Response types"
-msgstr ""
+msgstr "Svarstyper"
 
 #: ../howtos/sso.rst:209
 #: 0e03fb27213e47c7943c52880699c5b4
 msgid "Response types that the client can use at the authorization endpoint."
-msgstr ""
+msgstr "Svarstyper som klienten kan använda vid auktoriseringsändpunkten."
 
 #: ../howtos/sso.rst:211
 #: e3a2bd49c6e44438837ffb2b1e2c42f3
@@ -6524,12 +6529,12 @@ msgstr ""
 #: ../howtos/sso.rst:215
 #: d6633026e4094804acfc0eae3b3a80be
 msgid "Token endpoint authentication method"
-msgstr ""
+msgstr "Autentiseringsmetod för tokenändpunkten"
 
 #: ../howtos/sso.rst:217
 #: 0de019548a364ccbbb625c7ad3b25f75
 msgid "Authentication method that the client will use at the token endpoint."
-msgstr ""
+msgstr "Autentiseringsmetod som klienten använder vid tokenändpunkten."
 
 #: ../howtos/sso.rst:219
 #: b84a9be3005d4657a175f21bf9947078
@@ -6559,7 +6564,7 @@ msgstr ""
 #: ../howtos/sso.rst:229
 #: bd95a2f9671f4efd8f1ea3d532e72dbe
 msgid "Audience"
-msgstr ""
+msgstr "Mottagare"
 
 #: ../../canaille/oidc/basemodels.py:docstring of canaille.oidc.basemodels.Client.audience:1
 #: ../howtos/sso.rst:231
@@ -6567,81 +6572,84 @@ msgstr ""
 #: ab94d96724644ca3870c147793826971
 msgid "The other clients that are intended to use the tokens emitted by this client."
 msgstr ""
+"De andra klienterna som ska använda token som utfärdas av den här klienten."
 
 #: ../howtos/sso.rst:234
 #: 9db18c677b204b3dbe6f0003e09ed018
 msgid "Logo URI"
-msgstr ""
+msgstr "Logotypens URI"
 
 #: ../howtos/sso.rst:236
 #: 77d1b89ba45f42859595b3daca9c8cbd
 msgid "An URL for the logo of this client."
-msgstr ""
+msgstr "URL till klientens logotyp."
 
 #: ../howtos/sso.rst:239
 #: 9400abf9ed094344895f4b1fdbb06aba
 msgid "Terms of service URI"
-msgstr ""
+msgstr "URI för användarvillkor"
 
 #: ../howtos/sso.rst:241
 #: 15463ffa7b7547db90ec087f985808bd
 msgid "URL to the terms of service of the client."
-msgstr ""
+msgstr "URL till klientens användarvillkor."
 
 #: ../howtos/sso.rst:244
 #: e9a5696041f14d78938b774b255588c9
 msgid "Policy URI"
-msgstr ""
+msgstr "URI för policy"
 
 #: ../howtos/sso.rst:246
 #: 2316bf07c3414c1ea9276766adcf6ecd
 msgid "URL to the privacy policy of the client."
-msgstr ""
+msgstr "URL till integritetspolicyn."
 
 #: ../howtos/sso.rst:249
 #: fd21bfd4d074492999f4803331dbd5e3
 msgid "Software ID"
-msgstr ""
+msgstr "Programvaru-ID"
 
 #: ../howtos/sso.rst:251
 #: f55011fc85224a10a0c00f37ecee99ab
 msgid "Unique identifier for this client, that should be stable in time and common for all identity providers."
 msgstr ""
+"Unik identifierare för klienten, som bör vara beständig och gemensam för "
+"alla identitetsleverantörer."
 
 #: ../howtos/sso.rst:254
 #: 0168d045d5fa42848ac69d4ae2b94188
 msgid "Software Version"
-msgstr ""
+msgstr "Programvaruversion"
 
 #: ../howtos/sso.rst:256
 #: ac6cb56b72be494fb51ba510272aaa8c
 msgid "The version of the client."
-msgstr ""
+msgstr "Klientens version."
 
 #: ../howtos/sso.rst:259
 #: 69464da763d24cbd866517cdb5824bc3
 msgid "JSON Web Keys"
-msgstr ""
+msgstr "JSON Web-nycklar"
 
 #: ../howtos/sso.rst:261
 #: 46dc9d8b0f3b40f1a46bdcf138669083
 msgid "The public JSON Web Keys of the client."
-msgstr ""
+msgstr "Klientens offentliga JSON Web-nycklar."
 
 #: ../howtos/sso.rst:264
 #: b135eeca19bc43a4a76564f98c90c6b1
 msgid "JSON Web Keys URI"
-msgstr ""
+msgstr "URI för JSON Web-nycklar"
 
 #: ../howtos/sso.rst:266
 #: bbc59c224b834aa6aec163dc870c7893
 msgid "The URI that points to the public JSON Web Keys of the client."
-msgstr ""
+msgstr "URI till klientens offentliga JSON Web-nycklar."
 
 #: ../howtos/sso.rst:269
 #: b73166e6552d409ab1d3cccad73941ae
 msgid "Trusted"
-msgstr ""
+msgstr "Betrodd"
 
 #: ../howtos/sso.rst:271
 #: 456c02fa26d447ba91e9084e22d71e9a
@@ -8920,7 +8928,7 @@ msgstr ""
 #: ../references/alternatives.rst:290
 #: 6150c1e56dd64968a659f0bc6973eb66
 msgid "Password"
-msgstr ""
+msgstr "Lösenord"
 
 #: ../references/alternatives.rst:291
 #: c6e7cc3e329b4e74bb4914cfe859313e
@@ -8940,7 +8948,7 @@ msgstr ""
 #: ../references/alternatives.rst:294
 #: 6071ee245cc64c87a24eb6415b8eb049
 msgid "Email"
-msgstr ""
+msgstr "E-postadress"
 
 #: ../references/alternatives.rst:295
 #: a7921d0a7b9b4c2dbf967d55790f535c
@@ -14350,7 +14358,7 @@ msgstr ""
 #: ../references/security.rst:22
 #: 134770866f41416fb912bc9f24307ab5
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: ../references/security.rst:23
 #: 719690c59e294dffbcc6145baa616914
