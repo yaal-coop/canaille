@@ -1,5 +1,6 @@
 """Test that adding a factor from the profile cannot be used to log in."""
 
+import datetime
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
@@ -136,3 +137,26 @@ def test_otp_secret_is_not_shared_between_users(testclient, backend, user, admin
             secrets.append(session["auth"]["data"]["otp_user_secret"])
 
     assert secrets[0] != secrets[1]
+
+
+@pytest.mark.parametrize("factor", ["otp", "fido2"])
+def test_locked_users_cannot_enroll_a_factor(testclient, backend, user, smtpd, factor):
+    """Locked users cannot set up a factor during the login."""
+    if backend.__class__.__name__ == "LDAPBackend":
+        pytest.skip("Neither passkeys nor account locking are tested with LDAP")
+
+    testclient.app.config["CANAILLE"]["AUTHENTICATION_FACTORS"] = ["email", factor]
+    user.secret_token = None
+    user.lock_date = datetime.datetime.now(datetime.UTC) - datetime.timedelta(days=1)
+    backend.save(user)
+
+    testclient.post("/login", {"login": "user"}, status=302)
+    testclient.get("/auth/email", status=200)
+    backend.reload(user)
+    res = testclient.post("/auth/email", {"otp": user.one_time_password}, status=302)
+    assert res.location == f"/auth/{factor}"
+
+    res = testclient.get(f"/auth/{factor}-setup", status=302)
+    assert res.location == f"/auth/{factor}"
+    res = testclient.get(f"/auth/{factor}", status=302)
+    assert res.location == "/login"

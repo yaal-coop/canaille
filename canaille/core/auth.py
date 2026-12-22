@@ -263,6 +263,9 @@ def can_enroll_factor(step, has_factor) -> bool:
     if not g.auth.user or not g.auth.is_current_step(step):
         return False
 
+    if current_app.features.has_account_lockability and g.auth.user.locked:
+        return False
+
     if g.auth.is_enrollment:
         return bool(g.session) and g.session.user.id == g.auth.user.id
 

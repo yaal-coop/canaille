@@ -11,6 +11,8 @@ Security
   This also deletes their tokens.
 - On a shared browser, users who set up an authenticator application during the login
   could get the same secret as the previous user who tried to log in.
+- Locked users could set up an authenticator application or a passkey during the login,
+  and use it after their account was unlocked.
 - Canaille does not start when :attr:`~canaille.core.configuration.CoreSettings.AUTHENTICATION_FACTORS` is empty.
   Before, an empty list allowed anyone to log in without any factor.
 - Users who started to add a passkey or an authenticator application from their profile,
