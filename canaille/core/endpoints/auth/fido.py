@@ -362,7 +362,7 @@ def verify_registration_response_view():
     )
     flash(_("Passkey successfully registered."), "success")
 
-    if g.auth.data.get("enrollment"):
+    if g.auth.is_enrollment:
         g.auth = None
         session.pop("auth", None)
         session.pop("redirect-after-login", None)

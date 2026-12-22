@@ -156,6 +156,29 @@ def test_ui_locales_switch_user(testclient, logged_user, client):
     res.mustcontain('<html lang="fr">')
 
 
+def test_switch_user_keeps_the_client(testclient, logged_user, client):
+    """The login page still displays the client after the user asked to switch account."""
+    res = testclient.get(
+        "/oauth/authorize",
+        params={
+            "response_type": "code",
+            "client_id": client.client_id,
+            "scope": "openid profile",
+            "nonce": "somenonce",
+            "redirect_uri": "https://client.test/redirect1",
+            "ui_locales": "fr",
+        },
+        status=200,
+    )
+    res = res.form.submit(name="answer", value="logout", status=302)
+    assert res.location == "/logout"
+    res.follow(status=302)
+
+    res = testclient.get("/login", status=200)
+    res.mustcontain('<html lang="fr">')
+    res.mustcontain(client.client_name)
+
+
 def test_ui_locales_in_request_object(testclient, logged_user, client, client_jwk):
     """The ui_locales of a request object replaces the one of the query."""
     request_obj = jwt.encode(

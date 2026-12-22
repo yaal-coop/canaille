@@ -11,6 +11,9 @@ Security
   This also deletes their tokens.
 - Canaille does not start when :attr:`~canaille.core.configuration.CoreSettings.AUTHENTICATION_FACTORS` is empty.
   Before, an empty list allowed anyone to log in without any factor.
+- Users who started to add a passkey or an authenticator application from their profile,
+  then stopped and logged out, could log in again on the same browser with this factor only.
+- Adding an authenticator application does not count as a new login anymore.
 - Clients without a scope can only get the scopes that users can consent to.
   Clients that need other scopes, such as the SCIM scopes, must list them in their scope.
 

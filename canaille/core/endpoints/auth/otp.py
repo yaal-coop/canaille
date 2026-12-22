@@ -7,6 +7,7 @@ from flask import flash
 from flask import g
 from flask import redirect
 from flask import request
+from flask import session
 from flask import url_for
 
 from canaille.app import get_b64encoded_qr_image
@@ -155,6 +156,13 @@ def setup():
         f"OTP authentication factor reset for {g.auth.user.user_name}"
     )
     flash(_("Authenticator application correctly configured."), "success")
+
+    if g.auth.is_enrollment:
+        g.auth = None
+        session.pop("redirect-after-login", None)
+        return redirect(
+            url_for("core.account.auth.profile_auth_otp", edited_user=g.session.user)
+        )
 
     g.auth.set_step_finished("otp")
     return redirect_to_next_auth_step()
