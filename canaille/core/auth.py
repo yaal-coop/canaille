@@ -206,6 +206,9 @@ class AuthenticationSession:
             for key, value in kwargs.items():
                 setattr(g.auth, key, value)
             if "user_name" in kwargs:
+                # Never reuse for a user what was generated for another one.
+                g.auth.data.pop("otp_user_secret", None)
+                g.auth.data.pop("fido_challenge", None)
                 g.auth.known_user = is_user_in_login_history(g.auth.user_name)
             return g.auth
         else:

@@ -117,3 +117,22 @@ def test_adding_an_otp_is_not_a_login(testclient, backend, logged_user):
         assert session["sessions"] == sessions
         assert "auth" not in session
         assert "redirect-after-login" not in session
+
+
+def test_otp_secret_is_not_shared_between_users(testclient, backend, user, admin):
+    """The OTP secret displayed to a user is not displayed to the next one."""
+    testclient.app.config["CANAILLE"]["AUTHENTICATION_FACTORS"] = ["password", "otp"]
+    secrets = []
+    for account, password in (
+        (admin, "admin"),
+        (user, "correct horse battery staple"),
+    ):
+        account.secret_token = None
+        backend.save(account)
+        testclient.post("/login", {"login": account.user_name}, status=302)
+        testclient.post("/auth/password", {"password": password}, status=302)
+        testclient.get("/auth/otp-setup", status=200)
+        with testclient.session_transaction() as session:
+            secrets.append(session["auth"]["data"]["otp_user_secret"])
+
+    assert secrets[0] != secrets[1]
