@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: canaille 0.4.2\n"
 "Report-Msgid-Bugs-To: contact@yaal.coop\n"
 "POT-Creation-Date: 2026-10-29 22:17+0100\n"
-"PO-Revision-Date: 2026-12-22 14:54+0000\n"
+"PO-Revision-Date: 2026-12-23 15:51+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/canaille/"
@@ -6499,7 +6499,7 @@ msgstr ""
 #: 28f76a2762744166944853c80c65f7c8
 #: 28f76a2762744166944853c80c65f7c8
 msgid "Scope"
-msgstr "Omfattning"
+msgstr "Omfång"
 
 #: ../howtos/sso.rst:203
 #: 476a2ce432f345e88bfd77c0c44af7b3
