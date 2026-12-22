@@ -2,10 +2,10 @@
 
 Displays all possible WebAuthn error messages (hidden by default).
 
-:param attached: If true, use 'attached' style instead of 'icon' style.
+:param attached: If true, attach the messages to the next segment.
 :type attached: bool
 #}
-{% set style = 'attached' if attached|default(false) else 'icon' %}
+{% set style = 'attached icon' if attached|default(false) else 'icon' %}
 
 <div class="ui negative {{ style }} message hidden error-message" id="webauthn-error">
     <i class="exclamation triangle icon"></i>

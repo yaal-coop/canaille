@@ -1286,3 +1286,16 @@ def test_unknown_login_authentication_fails(testclient):
 
     res = testclient.post_json("/auth/fido2", {"rawId": fake_id}, status=400)
     assert res.json == {"success": False, "error": "Credential not found"}
+
+
+@patch("webauthn.verify_registration_response")
+def test_registration_does_not_change_the_next_login(
+    mock_verify, testclient, logged_user
+):
+    """The registration does not leave a redirection for the next login."""
+    mock_registration(mock_verify)
+    testclient.get("/profile/user/auth/fido2", status=302)
+    testclient.get("/auth/fido2-setup", status=200)
+    testclient.post_json("/auth/fido2-setup", REGISTRATION_RESPONSE, status=200)
+    with testclient.session_transaction() as session:
+        assert "redirect-after-login" not in session

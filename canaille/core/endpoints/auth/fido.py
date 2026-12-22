@@ -365,6 +365,7 @@ def verify_registration_response_view():
     if g.auth.data.get("enrollment"):
         g.auth = None
         session.pop("auth", None)
+        session.pop("redirect-after-login", None)
         redirect_url = url_for(
             "core.account.auth.profile_auth_fido2",
             edited_user=g.session.user,

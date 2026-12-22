@@ -16,6 +16,8 @@ Fixed
 ^^^^^
 - The login page does not show the name and photo of users who never logged in on the device,
   when another user had been selected before.
+- Users are not redirected to their passkeys at the login that follows a passkey registration.
+- The icon of the error messages is displayed next to the text on the passkey registration page.
 
 Changed
 ^^^^^^^
