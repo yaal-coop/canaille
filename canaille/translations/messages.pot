@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-19 15:16+0100\n"
+"POT-Creation-Date: 2026-12-22 17:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -92,43 +92,43 @@ msgstr ""
 msgid "LDAP authentication failed with user '{user}'"
 msgstr ""
 
-#: canaille/core/auth.py:55 canaille/core/endpoints/auth/otp.py:100
+#: canaille/core/auth.py:58 canaille/core/endpoints/auth/otp.py:101
 msgid "Cannot remember the login you attempted to sign in with."
 msgstr ""
 
-#: canaille/core/auth.py:264
+#: canaille/core/auth.py:282
 msgid ""
 "This authentication method is not set up for your account. Please contact"
 " your administrator."
 msgstr ""
 
-#: canaille/core/auth.py:301
+#: canaille/core/auth.py:319
 msgid "Too many failed attempts. Please try again later."
 msgstr ""
 
-#: canaille/core/auth.py:319 canaille/core/endpoints/account/__init__.py:847
+#: canaille/core/auth.py:337 canaille/core/endpoints/account/__init__.py:847
 #, python-format
 msgid "Connection successful. Welcome %(user)s"
 msgstr ""
 
-#: canaille/core/auth.py:334
+#: canaille/core/auth.py:352
 msgid "An error happened during your authentication process. Please try again."
 msgstr ""
 
-#: canaille/core/auth.py:368
+#: canaille/core/auth.py:386
 msgid "John Doe"
 msgstr ""
 
-#: canaille/core/auth.py:369 canaille/core/endpoints/forms.py:196
+#: canaille/core/auth.py:387 canaille/core/endpoints/forms.py:196
 #: canaille/core/endpoints/forms.py:678
 msgid "jdoe"
 msgstr ""
 
-#: canaille/core/auth.py:370
+#: canaille/core/auth.py:388
 msgid "john.doe@example.com"
 msgstr ""
 
-#: canaille/core/auth.py:377
+#: canaille/core/auth.py:395
 msgid " or "
 msgstr ""
 
@@ -870,9 +870,9 @@ msgid "All sessions have been closed."
 msgstr ""
 
 #: canaille/core/endpoints/auth/email.py:74
-#: canaille/core/endpoints/auth/otp.py:56
-#: canaille/core/endpoints/auth/otp.py:74
-#: canaille/core/endpoints/auth/otp.py:139
+#: canaille/core/endpoints/auth/otp.py:57
+#: canaille/core/endpoints/auth/otp.py:75
+#: canaille/core/endpoints/auth/otp.py:140
 #: canaille/core/endpoints/auth/sms.py:74
 msgid "The passcode you entered is invalid. Please try again."
 msgstr ""
@@ -897,7 +897,7 @@ msgstr ""
 msgid "Passkey successfully registered."
 msgstr ""
 
-#: canaille/core/endpoints/auth/otp.py:157
+#: canaille/core/endpoints/auth/otp.py:158
 msgid "Authenticator application correctly configured."
 msgstr ""
 
