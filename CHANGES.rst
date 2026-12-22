@@ -9,6 +9,8 @@ Security
   Dynamic client registration now refuses the ``client_credentials`` and ``jwt-bearer`` grants.
   If registration was open, delete the unknown clients that have these grants.
   This also deletes their tokens.
+- Canaille does not start when :attr:`~canaille.core.configuration.CoreSettings.AUTHENTICATION_FACTORS` is empty.
+  Before, an empty list allowed anyone to log in without any factor.
 - Clients without a scope can only get the scopes that users can consent to.
   Clients that need other scopes, such as the SCIM scopes, must list them in their scope.
 
