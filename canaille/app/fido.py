@@ -8,6 +8,7 @@ from flask import current_app
 from flask import request
 from webauthn.helpers.structs import AuthenticatorTransport
 from webauthn.helpers.structs import PublicKeyCredentialDescriptor
+from webauthn.helpers.structs import UserVerificationRequirement
 
 from canaille.app import get_current_domain
 
@@ -46,6 +47,17 @@ def get_rp_name() -> str:
 def get_origin() -> str:
     """Get expected origin URL for WebAuthn operations."""
     return f"{request.scheme}://{request.host}"
+
+
+def get_user_verification(is_first_factor: bool) -> UserVerificationRequirement:
+    """Get the user verification requirement.
+
+    By default, passkeys must verify the user when no other factor did it before.
+    """
+    default = "required" if is_first_factor else "preferred"
+    return UserVerificationRequirement(
+        current_app.config["CANAILLE"]["FIDO_USER_VERIFICATION"] or default
+    )
 
 
 def serialize_transports(transports: list[str] | None) -> str | None:

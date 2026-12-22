@@ -10,6 +10,7 @@ from canaille.app.flask import user_needed
 from canaille.app.i18n import gettext as _
 from canaille.app.templating import render_template
 from canaille.backends import Backend
+from canaille.core.auth import is_factor_configured
 from canaille.core.endpoints.forms import build_profile_form
 from canaille.core.mails import generate_password_reset_url_or_code
 from canaille.core.mails import send_password_initialization_mail
@@ -27,7 +28,7 @@ def profile_auth_password(user, edited_user):
     ):
         abort(404)
 
-    if "password" not in current_app.config["CANAILLE"]["AUTHENTICATION_FACTORS"]:
+    if not is_factor_configured("password"):
         abort(404)
 
     menuitem = "profile" if user.id == edited_user.id else "users"

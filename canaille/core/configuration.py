@@ -18,6 +18,13 @@ from canaille.app.configuration import CommaSeparatedList
 DEFAULT_SMTP_PORT = 25
 
 
+def get_authentication_paths(factors: list[str] | list[list[str]]) -> list[list[str]]:
+    """Return the authentication paths, for a single path or a list of paths."""
+    if factors and isinstance(factors[0], list):
+        return factors
+    return [factors]
+
+
 class SMTPSettings(BaseModel):
     """The SMTP configuration. Belong in the ``CANAILLE.SMTP`` namespace.
 
@@ -387,7 +394,7 @@ class CoreSettings(BaseModel):
     """If :py:data:`True`, then users will have to wait for an increasingly
     long time between each failed login attempt."""
 
-    AUTHENTICATION_FACTORS: list[str] = ["password"]
+    AUTHENTICATION_FACTORS: list[str] | list[list[str]] = ["password"]
     """The authentication factors.
 
     Users will need to authenticate with factors in the order of this list.
@@ -398,14 +405,37 @@ class CoreSettings(BaseModel):
     .. code-block:: toml
 
         AUTHENTICATION_FACTORS = ["password", "otp"]
+
+    This can also be a list of paths. Users log in when they complete one path.
+    For instance, users can log in with a password and a one-time passcode,
+    or with a passkey only:
+
+    .. code-block:: toml
+
+        AUTHENTICATION_FACTORS = [["password", "otp"], ["fido2"]]
+
+    When a path starts with ``fido2``, the login page has a button to log in
+    with a passkey, without typing a login. Users who type their login follow
+    the other path. There can be one path that starts with ``fido2``,
+    and one path that starts with another factor.
     """
 
     @field_validator("AUTHENTICATION_FACTORS", mode="after")
     @classmethod
-    def validate_authentication_factors(cls, value: list[str]) -> list[str]:
-        """Refuse an empty list, that would let anyone log in."""
-        if not value:
-            raise ValueError("Authentication factors cannot be empty")
+    def validate_authentication_paths(
+        cls, value: list[str] | list[list[str]]
+    ) -> list[str] | list[list[str]]:
+        """Refuse the empty paths and the paths that users cannot choose."""
+        paths = get_authentication_paths(value)
+        if not all(paths):
+            raise ValueError("Authentication paths cannot be empty")
+
+        passkey_paths = [path for path in paths if path[0] == "fido2"]
+        if len(passkey_paths) > 1 or len(paths) - len(passkey_paths) > 1:
+            raise ValueError(
+                "There can be only one authentication path that starts with 'fido2', "
+                "and one that starts with another factor"
+            )
 
         return value
 
@@ -422,14 +452,18 @@ class CoreSettings(BaseModel):
     FIDO_TIMEOUT: datetime.timedelta = datetime.timedelta(seconds=60)
     """Timeout for FIDO2/WebAuthn operations."""
 
-    FIDO_USER_VERIFICATION: Literal["required", "preferred", "discouraged"] = (
-        "preferred"
+    FIDO_USER_VERIFICATION: Literal["required", "preferred", "discouraged"] | None = (
+        None
     )
     """User verification requirement for FIDO2/WebAuthn.
 
     - ``required``: User verification (PIN/biometric) is required.
     - ``preferred``: User verification is preferred but not required.
-    - ``discouraged``: User verification should not be used."""
+    - ``discouraged``: User verification should not be used.
+
+    If unset, user verification is required when ``fido2`` is the first
+    authentication factor, and preferred when it comes after another factor.
+    Without user verification, a stolen security key is enough to pass this step."""
 
     FIDO_ATTESTATION: Literal["none", "indirect", "direct"] = "none"
     """Attestation conveyance preference for FIDO2/WebAuthn.
@@ -457,17 +491,22 @@ class CoreSettings(BaseModel):
 
     @model_validator(mode="after")
     def validate_otp_configuration(self) -> Self:
-        if "email" in self.AUTHENTICATION_FACTORS and not self.SMTP:
+        factors = {
+            factor
+            for path in get_authentication_paths(self.AUTHENTICATION_FACTORS)
+            for factor in path
+        }
+        if "email" in factors and not self.SMTP:
             raise ValueError(
                 "Cannot activate email one-time passcode authentication without SMTP"
             )
 
-        if "sms" in self.AUTHENTICATION_FACTORS and not self.SMPP:
+        if "sms" in factors and not self.SMPP:
             raise ValueError(
                 "Cannot activate sms one-time passcode authentication without SMPP"
             )
 
-        if "otp" in self.AUTHENTICATION_FACTORS and not importlib.util.find_spec(
+        if "otp" in factors and not importlib.util.find_spec(
             "otpauth"
         ):  # pragma: no cover
             raise ValueError(

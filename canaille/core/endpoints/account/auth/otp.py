@@ -13,6 +13,7 @@ from canaille.app.i18n import gettext as _
 from canaille.app.templating import render_template
 from canaille.backends import Backend
 from canaille.core.auth import AuthenticationSession
+from canaille.core.auth import is_factor_configured
 
 from . import bp
 
@@ -29,7 +30,7 @@ def profile_auth_otp(user, edited_user):
     if not current_app.features.has_otp:
         abort(404)
 
-    if "otp" not in current_app.config["CANAILLE"]["AUTHENTICATION_FACTORS"]:
+    if not is_factor_configured("otp"):
         abort(404)
 
     menuitem = "profile" if user.id == edited_user.id else "users"

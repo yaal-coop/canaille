@@ -1,4 +1,5 @@
 import datetime
+import hashlib
 import json
 import logging
 import uuid
@@ -6,13 +7,20 @@ from unittest.mock import MagicMock
 from unittest.mock import patch
 
 import pytest
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec
+from webauthn.helpers import encode_cbor
 from webauthn.helpers.bytes_to_base64url import bytes_to_base64url
 from webauthn.helpers.exceptions import InvalidAuthenticationResponse
 from webauthn.helpers.exceptions import InvalidRegistrationResponse
 
+from canaille import create_app
 from canaille.app import models
 from canaille.app.fido import get_fake_credential
 from canaille.core.auth import AuthenticationSession
+
+USER_PRESENT = 0x01
+USER_VERIFIED = 0x04
 
 
 @pytest.fixture
@@ -1299,3 +1307,421 @@ def test_registration_does_not_change_the_next_login(
     testclient.post_json("/auth/fido2-setup", REGISTRATION_RESPONSE, status=200)
     with testclient.session_transaction() as session:
         assert "redirect-after-login" not in session
+
+
+@pytest.fixture
+def passkey_login(testclient):
+    """Allow users to log in with a password and an OTP, or with a passkey."""
+    testclient.app.config["CANAILLE"]["AUTHENTICATION_FACTORS"] = [
+        ["password", "otp"],
+        ["fido2"],
+    ]
+
+
+def passkey_response(credential, user_handle):
+    return {
+        "rawId": bytes_to_base64url(credential.credential_id),
+        "response": {"userHandle": user_handle and bytes_to_base64url(user_handle)},
+    }
+
+
+def passkey_options(testclient):
+    res = testclient.get("/auth/passkey", status=302)
+    assert res.location == "/auth/fido2"
+    page = testclient.get("/auth/fido2", status=200)
+    return page, json.loads(page.pyquery("#webauthn-options").val())
+
+
+@patch("webauthn.verify_authentication_response")
+def test_passkey_login(
+    mock_verify, testclient, user, fido_credential, passkey_login, caplog
+):
+    """Users can log in with a passkey only, without typing their login."""
+    mock_verify.return_value = MagicMock(new_sign_count=1)
+
+    res = testclient.get("/login", status=200)
+    assert res.pyquery("#passkey-login")
+
+    page, options = passkey_options(testclient)
+    assert not options.get("allowCredentials")
+    assert options["userVerification"] == "required"
+    assert page.pyquery("#webauthn-authenticate[data-auto-authenticate]")
+
+    res = testclient.post_json(
+        "/auth/fido2", passkey_response(fido_credential, user.id.encode()), status=200
+    )
+    assert res.json == {"success": True, "redirect": "/"}
+    assert mock_verify.call_args.kwargs["require_user_verification"] is True
+    assert (
+        "canaille",
+        logging.SECURITY,
+        "Successful authentication for user",
+    ) in caplog.record_tuples
+    with testclient.session_transaction() as session:
+        assert session["sessions"][0]["user"] == user.id
+        assert session["sessions"][0]["authentication_methods"] == ["fido2"]
+
+
+@patch("webauthn.verify_authentication_response")
+def test_passkey_login_does_not_use_login_attributes(
+    mock_verify, testclient, user, fido_credential, passkey_login
+):
+    """The passkey owner is logged in, even when user names are not valid logins."""
+    testclient.app.config["CANAILLE"]["LOGIN_ATTRIBUTES"] = ["emails"]
+    testclient.app.config["CANAILLE"]["AUTHENTICATION_FACTORS"] = [
+        ["password"],
+        ["fido2", "otp"],
+    ]
+    mock_verify.return_value = MagicMock(new_sign_count=1)
+
+    passkey_options(testclient)
+    res = testclient.post_json(
+        "/auth/fido2", passkey_response(fido_credential, user.id.encode()), status=200
+    )
+    assert res.json == {"success": True, "redirect": "/auth/otp"}
+    with testclient.session_transaction() as session:
+        assert not session.get("sessions")
+        assert session["auth"]["user_id"] == user.id
+
+    res = testclient.get("/auth/otp", status=200)
+    assert user.user_name in res.text
+
+
+@pytest.mark.parametrize("user_handle", [None, b"another-user"])
+@patch("webauthn.verify_authentication_response")
+def test_passkey_login_with_invalid_user_handle(
+    mock_verify, user_handle, testclient, fido_credential, passkey_login
+):
+    """The user handle must match the owner of the passkey."""
+    passkey_options(testclient)
+    res = testclient.post_json(
+        "/auth/fido2", passkey_response(fido_credential, user_handle), status=400
+    )
+    assert res.json == {"success": False, "error": "Credential not found"}
+    mock_verify.assert_not_called()
+
+
+def test_passkey_login_with_unknown_passkey(testclient, passkey_login):
+    """Unknown passkeys are refused."""
+    passkey_options(testclient)
+    res = testclient.post_json(
+        "/auth/fido2", {"rawId": "dW5rbm93bg", "response": {}}, status=400
+    )
+    assert res.json == {"success": False, "error": "Credential not found"}
+
+
+@patch("webauthn.verify_authentication_response")
+def test_passkey_login_with_locked_account(
+    mock_verify, testclient, user, backend, fido_credential, passkey_login, caplog
+):
+    """Locked users cannot log in with a passkey."""
+    user.lock_date = datetime.datetime.now(datetime.UTC) - datetime.timedelta(days=1)
+    backend.save(user)
+    mock_verify.return_value = MagicMock(new_sign_count=1)
+
+    passkey_options(testclient)
+    res = testclient.post_json(
+        "/auth/fido2", passkey_response(fido_credential, user.id.encode()), status=400
+    )
+    assert res.json == {"success": False, "error": "Your account has been locked."}
+    with testclient.session_transaction() as session:
+        assert not session.get("sessions")
+
+
+@pytest.mark.parametrize("factors", [["password", "fido2"], [["password"]]])
+def test_passkey_login_not_configured(testclient, factors, fido_credential):
+    """A passkey cannot replace the other factors when no path starts with it."""
+    testclient.app.config["CANAILLE"]["AUTHENTICATION_FACTORS"] = factors
+
+    res = testclient.get("/login", status=200)
+    assert not res.pyquery("#passkey-login")
+    testclient.get("/auth/passkey", status=404)
+
+    res = testclient.get("/auth/fido2", status=302)
+    assert res.location == "/auth/password"
+
+
+@pytest.mark.parametrize(
+    "factors", [[["password", "otp"], ["fido2"]], [["fido2"], ["password", "otp"]]]
+)
+def test_typed_login_follows_the_other_path(testclient, factors):
+    """Users who type their login do not need a passkey, whatever the order of the paths."""
+    testclient.app.config["CANAILLE"]["AUTHENTICATION_FACTORS"] = factors
+
+    res = testclient.post("/login", {"login": "user"}, status=302)
+    assert res.location == "/auth/password"
+
+
+def test_typed_login_after_passkey(testclient, user, admin, passkey_login):
+    """The user identified by a passkey is forgotten when another login is typed."""
+    with testclient.session_transaction() as session:
+        session["auth"] = AuthenticationSession(
+            user_name="user", user_id=user.id, remaining=["otp"], achieved=["fido2"]
+        ).serialize()
+
+    testclient.post("/login", {"login": "admin"}, status=302)
+    with testclient.session_transaction() as session:
+        assert session["auth"]["user_name"] == "admin"
+        assert "user_id" not in session["auth"]
+        assert "achieved" not in session["auth"]
+
+
+def test_passkey_login_keeps_the_authorization_context(testclient, passkey_login):
+    """The template and languages of an authorization request are kept."""
+    with testclient.session_transaction() as session:
+        session["auth"] = AuthenticationSession(
+            template="oidc/auth.html", ui_locales="fr"
+        ).serialize()
+
+    testclient.get("/auth/passkey", status=302)
+    with testclient.session_transaction() as session:
+        assert session["auth"]["template"] == "oidc/auth.html"
+        assert session["auth"]["ui_locales"] == "fr"
+
+
+def test_passkey_owner_cannot_enroll_otp_with_a_password(
+    testclient, user, backend, fido_credential, passkey_login
+):
+    """A stolen password is not enough to add an OTP to an account with a passkey."""
+    user.secret_token = None
+    backend.save(user)
+    testclient.post("/login", {"login": "user"}, status=302)
+    res = testclient.get("/auth/password")
+    res.form["password"] = "correct horse battery staple"
+    res = res.form.submit(status=302)
+    assert res.location == "/auth/otp"
+
+    res = testclient.get("/auth/otp", status=302)
+    assert res.location == "/login"
+    res = testclient.get("/auth/otp-setup", status=302)
+    assert res.location == "/login"
+    backend.reload(user)
+    assert not user.secret_token
+
+
+@pytest.mark.parametrize(
+    ("factors", "setting", "expected"),
+    [
+        (["fido2"], None, "required"),
+        (["fido2"], "preferred", "preferred"),
+        (["password", "fido2"], None, "preferred"),
+        (["password", "fido2"], "required", "required"),
+        ([["password", "fido2"], ["fido2"]], None, "preferred"),
+    ],
+)
+def test_user_verification_after_typed_login(
+    testclient, fido_credential, factors, setting, expected
+):
+    """User verification is only required by default for the first factor."""
+    testclient.app.config["CANAILLE"]["AUTHENTICATION_FACTORS"] = factors
+    testclient.app.config["CANAILLE"]["FIDO_USER_VERIFICATION"] = setting
+    achieved = ["password"] if factors != ["fido2"] else []
+    with testclient.session_transaction() as session:
+        session["auth"] = AuthenticationSession(
+            user_name="user", remaining=["fido2"], achieved=achieved
+        ).serialize()
+
+    page = testclient.get("/auth/fido2", status=200)
+    options = json.loads(page.pyquery("#webauthn-options").val())
+    assert options["userVerification"] == expected
+    assert not page.pyquery("[data-auto-authenticate]")
+
+
+@pytest.mark.parametrize(
+    ("factors", "resident_key", "user_verification"),
+    [
+        ([["password"], ["fido2"]], "required", "required"),
+        (["password", "fido2"], None, "preferred"),
+    ],
+)
+def test_registration_requirements(
+    testclient, logged_user, factors, resident_key, user_verification
+):
+    """Passkeys must be discoverable and verify the user when they can start a login."""
+    testclient.app.config["CANAILLE"]["AUTHENTICATION_FACTORS"] = factors
+
+    page = testclient.get("/auth/fido2-setup", status=200)
+    options = json.loads(page.pyquery("#webauthn-options").val())
+    selection = options["authenticatorSelection"]
+    assert selection.get("residentKey") == resident_key
+    assert selection["userVerification"] == user_verification
+
+
+def test_profile_factors_with_paths(testclient, logged_user, passkey_login):
+    """The profile lists the factors of all the paths."""
+    res = testclient.get("/profile/user/auth", status=200)
+    res.mustcontain("Password")
+    res.mustcontain("Authenticator application")
+    res.mustcontain("Passkeys")
+
+
+@pytest.mark.parametrize("remember", [True, False])
+@patch("webauthn.verify_authentication_response")
+def test_passkey_login_remember_me(
+    mock_verify, testclient, user, fido_credential, passkey_login, remember
+):
+    """The passkey button follows the choice of the 'Remember me' checkbox."""
+    mock_verify.return_value = MagicMock(new_sign_count=1)
+    res = testclient.get("/login", status=200)
+    res.form["remember"] = remember
+    res = res.form.submit(name="action", value="passkey", status=302)
+    assert res.location == "/auth/passkey"
+
+    passkey_options(testclient)
+    testclient.post_json(
+        "/auth/fido2", passkey_response(fido_credential, user.id.encode()), status=200
+    )
+    with testclient.session_transaction() as session:
+        assert session.permanent == remember
+        assert bool(session.get("login_history")) == remember
+
+
+def test_passkey_link_on_the_first_step(testclient, user, passkey_login):
+    """Users sent to the password page can still choose their passkey."""
+    res = testclient.get("/login/user", status=302).follow(status=200)
+    assert res.pyquery("#passkey-login").attr("href") == "/auth/passkey"
+
+    res.form["password"] = "correct horse battery staple"
+    res = res.form.submit(status=302).follow(status=200)
+    assert res.template == "core/auth/otp.html"
+    assert not res.pyquery("#passkey-login")
+
+
+@pytest.mark.parametrize("verification", [None, "required", "preferred"])
+def test_warning_about_weak_passkey_login(configuration, verification, caplog):
+    """Administrators are warned when passkeys are not required to verify the user."""
+    configuration["CANAILLE"]["FIDO_USER_VERIFICATION"] = verification
+    create_app(configuration, init_backend=False)
+    warned = "FIDO_USER_VERIFICATION is 'preferred'" in caplog.text
+    assert warned == (verification == "preferred")
+
+
+@patch("webauthn.verify_authentication_response")
+def test_locked_user_after_typed_login(
+    mock_verify, testclient, user, backend, fido_credential
+):
+    """Locked users cannot pass the passkey step."""
+    user.lock_date = datetime.datetime.now(datetime.UTC) - datetime.timedelta(days=1)
+    backend.save(user)
+    mock_verify.return_value = MagicMock(new_sign_count=1)
+
+    testclient.post("/login", {"login": "user"}, status=302)
+    testclient.get("/auth/fido2", status=200)
+    res = testclient.post_json(
+        "/auth/fido2",
+        {"rawId": bytes_to_base64url(fido_credential.credential_id)},
+        status=400,
+    )
+    assert res.json == {"success": False, "error": "Your account has been locked."}
+    with testclient.session_transaction() as session:
+        assert not session.get("sessions")
+
+
+def test_missing_factor_with_a_passkey(
+    testclient, user, fido_credential, passkey_login, backend
+):
+    """Users without an OTP are told to use their passkey instead."""
+    user.secret_token = None
+    backend.save(user)
+
+    testclient.post("/login", {"login": "user"}, status=302)
+    testclient.post(
+        "/auth/password", {"password": "correct horse battery staple"}, status=302
+    )
+    res = testclient.get("/auth/otp", status=302)
+    assert res.location == "/login"
+    assert (
+        "error",
+        "This authentication method is not set up for your account. "
+        "Please use another method to log in.",
+    ) in res.flashes
+
+
+def test_passkey_button_after_abandoned_enrollment(
+    testclient, logged_user, passkey_login
+):
+    """The passkey button is displayed after users stopped adding a passkey."""
+    testclient.get("/auth/fido2-setup", status=200)
+    testclient.get("/logout", status=302)
+
+    testclient.post("/login", {"login": "user"}, status=302)
+    page = testclient.get("/auth/password", status=200)
+    assert page.pyquery("#passkey-login")
+
+
+def signed_passkey_response(private_key, credential, options, user_handle, flags):
+    """Sign an authentication like a real authenticator does."""
+    client_data = json.dumps(
+        {
+            "type": "webauthn.get",
+            "challenge": options["challenge"],
+            "origin": f"http://{options['rpId']}",
+        }
+    ).encode()
+    authenticator_data = (
+        hashlib.sha256(options["rpId"].encode()).digest() + bytes([flags]) + bytes(4)
+    )
+    signature = private_key.sign(
+        authenticator_data + hashlib.sha256(client_data).digest(),
+        ec.ECDSA(hashes.SHA256()),
+    )
+    credential_id = bytes_to_base64url(credential.credential_id)
+    return {
+        "id": credential_id,
+        "rawId": credential_id,
+        "type": "public-key",
+        "response": {
+            "clientDataJSON": bytes_to_base64url(client_data),
+            "authenticatorData": bytes_to_base64url(authenticator_data),
+            "signature": bytes_to_base64url(signature),
+            "userHandle": bytes_to_base64url(user_handle),
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    ("flags", "good_handle", "good_key", "status"),
+    [
+        (USER_PRESENT | USER_VERIFIED, True, True, 200),
+        (USER_PRESENT, True, True, 400),
+        (USER_PRESENT | USER_VERIFIED, False, True, 400),
+        (USER_PRESENT | USER_VERIFIED, True, False, 400),
+    ],
+)
+def test_passkey_login_with_a_real_signature(
+    testclient,
+    user,
+    admin,
+    fido_credential,
+    passkey_login,
+    backend,
+    flags,
+    good_handle,
+    good_key,
+    status,
+):
+    """The signature, the user verification and the owner of the passkey are checked."""
+    private_key = ec.generate_private_key(ec.SECP256R1())
+    numbers = private_key.public_key().public_numbers()
+    fido_credential.public_key = encode_cbor(
+        {
+            1: 2,
+            3: -7,
+            -1: 1,
+            -2: numbers.x.to_bytes(32, "big"),
+            -3: numbers.y.to_bytes(32, "big"),
+        }
+    )
+    backend.save(fido_credential)
+
+    page, options = passkey_options(testclient)
+    response = signed_passkey_response(
+        private_key if good_key else ec.generate_private_key(ec.SECP256R1()),
+        fido_credential,
+        options,
+        (user if good_handle else admin).id.encode(),
+        flags,
+    )
+    testclient.post_json("/auth/fido2", response, status=status)
+    with testclient.session_transaction() as session:
+        assert bool(session.get("sessions")) == (status == 200)

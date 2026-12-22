@@ -346,6 +346,50 @@ def test_email_otp_without_smtp(configuration, backend):
         settings_factory(configuration)
 
 
+@pytest.mark.parametrize(
+    "factors",
+    [
+        ["password", "otp"],
+        [["password", "otp"]],
+        [["password", "otp"], ["fido2"]],
+        [["fido2", "password"], ["password", "otp"]],
+    ],
+)
+def test_valid_authentication_paths(configuration, backend, factors):
+    """Authentication factors can be a single path or a list of paths."""
+    configuration["CANAILLE"]["AUTHENTICATION_FACTORS"] = factors
+    settings = settings_factory(configuration)
+    assert settings.CANAILLE.AUTHENTICATION_FACTORS == factors
+
+
+@pytest.mark.parametrize(
+    ("factors", "message"),
+    [
+        ([["password"], []], "Authentication paths cannot be empty"),
+        ([[]], "Authentication paths cannot be empty"),
+        ([["password"], ["otp"]], "There can be only one authentication path"),
+        (
+            [["fido2"], ["fido2", "otp"]],
+            "There can be only one authentication path",
+        ),
+        (["password", ["otp"]], "Input should be a valid"),
+    ],
+)
+def test_invalid_authentication_paths(configuration, backend, factors, message):
+    """Paths that users cannot choose are refused."""
+    configuration["CANAILLE"]["AUTHENTICATION_FACTORS"] = factors
+    with pytest.raises(ValidationError, match=message):
+        settings_factory(configuration)
+
+
+def test_authentication_paths_need_their_services(configuration, backend):
+    """The services needed by the factors are checked in all the paths."""
+    configuration["CANAILLE"]["SMTP"] = None
+    configuration["CANAILLE"]["AUTHENTICATION_FACTORS"] = [["fido2"], ["email"]]
+    with pytest.raises(ValidationError, match="without SMTP"):
+        settings_factory(configuration)
+
+
 def test_empty_authentication_factors(configuration, backend):
     """An empty list of factors would let anyone log in."""
     configuration["CANAILLE"]["AUTHENTICATION_FACTORS"] = []

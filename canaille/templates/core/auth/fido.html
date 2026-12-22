@@ -4,6 +4,8 @@ Displays the WebAuthn authentication interface.
 
 :param options_json: The WebAuthn authentication options in JSON format.
 :type options_json: str
+:param auto_authenticate: Whether to ask for the passkey when the page loads.
+:type auto_authenticate: bool
 #}
 {% extends g.auth.template or 'core/auth/base.html' %}
 
@@ -42,7 +44,7 @@ Displays the WebAuthn authentication interface.
         </a>
     </div>
     <div class="ui right floated stackable buttons">
-        <button type="button" id="webauthn-authenticate" class="ui primary button">
+        <button type="button" id="webauthn-authenticate" class="ui primary button"{% if auto_authenticate %} data-auto-authenticate{% endif %}>
             {% trans %}Authenticate{% endtrans %}
         </button>
     </div>

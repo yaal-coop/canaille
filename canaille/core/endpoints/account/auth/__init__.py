@@ -6,19 +6,19 @@ from flask import url_for
 
 from canaille.app.flask import user_needed
 from canaille.app.templating import render_template
+from canaille.core.auth import is_factor_configured
 
 bp = Blueprint("auth", __name__)
 
 
 def _get_available_factor_ids():
     """Return the list of available authentication factor IDs."""
-    configured = current_app.config["CANAILLE"]["AUTHENTICATION_FACTORS"]
     factors = []
-    if "password" in configured:
+    if is_factor_configured("password"):
         factors.append("password")
-    if current_app.features.has_otp and "otp" in configured:
+    if current_app.features.has_otp and is_factor_configured("otp"):
         factors.append("otp")
-    if current_app.features.has_fido and "fido2" in configured:
+    if current_app.features.has_fido and is_factor_configured("fido2"):
         factors.append("fido2")
     return factors
 
@@ -46,6 +46,7 @@ def profile_auth(user, edited_user):
         "core/account/auth/index.html",
         menuitem=menuitem,
         edited_user=edited_user,
+        factors=factors,
     )
 
 

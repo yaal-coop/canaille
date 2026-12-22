@@ -210,6 +210,31 @@ If a :class:`smpp server <canaille.core.configuration.SMPPSettings>` is configur
 If the :attr:`FIDO2 feature <canaille.core.configuration.CoreSettings.AUTHENTICATION_FACTORS>` includes ``fido2``, then users can authenticate using security keys (USB keys, biometric devices, etc.) via the WebAuthn standard.
 Users can register multiple security keys from their profile settings, and the number of keys per user can be limited with :attr:`~canaille.core.configuration.CoreSettings.FIDO_MAX_CREDENTIALS`.
 
+.. _feature_passkey_login:
+
+Log in with a passkey
+---------------------
+
+Users can log in with a passkey only, without typing their login or their password.
+To allow it next to the usual login, add a path that starts with ``fido2`` to
+:attr:`~canaille.core.configuration.CoreSettings.AUTHENTICATION_FACTORS`:
+
+.. code-block:: toml
+
+    [CANAILLE]
+    AUTHENTICATION_FACTORS = [["password", "otp"], ["fido2"]]
+
+The login page then has a :guilabel:`Log in with a passkey` button.
+Users add their passkeys from their profile settings.
+
+- The passkey must be stored on the device or the security key.
+  Canaille asks for this when users register a passkey.
+  Passkeys registered before may not work with the button.
+  Users must then delete them, and register them again.
+  Users who cannot log in anymore need an administrator to reset their passkeys.
+- The passkey must check the user, with a PIN or biometrics.
+  This can be changed with :attr:`~canaille.core.configuration.CoreSettings.FIDO_USER_VERIFICATION`.
+
 .. _feature_intruder_lockout:
 
 Intruder lockout

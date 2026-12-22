@@ -20,6 +20,7 @@ from canaille.backends import Backend
 from canaille.core.auth import AuthenticationSession
 from canaille.core.auth import auth_step
 from canaille.core.auth import can_enroll_factor
+from canaille.core.auth import passkey_path
 from canaille.core.auth import redirect_to_next_auth_step
 from canaille.core.auth import refuse_factor_enrollment
 
@@ -42,6 +43,18 @@ def global_processor():
     return {
         "menu": show_menu,
     }
+
+
+@bp.route("/auth/passkey")
+def passkey():
+    """Start a login with a passkey, without asking for a login."""
+    path = passkey_path()
+    if not current_app.features.has_fido or not path:
+        abort(404)
+
+    g.auth = AuthenticationSession.update(user_name=None, user_id=None)
+    g.auth.reset_auth_steps(remaining=list(path))
+    return redirect_to_next_auth_step()
 
 
 @bp.route("/auth/fido2", methods=("GET", "POST"))
@@ -67,15 +80,17 @@ def generate_auth_options():
     from webauthn import options_to_json
     from webauthn.helpers.bytes_to_base64url import bytes_to_base64url
     from webauthn.helpers.structs import PublicKeyCredentialDescriptor
-    from webauthn.helpers.structs import UserVerificationRequirement
 
     from canaille.app.fido import deserialize_transports
     from canaille.app.fido import get_fake_credential
     from canaille.app.fido import get_rp_id
+    from canaille.app.fido import get_user_verification
 
     rp_id = get_rp_id()
 
-    if not g.auth.user:
+    if g.auth.user_name is None:
+        allowed_credentials = []
+    elif not g.auth.user:
         allowed_credentials = [get_fake_credential(g.auth.user_name)]
     else:
         allowed_credentials = [
@@ -95,9 +110,7 @@ def generate_auth_options():
         rp_id=rp_id,
         timeout=timeout_ms,
         allow_credentials=allowed_credentials,
-        user_verification=UserVerificationRequirement(
-            current_app.config["CANAILLE"]["FIDO_USER_VERIFICATION"]
-        ),
+        user_verification=get_user_verification(is_first_factor=not g.auth.achieved),
     )
 
     g.auth.data["fido_challenge"] = bytes_to_base64url(options.challenge)
@@ -106,7 +119,34 @@ def generate_auth_options():
     return render_template(
         "core/auth/fido.html",
         options_json=options_to_json(options),
+        auto_authenticate=g.auth.user_name is None,
     )
+
+
+def find_credential(credential_id, credential_data):
+    """Find the passkey used for the authentication.
+
+    When the user is not identified yet, the passkey tells who they are.
+    Per WebAuthn Level 3 §7.2, the user handle must then match the owner of the passkey.
+    """
+    from webauthn.helpers.base64url_to_bytes import base64url_to_bytes
+
+    if g.auth.user_name is not None:
+        credentials = g.auth.user.webauthn_credentials if g.auth.user else []
+        return next((c for c in credentials if c.credential_id == credential_id), None)
+
+    credential = Backend.instance.get(
+        models.WebAuthnCredential, credential_id=credential_id
+    )
+    if not credential:
+        return None
+
+    try:
+        user_handle = base64url_to_bytes(credential_data["response"]["userHandle"])
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+
+    return credential if user_handle == credential.user.id.encode("utf-8") else None
 
 
 def verify_auth_response():
@@ -114,9 +154,11 @@ def verify_auth_response():
     from webauthn import verify_authentication_response
     from webauthn.helpers.base64url_to_bytes import base64url_to_bytes
     from webauthn.helpers.exceptions import InvalidAuthenticationResponse
+    from webauthn.helpers.structs import UserVerificationRequirement
 
     from canaille.app.fido import get_origin
     from canaille.app.fido import get_rp_id
+    from canaille.app.fido import get_user_verification
 
     challenge = g.auth.data.get("fido_challenge")
     if not challenge:
@@ -131,14 +173,12 @@ def verify_auth_response():
     except (KeyError, ValueError) as e:
         return jsonify({"success": False, "error": f"Invalid credential ID: {e}"}), 400
 
-    credentials = g.auth.user.webauthn_credentials if g.auth.user else []
-    credential = next(
-        (c for c in credentials if c.credential_id == credential_raw_id),
-        None,
-    )
+    credential = find_credential(credential_raw_id, credential_data)
     if not credential:
         return jsonify({"success": False, "error": "Credential not found"}), 400
 
+    user = credential.user
+    user_verification = get_user_verification(is_first_factor=not g.auth.achieved)
     try:
         verification = verify_authentication_response(
             credential=credential_data,
@@ -147,16 +187,25 @@ def verify_auth_response():
             expected_origin=get_origin(),
             credential_public_key=credential.public_key,
             credential_current_sign_count=credential.sign_count,
-            require_user_verification=current_app.config["CANAILLE"][
-                "FIDO_USER_VERIFICATION"
-            ]
-            == "required",
+            require_user_verification=user_verification
+            == UserVerificationRequirement.REQUIRED,
         )
     except InvalidAuthenticationResponse as e:
         current_app.logger.security(
-            f"Failed WebAuthn authentication for {g.auth.user_name}: {e}"
+            f"Failed WebAuthn authentication for {user.user_name}: {e}"
         )
         return jsonify({"success": False, "error": str(e)}), 400
+
+    if current_app.features.has_account_lockability and user.locked:
+        current_app.logger.security(
+            f"Failed WebAuthn authentication for {user.user_name}: the account is locked"
+        )
+        return jsonify(
+            {"success": False, "error": _("Your account has been locked.")}
+        ), 400
+
+    if g.auth.user_name is None:
+        g.auth.identify(user)
 
     credential.sign_count = verification.new_sign_count
     credential.last_used_at = datetime.datetime.now(datetime.UTC)
@@ -216,11 +265,12 @@ def generate_registration_options_view():
     from webauthn.helpers.structs import AttestationConveyancePreference
     from webauthn.helpers.structs import AuthenticatorSelectionCriteria
     from webauthn.helpers.structs import PublicKeyCredentialDescriptor
-    from webauthn.helpers.structs import UserVerificationRequirement
+    from webauthn.helpers.structs import ResidentKeyRequirement
 
     from canaille.app.fido import deserialize_transports
     from canaille.app.fido import get_rp_id
     from canaille.app.fido import get_rp_name
+    from canaille.app.fido import get_user_verification
 
     if not g.auth.user:
         abort(400)
@@ -269,9 +319,10 @@ def generate_registration_options_view():
             current_app.config["CANAILLE"]["FIDO_ATTESTATION"]
         ),
         authenticator_selection=AuthenticatorSelectionCriteria(
-            user_verification=UserVerificationRequirement(
-                current_app.config["CANAILLE"]["FIDO_USER_VERIFICATION"]
-            )
+            resident_key=ResidentKeyRequirement.REQUIRED if passkey_path() else None,
+            user_verification=get_user_verification(
+                is_first_factor=bool(passkey_path())
+            ),
         ),
         exclude_credentials=exclude_credentials if exclude_credentials else None,
     )
@@ -290,9 +341,11 @@ def verify_registration_response_view():
     from webauthn import verify_registration_response
     from webauthn.helpers.base64url_to_bytes import base64url_to_bytes
     from webauthn.helpers.exceptions import InvalidRegistrationResponse
+    from webauthn.helpers.structs import UserVerificationRequirement
 
     from canaille.app.fido import get_origin
     from canaille.app.fido import get_rp_id
+    from canaille.app.fido import get_user_verification
     from canaille.app.fido import serialize_transports
 
     challenge = g.auth.data.get("fido_challenge")
@@ -326,10 +379,10 @@ def verify_registration_response_view():
             expected_challenge=base64url_to_bytes(challenge),
             expected_origin=get_origin(),
             expected_rp_id=get_rp_id(),
-            require_user_verification=current_app.config["CANAILLE"][
-                "FIDO_USER_VERIFICATION"
-            ]
-            == "required",
+            require_user_verification=get_user_verification(
+                is_first_factor=bool(passkey_path())
+            )
+            == UserVerificationRequirement.REQUIRED,
         )
     except InvalidRegistrationResponse as e:
         current_app.logger.security(

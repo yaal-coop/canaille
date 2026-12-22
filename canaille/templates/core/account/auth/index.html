@@ -65,7 +65,7 @@ Displays the list of available authentication factors for a user.
             </div>
         </h2>
         <div class="ui relaxed divided list">
-            {% if "password" in config.CANAILLE.AUTHENTICATION_FACTORS %}
+            {% if "password" in factors %}
                 {{ render_factor(
                 _("Password"),
                 "key",
@@ -74,7 +74,7 @@ Displays the list of available authentication factors for a user.
                 ) }}
             {% endif %}
 
-            {% if features.has_otp and "otp" in config.CANAILLE.AUTHENTICATION_FACTORS %}
+            {% if "otp" in factors %}
                 {{ render_factor(
                 _("Authenticator application"),
                 "mobile alternate",
@@ -83,7 +83,7 @@ Displays the list of available authentication factors for a user.
                 ) }}
             {% endif %}
 
-            {% if features.has_fido and "fido2" in config.CANAILLE.AUTHENTICATION_FACTORS %}
+            {% if "fido2" in factors %}
                 {{ render_factor(
                 _("Passkeys"),
                 "fingerprint",
