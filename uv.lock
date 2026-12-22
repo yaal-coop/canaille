@@ -132,15 +132,16 @@ wheels = [
 
 [[package]]
 name = "authlib"
-version = "1.10.0b4"
+version = "1.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
     { name = "joserfc" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/46/bd/33e282ccf566224af9513c9a12e10cc8d7f30a50fda929991ad39415c0ac/authlib-1.10.0b4.tar.gz", hash = "sha256:7eb22ac92d57c11304c4c6fd8a1ca3bbe3912ce257f2229e79d65f01264beb62", size = 263670, upload-time = "2026-12-19T16:56:51.128Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/98/bd/b9a04743846979e3c35dfe06cabebc9ad5ab918d2bc1d97dd850467b0ba6/authlib-1.10.0.tar.gz", hash = "sha256:8c233b38d02c2fbae1da0c88b57f7b2333b433e25f930e06468d96f9c6570db7", size = 285775, upload-time = "2026-12-21T21:01:44.396Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d9/99/878aacb52e480b52c93f65804338f6ff541b629526e425a1c8e4c3bf2628/authlib-1.10.0b4-py3-none-any.whl", hash = "sha256:5b120ecf00fc536bd0b19bd24aef5c1db52d1ffece4528e9b0303c1a41b6961a", size = 363553, upload-time = "2026-12-19T16:56:49.86Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/a2/eac4b72d1519d48490ad74bf1132321301331d861677efbb8153f29e65f2/authlib-1.10.0-py3-none-any.whl", hash = "sha256:6bd720624b7c8ff9ac2bf31ef88d7e957be6f2f0feccea5062a0aae713abe701", size = 395457, upload-time = "2026-12-21T21:01:42.621Z" },
 ]
 
 [[package]]
@@ -412,8 +413,8 @@ release = [
 [package.metadata]
 requires-dist = [
     { name = "asgiref", marker = "extra == 'server'", specifier = ">=3.9.2" },
-    { name = "authlib", marker = "extra == 'oidc'", specifier = ">=1.10.0b4" },
-    { name = "authlib", marker = "extra == 'scim'", specifier = ">=1.10.0b4" },
+    { name = "authlib", marker = "extra == 'oidc'", specifier = ">=1.10.0" },
+    { name = "authlib", marker = "extra == 'scim'", specifier = ">=1.10.0" },
     { name = "blinker", specifier = ">=1.9.0" },
     { name = "captcha", marker = "extra == 'captcha'", specifier = ">=0.7.0" },
     { name = "click", specifier = ">=8.2.0" },
