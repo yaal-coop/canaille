@@ -108,9 +108,8 @@ def get_bearer_token(request):
 
 
 def exists_nonce(nonce, request):
-    client = Backend.instance.get(models.Client, id=request.payload.client_id)
     exists = Backend.instance.query(
-        models.AuthorizationCode, client=client, nonce=nonce
+        models.AuthorizationCode, client=request.client, nonce=nonce
     )
     return bool(exists)
 

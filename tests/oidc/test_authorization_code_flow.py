@@ -745,6 +745,28 @@ def test_nonce_required_in_oidc_requests(testclient, logged_user, client):
     assert params["error"] == ["invalid_request"]
 
 
+def test_nonce_cannot_be_reused(testclient, logged_user, client, backend):
+    """Authorization requests with an already used nonce are refused."""
+    params = dict(
+        response_type="code",
+        client_id=client.client_id,
+        scope="openid profile",
+        redirect_uri="https://client.test/redirect1",
+        nonce="somenonce",
+    )
+    res = testclient.get("/oauth/authorize", params=params, status=200)
+    res.form.submit(name="answer", value="accept", status=303)
+
+    res = testclient.get("/oauth/authorize", params=params, status=303)
+
+    error = parse_qs(urlsplit(res.location).query)
+    assert error["error"] == ["invalid_request"]
+    assert error["error_description"] == ["Replay attack"]
+
+    for consent in backend.query(models.Consent, client=client, subject=logged_user):
+        backend.delete(consent)
+
+
 def test_nonce_not_required_in_oauth_requests(testclient, logged_user, client, backend):
     """Test that nonce is not required for pure OAuth requests without openid scope."""
     assert not backend.query(models.Consent, client=client, subject=logged_user)

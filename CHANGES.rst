@@ -24,6 +24,8 @@ Security
 - Adding an authenticator application does not count as a new login anymore.
 - Clients without a scope can only get the scopes that users can consent to.
   Clients that need other scopes, such as the SCIM scopes, must list them in their scope.
+- With the SQL backend, authorization requests with an already used ``nonce`` were accepted.
+  They are now refused, as with the LDAP backend.
 
 Added
 ^^^^^
