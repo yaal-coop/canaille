@@ -346,6 +346,13 @@ def test_email_otp_without_smtp(configuration, backend):
         settings_factory(configuration)
 
 
+def test_empty_authentication_factors(configuration, backend):
+    """An empty list of factors would let anyone log in."""
+    configuration["CANAILLE"]["AUTHENTICATION_FACTORS"] = []
+    with pytest.raises(ValidationError, match="cannot be empty"):
+        settings_factory(configuration)
+
+
 def test_sms_otp_without_smpp(configuration, backend):
     """Test that SMS OTP authentication requires SMPP configuration."""
     with pytest.raises(

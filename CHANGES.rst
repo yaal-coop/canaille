@@ -1,3 +1,11 @@
+Unreleased
+----------
+
+Security
+^^^^^^^^
+- Canaille does not start when ``AUTHENTICATION_FACTORS`` is empty.
+  Before, an empty list allowed anyone to log in without any factor.
+
 [0.4.5] - 2026-11-19
 --------------------
 

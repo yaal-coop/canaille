@@ -398,6 +398,15 @@ class CoreSettings(BaseModel):
         AUTHENTICATION_FACTORS = ["password", "otp"]
     """
 
+    @field_validator("AUTHENTICATION_FACTORS", mode="after")
+    @classmethod
+    def validate_authentication_factors(cls, value: list[str]) -> list[str]:
+        """Refuse an empty list, that would let anyone log in."""
+        if not value:
+            raise ValueError("Authentication factors cannot be empty")
+
+        return value
+
     OTP_METHOD: OTPMethod = OTPMethod.TOTP
     """The OTP method to use if ``otp`` is set in :attr:`~canaille.core.configuration.CoreSettings.AUTHENTICATION_FACTORS`.
     If set to ``TOTP``, the application will use time-based one-time passcodes,
