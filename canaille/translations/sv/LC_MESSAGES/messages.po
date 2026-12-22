@@ -6,75 +6,82 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"Report-Msgid-Bugs-To: contact@yaal.coop\n"
 "POT-Creation-Date: 2026-11-16 16:16+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-22 14:54+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/canaille/"
+"canaille/sv/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 "Language: sv\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: canaille/app/combobox.py:31
 #, python-format
 msgid "Remove %(label)s"
-msgstr ""
+msgstr "Ta bort %(label)s"
 
 #: canaille/app/flask.py:63
 msgid "Your password has expired, please choose a new password."
-msgstr ""
+msgstr "Ditt lösenord har gått ut. Välj ett nytt lösenord."
 
 #: canaille/app/flask.py:87
 msgid "No SMTP server has been configured"
-msgstr ""
+msgstr "Ingen SMTP-server har konfigurerats"
 
 #: canaille/app/flask.py:250
 #, python-format
 msgid "This request should be sent to %(server_name)s"
-msgstr ""
+msgstr "Den här begäran ska skickas till %(server_name)s"
 
 #: canaille/app/forms.py:30
 msgid "This is not a valid URL"
-msgstr ""
+msgstr "Ogiltig URL"
 
 #: canaille/app/forms.py:37 canaille/app/forms.py:38
 msgid "This value is a duplicate"
-msgstr ""
+msgstr "Det här värdet finns redan"
 
 #: canaille/app/forms.py:50
 msgid "Not a valid phone number"
-msgstr ""
+msgstr "Ogiltigt telefonnummer"
 
 #: canaille/app/forms.py:59
 #, python-brace-format
 msgid "Field must be at least {minimum_password_length} characters long."
-msgstr ""
+msgstr "Fältet måste innehålla minst {minimum_password_length} tecken."
 
 #: canaille/app/forms.py:71
 #, python-brace-format
 msgid "Field cannot be longer than {maximum_password_length} characters."
-msgstr ""
+msgstr "Fältet får inte innehålla fler än {maximum_password_length} tecken."
 
 #: canaille/app/forms.py:122
 msgid "This password appears on public compromission databases and is not secure."
 msgstr ""
+"Det här lösenordet finns i offentliga databaser över läckta lösenord och är "
+"inte säkert."
 
 #: canaille/app/forms.py:242
 msgid "The page number is not valid"
-msgstr ""
+msgstr "Sidnumret är ogiltigt"
 
 #: canaille/app/forms.py:270
 msgid "Not a valid datetime value."
-msgstr ""
+msgstr "Ogiltigt datum- och tidsvärde."
 
 #: canaille/app/mails_sending_conditions.py:17
 msgid ""
 "Password compromise investigation failed. Please contact the "
 "administrators."
 msgstr ""
+"Det gick inte att kontrollera om lösenordet har läckt. Kontakta "
+"administratörerna."
 
 #: canaille/app/mails_sending_conditions.py:39
 msgid ""
@@ -82,132 +89,137 @@ msgid ""
 "password compromise investigation. Please update your password as soon as"
 " possible. If this still happens, please contact the administrators."
 msgstr ""
+"Vi skickar ett e-postmeddelande till administratören om att kontrollen av "
+"lösenordsläckor misslyckades. Byt lösenord så snart som möjligt. Kontakta "
+"administratörerna om problemet kvarstår."
 
 #: canaille/backends/ldap/backend.py:175
 #, python-brace-format
 msgid "Could not connect to the LDAP server '{uri}'"
-msgstr ""
+msgstr "Kunde inte ansluta till LDAP-servern '{uri}'"
 
 #: canaille/backends/ldap/backend.py:182
 #, python-brace-format
 msgid "LDAP authentication failed with user '{user}'"
-msgstr ""
+msgstr "LDAP-autentisering misslyckades för användaren '{user}'"
 
 #: canaille/core/auth.py:55 canaille/core/endpoints/auth/otp.py:100
 msgid "Cannot remember the login you attempted to sign in with."
-msgstr ""
+msgstr "Kommer inte ihåg vilken inloggning du försökte använda."
 
 #: canaille/core/auth.py:264
 msgid ""
 "This authentication method is not set up for your account. Please contact"
 " your administrator."
 msgstr ""
+"Den här autentiseringsmetoden är inte konfigurerad för ditt konto. Kontakta "
+"administratören."
 
 #: canaille/core/auth.py:301
 msgid "Too many failed attempts. Please try again later."
-msgstr ""
+msgstr "För många misslyckade försök. Försök igen senare."
 
 #: canaille/core/auth.py:319 canaille/core/endpoints/account/__init__.py:847
 #, python-format
 msgid "Connection successful. Welcome %(user)s"
-msgstr ""
+msgstr "Anslutningen lyckades. Välkommen %(user)s"
 
 #: canaille/core/auth.py:334
 msgid "An error happened during your authentication process. Please try again."
-msgstr ""
+msgstr "Ett fel inträffade under autentiseringen. Försök igen."
 
 #: canaille/core/auth.py:368
 msgid "John Doe"
-msgstr ""
+msgstr "Anna Andersson"
 
 #: canaille/core/auth.py:369 canaille/core/endpoints/forms.py:196
 #: canaille/core/endpoints/forms.py:682
 msgid "jdoe"
-msgstr ""
+msgstr "aandersson"
 
 #: canaille/core/auth.py:370
 msgid "john.doe@example.com"
-msgstr ""
+msgstr "anna.andersson@exempel.se"
 
 #: canaille/core/auth.py:377
 msgid " or "
-msgstr ""
+msgstr " eller "
 
 #: canaille/core/endpoints/admin.py:56 canaille/core/mails.py:17
 #, python-brace-format
 msgid "Test email from {website_name}"
-msgstr ""
+msgstr "Testmejl från {website_name}"
 
 #: canaille/core/endpoints/admin.py:128 canaille/core/endpoints/admin.py:141
 #: canaille/core/mails.py:68
 #, python-brace-format
 msgid "Password reset on {website_name}"
-msgstr ""
+msgstr "Återställ lösenordet på {website_name}"
 
 #: canaille/core/endpoints/admin.py:81 canaille/core/endpoints/admin.py:94
 #: canaille/core/mails.py:102
 #, python-brace-format
 msgid "Password initialization on {website_name}"
-msgstr ""
+msgstr "Ställ in lösenord på {website_name}"
 
 #: canaille/core/mails.py:135
 #, python-brace-format
 msgid "You have been invited to create an account on {website_name}"
-msgstr ""
+msgstr "Du har blivit inbjuden att skapa ett konto på {website_name}"
 
 #: canaille/core/mails.py:166
 #, python-brace-format
 msgid "Confirm your email address on {website_name}"
-msgstr ""
+msgstr "Bekräfta e-postadressen på {website_name}"
 
 #: canaille/core/mails.py:197
 #, python-brace-format
 msgid "Continue your registration on {website_name}"
-msgstr ""
+msgstr "Fortsätt registreringen på {website_name}"
 
 #: canaille/core/endpoints/admin.py:311 canaille/core/mails.py:230
 #, python-brace-format
 msgid "Compromised password check failure on {website_name}"
-msgstr ""
+msgstr "Kontrollen av läckta lösenord misslyckades på {website_name}"
 
 #: canaille/core/mails.py:267
 #, python-brace-format
 msgid "One-time passcode authentication on {website_name}"
-msgstr ""
+msgstr "Autentisering med engångskod på {website_name}"
 
 #: canaille/core/mails.py:301
 #, python-brace-format
 msgid "Invitation to join {group_name} on {website_name}"
-msgstr ""
+msgstr "Inbjudan till gruppen {group_name} på {website_name}"
 
 #: canaille/core/validators.py:19
 #, python-brace-format
 msgid "The user name '{user_name}' already exists"
-msgstr ""
+msgstr "Användarnamnet '{user_name}' finns redan"
 
 #: canaille/core/validators.py:28
 #, python-brace-format
 msgid "The email '{email}' is already used"
-msgstr ""
+msgstr "E-postadressen '{email}' används redan"
 
 #: canaille/core/validators.py:35
 #, python-brace-format
 msgid "The group '{group}' already exists"
-msgstr ""
+msgstr "Gruppen '{group}' finns redan"
 
 #: canaille/core/validators.py:44
 #, python-brace-format
 msgid "The login '{login}' does not exist"
-msgstr ""
+msgstr "Inloggningen '{login}' finns inte"
 
 #: canaille/core/validators.py:51
 msgid "The user you are trying to remove does not exist."
-msgstr ""
+msgstr "Användaren du vill ta bort finns inte."
 
 #: canaille/core/validators.py:57
 #, python-brace-format
 msgid "The user '{user}' has already been removed from the group '{group}'"
-msgstr ""
+msgstr "Användaren '{user}' har redan tagits bort från gruppen '{group}'"
 
 #: canaille/core/validators.py:67
 #, python-brace-format
@@ -215,6 +227,8 @@ msgid ""
 "The user '{user}' cannot be removed, because the group '{group}' must "
 "have at least one member."
 msgstr ""
+"Det går inte att ta bort användaren '{user}', eftersom gruppen '{group}' "
+"måste ha minst en medlem."
 
 #: canaille/core/validators.py:81
 #, python-brace-format
@@ -222,41 +236,44 @@ msgid ""
 "The group '{group}' cannot be removed, because it must have at least one "
 "user left."
 msgstr ""
+"Det går inte att ta bort gruppen '{group}', eftersom minst en användare "
+"måste finnas kvar i gruppen."
 
 #: canaille/core/validators.py:90
 msgid "No user found with this email address."
-msgstr ""
+msgstr "Ingen användare hittades med den här e-postadressen."
 
 #: canaille/core/validators.py:102
 msgid "A user with this email address is already a member of this group."
-msgstr ""
+msgstr "En användare med den här e-postadressen är redan medlem i gruppen."
 
 #: canaille/core/validators.py:116
 msgid "This file is not a supported image."
-msgstr ""
+msgstr "Filen är inte en bild i ett format som stöds."
 
 #: canaille/core/validators.py:123
 msgid "Invalid security code"
-msgstr ""
+msgstr "Ogiltig säkerhetskod"
 
 #: canaille/core/validators.py:131
 #, python-brace-format
 msgid "The user '{user}' is not a member of this group."
-msgstr ""
+msgstr "Användaren '{user}' är inte medlem i den här gruppen."
 
 #: canaille/core/validators.py:143 canaille/templates/core/group.html:90
 msgid "A group must keep at least one owner."
-msgstr ""
+msgstr "En grupp måste ha minst en ägare."
 
 #: canaille/core/validators.py:146
 #, python-brace-format
 msgid "Only administrators can remove '{user}' from the owners."
 msgstr ""
+"Endast administratörer kan ta bort '{user}' från listan över gruppägare."
 
 #: canaille/core/endpoints/admin.py:23
 #: canaille/templates/core/partial/users.html:15
 msgid "Email"
-msgstr ""
+msgstr "E-postadress"
 
 #: canaille/core/endpoints/admin.py:29 canaille/core/endpoints/forms.py:50
 #: canaille/core/endpoints/forms.py:125 canaille/core/endpoints/forms.py:248
@@ -264,80 +281,82 @@ msgstr ""
 #: canaille/core/endpoints/forms.py:694 canaille/core/endpoints/forms.py:711
 #: canaille/core/endpoints/forms.py:727
 msgid "jane.doe@example.com"
-msgstr ""
+msgstr "lisa.andersson@exempel.se"
 
 #: canaille/core/endpoints/admin.py:42
 msgid "Sending test mail. Please check the recipient mail box."
-msgstr ""
+msgstr "Testmejl har skickats. Kontrollera mottagarens inkorg."
 
 #: canaille/core/endpoints/admin.py:184
 #, python-brace-format
 msgid "Invitation on {website_name}"
-msgstr ""
+msgstr "Inbjudan till {website_name}"
 
 #: canaille/core/endpoints/admin.py:226 canaille/core/endpoints/admin.py:268
 #, python-brace-format
 msgid "Email confirmation on {website_name}"
-msgstr ""
+msgstr "E-postbekräftelse på {website_name}"
 
 #: canaille/core/endpoints/admin.py:349
 #, python-brace-format
 msgid "Passcode authentication on {website_name}"
-msgstr ""
+msgstr "Autentisering med engångskod på {website_name}"
 
 #: canaille/core/endpoints/forms.py:47 canaille/core/endpoints/forms.py:122
 #: canaille/templates/core/partial/group-members.html:10
 #: canaille/templates/core/partial/users.html:9
 msgid "Login"
-msgstr ""
+msgstr "Inloggning"
 
 #: canaille/core/endpoints/forms.py:60
 msgid "Remember me"
-msgstr ""
+msgstr "Kom ihåg mig"
 
 #: canaille/core/endpoints/forms.py:64
 msgid "If unchecked, the session will close when the browser is closed"
 msgstr ""
+"Om du inte markerar det här alternativet avslutas sessionen när du stänger "
+"webbläsaren"
 
 #: canaille/core/endpoints/forms.py:76
 msgid "Security code"
-msgstr ""
+msgstr "Säkerhetskod"
 
 #: canaille/core/endpoints/forms.py:79
 msgid "Enter the security code displayed above"
-msgstr ""
+msgstr "Ange säkerhetskoden som visas ovan"
 
 #: canaille/core/endpoints/forms.py:105 canaille/core/endpoints/forms.py:152
 #: canaille/core/endpoints/forms.py:318
 #: canaille/templates/core/account/auth/index.html:70
 #: canaille/templates/core/account/auth/password.html:41
 msgid "Password"
-msgstr ""
+msgstr "Lösenord"
 
 #: canaille/core/endpoints/forms.py:135 canaille/oidc/endpoints/forms.py:48
 msgid "Code"
-msgstr ""
+msgstr "Kod"
 
 #: canaille/core/endpoints/forms.py:141 canaille/core/endpoints/forms.py:755
 msgid "123456"
-msgstr ""
+msgstr "123456"
 
 #: canaille/core/endpoints/forms.py:166 canaille/core/endpoints/forms.py:333
 msgid "Password confirmation"
-msgstr ""
+msgstr "Bekräfta lösenord"
 
 #: canaille/core/endpoints/account/__init__.py:401
 #: canaille/core/endpoints/forms.py:169 canaille/core/endpoints/forms.py:336
 msgid "Password and confirmation do not match."
-msgstr ""
+msgstr "Lösenordet och bekräftelsen stämmer inte överens."
 
 #: canaille/core/endpoints/forms.py:190
 msgid "Automatic"
-msgstr ""
+msgstr "Automatiskt"
 
 #: canaille/core/endpoints/forms.py:195
 msgid "Username"
-msgstr ""
+msgstr "Användarnamn"
 
 #: canaille/core/endpoints/forms.py:199 canaille/core/endpoints/forms.py:563
 #: canaille/core/endpoints/forms.py:586 canaille/oidc/endpoints/forms.py:276
@@ -347,136 +366,138 @@ msgstr ""
 #: canaille/templates/core/partial/users.html:12
 #: canaille/templates/oidc/partial/client_list.html:6
 msgid "Name"
-msgstr ""
+msgstr "Namn"
 
 #: canaille/core/endpoints/forms.py:201
 msgid "Title"
-msgstr ""
+msgstr "Titel"
 
 #: canaille/core/endpoints/forms.py:203
 msgid "Vice president"
-msgstr ""
+msgstr "Vicepresident"
 
 #: canaille/core/endpoints/forms.py:208
 msgid "Given name"
-msgstr ""
+msgstr "Förnamn"
 
 #: canaille/core/endpoints/forms.py:210
 msgid "John"
-msgstr ""
+msgstr "Anna"
 
 #: canaille/core/endpoints/forms.py:217
 msgid "Family Name"
-msgstr ""
+msgstr "Efternamn"
 
 #: canaille/core/endpoints/forms.py:220
 msgid "Doe"
-msgstr ""
+msgstr "Andersson"
 
 #: canaille/core/endpoints/forms.py:227
 msgid "Display Name"
-msgstr ""
+msgstr "Visningsnamn"
 
 #: canaille/core/endpoints/forms.py:230
 msgid "Johnny"
-msgstr ""
+msgstr "Annie"
 
 #: canaille/core/endpoints/forms.py:238 canaille/core/endpoints/forms.py:717
 #: canaille/templates/core/account/edit.html:197
 msgid "Email addresses"
-msgstr ""
+msgstr "E-postadresser"
 
 #: canaille/core/endpoints/forms.py:245 canaille/core/endpoints/forms.py:708
 msgid ""
 "This email will be used as a recovery address to reset the password if "
 "needed"
 msgstr ""
+"Den här e-postadressen används som återställningsadress för att byta "
+"lösenord vid behov"
 
 #: canaille/core/endpoints/forms.py:259
 msgid "Phone numbers"
-msgstr ""
+msgstr "Telefonnummer"
 
 #: canaille/core/endpoints/forms.py:260
 msgid "555-000-555"
-msgstr ""
+msgstr "070-000 00 00"
 
 #: canaille/core/endpoints/forms.py:267
 msgid "Address"
-msgstr ""
+msgstr "Adress"
 
 #: canaille/core/endpoints/forms.py:269
 msgid "132, Foobar Street, Gotham City 12401, XX"
-msgstr ""
+msgstr "Exempelgatan 12, 123 45 Exempelstad, SE"
 
 #: canaille/core/endpoints/forms.py:273
 msgid "Street"
-msgstr ""
+msgstr "Gatuadress"
 
 #: canaille/core/endpoints/forms.py:275
 msgid "132, Foobar Street"
-msgstr ""
+msgstr "Exempelgatan 12"
 
 #: canaille/core/endpoints/forms.py:280
 msgid "Postal Code"
-msgstr ""
+msgstr "Postnummer"
 
 #: canaille/core/endpoints/forms.py:287
 msgid "Locality"
-msgstr ""
+msgstr "Ort"
 
 #: canaille/core/endpoints/forms.py:289
 msgid "Gotham City"
-msgstr ""
+msgstr "Exempelstad"
 
 #: canaille/core/endpoints/forms.py:294
 msgid "Region"
-msgstr ""
+msgstr "Region"
 
 #: canaille/core/endpoints/forms.py:296
 msgid "North Pole"
-msgstr ""
+msgstr "Nordpolen"
 
 #: canaille/core/endpoints/forms.py:301
 msgid "Photo"
-msgstr ""
+msgstr "Foto"
 
 #: canaille/core/endpoints/forms.py:314
 #: canaille/templates/core/account/add.html:74
 #: canaille/templates/core/account/edit.html:86
 msgid "Delete the photo"
-msgstr ""
+msgstr "Ta bort fotot"
 
 #: canaille/core/endpoints/forms.py:345
 msgid "User number"
-msgstr ""
+msgstr "Användarnummer"
 
 #: canaille/core/endpoints/forms.py:347 canaille/core/endpoints/forms.py:353
 msgid "1234"
-msgstr ""
+msgstr "1234"
 
 #: canaille/core/endpoints/forms.py:351
 msgid "Department"
-msgstr ""
+msgstr "Avdelning"
 
 #: canaille/core/endpoints/forms.py:357
 msgid "Organization"
-msgstr ""
+msgstr "Organisation"
 
 #: canaille/core/endpoints/forms.py:359
 msgid "Cogip LTD."
-msgstr ""
+msgstr "Exempel AB."
 
 #: canaille/core/endpoints/forms.py:364
 msgid "Website"
-msgstr ""
+msgstr "Webbplats"
 
 #: canaille/core/endpoints/forms.py:366
 msgid "https://mywebsite.example"
-msgstr ""
+msgstr "https://exempel.se"
 
 #: canaille/core/endpoints/forms.py:371
 msgid "Preferred language"
-msgstr ""
+msgstr "Föredraget språk"
 
 #: canaille/core/endpoints/forms.py:377 canaille/core/endpoints/forms.py:513
 #: canaille/templates/base.html:113
@@ -487,70 +508,70 @@ msgstr ""
 #: canaille/templates/core/partial/group-members.html:16
 #: canaille/templates/core/partial/users.html:18
 msgid "Groups"
-msgstr ""
+msgstr "Grupper"
 
 #: canaille/core/endpoints/forms.py:386 canaille/core/endpoints/forms.py:518
 msgid "users, admins …"
-msgstr ""
+msgstr "användare, administratörer …"
 
 #: canaille/core/endpoints/forms.py:422
 msgid "Account expiration"
-msgstr ""
+msgstr "Kontots utgångsdatum"
 
 #: canaille/core/endpoints/forms.py:503 canaille/oidc/endpoints/forms.py:171
 #: canaille/oidc/endpoints/forms.py:226 canaille/templates/macro/table.html:22
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: canaille/core/endpoints/forms.py:541 canaille/core/endpoints/forms.py:554
 msgid "Jane Doe, jane.doe@example.com …"
-msgstr ""
+msgstr "Anna Andersson, anna.andersson@exempel.se …"
 
 #: canaille/core/endpoints/forms.py:548 canaille/oidc/endpoints/forms.py:166
 msgid "Owners"
-msgstr ""
+msgstr "Ägare"
 
 #: canaille/core/endpoints/forms.py:566
 msgid "group"
-msgstr ""
+msgstr "grupp"
 
 #: canaille/core/endpoints/forms.py:570 canaille/core/endpoints/forms.py:596
 #: canaille/templates/core/partial/groups.html:8
 msgid "Description"
-msgstr ""
+msgstr "Beskrivning"
 
 #: canaille/core/endpoints/forms.py:603
 msgid "Only members can be owners."
-msgstr ""
+msgstr "Endast medlemmar kan vara ägare."
 
 #: canaille/core/endpoints/forms.py:610
 msgid "Members"
-msgstr ""
+msgstr "Medlemmar"
 
 #: canaille/core/endpoints/forms.py:618
 msgid "Add members"
-msgstr ""
+msgstr "Lägg till medlemmar"
 
 #: canaille/core/endpoints/forms.py:633 canaille/core/endpoints/forms.py:655
 #: canaille/core/endpoints/forms.py:687
 msgid "Email address"
-msgstr ""
+msgstr "E-postadress"
 
 #: canaille/core/endpoints/forms.py:648
 msgid "Invite as owner"
-msgstr ""
+msgstr "Bjud in som ägare"
 
 #: canaille/core/endpoints/forms.py:681
 msgid "User name"
-msgstr ""
+msgstr "Användarnamn"
 
 #: canaille/core/endpoints/forms.py:685
 msgid "Username editable by the invitee"
-msgstr ""
+msgstr "Användarnamnet kan ändras av den inbjudna"
 
 #: canaille/core/endpoints/forms.py:720
 msgid "New email address"
-msgstr ""
+msgstr "Ny e-postadress"
 
 #: canaille/core/endpoints/forms.py:734
 #: canaille/templates/core/auth/email.html:42
@@ -559,33 +580,34 @@ msgstr ""
 #: canaille/templates/core/auth/setup-otp.html:95
 #: canaille/templates/core/auth/sms.html:42
 msgid "Verify"
-msgstr ""
+msgstr "Verifiera"
 
 #: canaille/core/endpoints/forms.py:735
 msgid "Send a verification email to validate this address."
-msgstr ""
+msgstr "Skicka ett verifieringsmeddelande för att bekräfta adressen."
 
 #: canaille/core/endpoints/forms.py:749
 msgid "Passcode"
-msgstr ""
+msgstr "Engångskod"
 
 #: canaille/core/endpoints/groups.py:55 canaille/core/endpoints/groups.py:287
 msgid "You are not a member of this group."
-msgstr ""
+msgstr "Du är inte medlem i den här gruppen."
 
 #: canaille/core/endpoints/groups.py:95
 #, python-format
 msgid "The group %(group)s has been successfully created."
-msgstr ""
+msgstr "Gruppen %(group)s skapades."
 
 #: canaille/core/endpoints/groups.py:104
 msgid "The group couldn't be created. Please check the form and try again."
 msgstr ""
+"Det gick inte att skapa gruppen. Kontrollera formuläret och försök igen."
 
 #: canaille/core/endpoints/groups.py:178
 #, python-format
 msgid "The group %(group)s has been successfully edited."
-msgstr ""
+msgstr "Gruppen %(group)s har redigerats."
 
 #: canaille/core/endpoints/account/__init__.py:647
 #: canaille/core/endpoints/account/__init__.py:913
@@ -593,62 +615,65 @@ msgstr ""
 #: canaille/core/endpoints/groups.py:188
 msgid "Your changes couldn't be saved. Please check the form and try again."
 msgstr ""
+"Det gick inte att spara ändringarna. Kontrollera formuläret och försök igen."
 
 #: canaille/core/endpoints/groups.py:230
 #, python-format
 msgid "%(user_name)s has been removed from the group %(group_name)s"
-msgstr ""
+msgstr "%(user_name)s har tagits bort från gruppen %(group_name)s"
 
 #: canaille/core/endpoints/groups.py:251
 #, python-format
 msgid "The group %(group)s has been successfully deleted."
-msgstr ""
+msgstr "Gruppen %(group)s har tagits bort."
 
 #: canaille/core/endpoints/groups.py:274
 #, python-format
 msgid "You are no longer an owner of the group %(group)s."
-msgstr ""
+msgstr "Du är inte längre ägare till gruppen %(group)s."
 
 #: canaille/core/endpoints/groups.py:293
 #, python-format
 msgid "You cannot leave %(group)s because you are its last owner."
-msgstr ""
+msgstr "Du kan inte lämna gruppen %(group)s eftersom du är dess sista ägare."
 
 #: canaille/core/endpoints/groups.py:303
 #, python-format
 msgid "You cannot leave %(group)s because you are its last member."
-msgstr ""
+msgstr "Du kan inte lämna gruppen %(group)s eftersom du är dess sista medlem."
 
 #: canaille/core/endpoints/groups.py:317
 #, python-format
 msgid "You have left %(group)s."
-msgstr ""
+msgstr "Du har lämnat gruppen %(group)s."
 
 #: canaille/core/endpoints/groups.py:335
 #, python-format
 msgid "%(num)d member has been added to the group %(group)s."
 msgid_plural "%(num)d members have been added to the group %(group)s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(num)d medlem har lagts till i gruppen %(group)s."
+msgstr[1] "%(num)d medlemmar har lagts till i gruppen %(group)s."
 
 #: canaille/core/endpoints/groups.py:346
 msgid "The members couldn't be added. Please check the form and try again."
 msgstr ""
+"Det gick inte att lägga till medlemmarna. Kontrollera formuläret och försök "
+"igen."
 
 #: canaille/core/endpoints/groups.py:397
 #, python-format
 msgid "An invitation email has been sent to %(email)s."
-msgstr ""
+msgstr "En inbjudan skickades till %(email)s."
 
 #: canaille/core/endpoints/account/__init__.py:470
 #: canaille/core/endpoints/groups.py:416 canaille/core/endpoints/groups.py:427
 #: canaille/core/endpoints/groups.py:450
 msgid "The invitation link that brought you here was invalid."
-msgstr ""
+msgstr "Inbjudningslänken som tog dig hit var ogiltig."
 
 #: canaille/core/endpoints/groups.py:421
 msgid "The group you were invited to no longer exists."
-msgstr ""
+msgstr "Gruppen du blev inbjuden till finns inte längre."
 
 #: canaille/core/endpoints/groups.py:433
 #, python-format
@@ -656,219 +681,234 @@ msgid ""
 "You have been invited to join the group '%(group)s'. Please log in to "
 "accept the invitation."
 msgstr ""
+"Du har blivit inbjuden till gruppen '%(group)s'. Logga in för att tacka ja "
+"till inbjudan."
 
 #: canaille/core/endpoints/groups.py:442
 msgid "This invitation was not sent to you."
-msgstr ""
+msgstr "Inbjudan var inte riktad till dig."
 
 #: canaille/core/endpoints/groups.py:446
 msgid "The invitation link that brought you here has expired."
-msgstr ""
+msgstr "Inbjudningslänken som tog dig hit har gått ut."
 
 #: canaille/core/endpoints/groups.py:455
 #, python-format
 msgid "You are already a member of %(group)s."
-msgstr ""
+msgstr "Du är redan medlem i gruppen %(group)s."
 
 #: canaille/core/endpoints/groups.py:477
 #, python-format
 msgid "You have successfully joined %(group)s!"
-msgstr ""
+msgstr "Du har gått med i gruppen %(group)s!"
 
 #: canaille/core/endpoints/account/__init__.py:127
 #: canaille/core/endpoints/account/__init__.py:151
 msgid "You will receive soon an email to continue the registration process."
-msgstr ""
+msgstr "Du får snart ett e-postmeddelande med fortsättningen på registreringen."
 
 #: canaille/core/endpoints/account/__init__.py:315
 #: canaille/core/endpoints/account/__init__.py:339
 msgid "The registration link that brought you here was invalid."
-msgstr ""
+msgstr "Registreringslänken som tog dig hit var ogiltig."
 
 #: canaille/core/endpoints/account/__init__.py:323
 msgid "The registration link that brought you here has expired."
-msgstr ""
+msgstr "Registreringslänken som tog dig hit har gått ut."
 
 #: canaille/core/endpoints/account/__init__.py:332
 msgid "Your account has already been created."
-msgstr ""
+msgstr "Ditt konto har redan skapats."
 
 #: canaille/core/endpoints/account/__init__.py:346
 msgid "You are already logged in, you cannot create an account."
-msgstr ""
+msgstr "Du är redan inloggad och kan därför inte skapa ett konto."
 
 #: canaille/core/endpoints/account/__init__.py:434
 msgid "Your account couldn't be created. Please check the form and try again."
 msgstr ""
+"Det gick inte att skapa ditt konto. Kontrollera formuläret och försök igen."
 
 #: canaille/core/endpoints/account/__init__.py:441
 msgid "Your account has been created successfully."
-msgstr ""
+msgstr "Ditt konto har skapats."
 
 #: canaille/core/endpoints/account/__init__.py:455
 #: canaille/core/endpoints/account/__init__.py:478
 msgid "The email confirmation link that brought you here is invalid."
-msgstr ""
+msgstr "Länken för e-postbekräftelse som tog dig hit var ogiltig."
 
 #: canaille/core/endpoints/account/__init__.py:463
 msgid "The email confirmation link that brought you here has expired."
-msgstr ""
+msgstr "Länken för e-postbekräftelse som tog dig hit har gått ut."
 
 #: canaille/core/endpoints/account/__init__.py:485
 msgid "This email address has already been confirmed."
-msgstr ""
+msgstr "Den här e-postadressen har redan bekräftats."
 
 #: canaille/core/endpoints/account/__init__.py:492
 msgid "This email address is already associated with another account."
-msgstr ""
+msgstr "Den här e-postadressen är redan kopplad till ett annat konto."
 
 #: canaille/core/endpoints/account/__init__.py:499
 msgid "Your email address has been confirmed."
-msgstr ""
+msgstr "Din e-postadress har bekräftats."
 
 #: canaille/core/endpoints/account/__init__.py:523
 msgid "The account couldn't be created. Please check the form and try again."
-msgstr ""
+msgstr "Det gick inte att skapa kontot. Kontrollera formuläret och försök igen."
 
 #: canaille/core/endpoints/account/__init__.py:534
 msgid "User account creation succeeded."
-msgstr ""
+msgstr "Användarkontot har skapats."
 
 #: canaille/core/endpoints/account/__init__.py:625
 msgid "This user cannot edit this field"
-msgstr ""
+msgstr "Användaren kan inte redigera det här fältet"
 
 #: canaille/core/endpoints/account/__init__.py:627
 msgid "This user cannot see this field"
-msgstr ""
+msgstr "Användaren kan inte visa det här fältet"
 
 #: canaille/core/endpoints/account/__init__.py:677
 #: canaille/core/endpoints/account/__init__.py:925
 msgid "Profile updated successfully."
-msgstr ""
+msgstr "Profilen har uppdaterats."
 
 #: canaille/core/endpoints/account/__init__.py:684
 msgid "This email couldn't be added. Please check the format and try again."
 msgstr ""
+"Det gick inte att lägga till e-postadressen. Kontrollera formatet och försök "
+"igen."
 
 #: canaille/core/endpoints/account/__init__.py:707
 msgid ""
 "Sending an email to this email address. Please check your inbox and click"
 " on the verification link it contains"
 msgstr ""
+"Ett e-postmeddelande skickas till den här adressen. Kontrollera inkorgen och "
+"klicka på verifieringslänken i meddelandet"
 
 #: canaille/core/endpoints/account/__init__.py:717
 msgid "This email couldn't be removed."
-msgstr ""
+msgstr "Det gick inte att ta bort e-postadressen."
 
 #: canaille/core/endpoints/account/__init__.py:721
 msgid "This email couldn't be removed. You must keep at least one."
-msgstr ""
+msgstr "Det gick inte att ta bort e-postadressen. Minst en måste finnas kvar."
 
 #: canaille/core/endpoints/account/__init__.py:727
 msgid "The email has been successfully deleted."
-msgstr ""
+msgstr "E-postadressen har tagits bort."
 
 #: canaille/core/endpoints/account/__init__.py:796
 #, python-format
 msgid "The user %(user)s has been successfully deleted"
-msgstr ""
+msgstr "Användaren %(user)s har tagits bort"
 
 #: canaille/core/endpoints/account/__init__.py:820
 msgid "The account has been locked."
-msgstr ""
+msgstr "Kontot har låsts."
 
 #: canaille/core/endpoints/account/__init__.py:826
 msgid "The account has been unlocked."
-msgstr ""
+msgstr "Kontot har låsts upp."
 
 #: canaille/core/endpoints/account/__init__.py:837
 msgid "Locked users cannot be impersonated."
-msgstr ""
+msgstr "Det går inte att logga in som en låst användare."
 
 #: canaille/core/endpoints/account/__init__.py:987
 #: canaille/core/endpoints/auth/password.py:320
 msgid "Your password has been updated successfully."
-msgstr ""
+msgstr "Ditt lösenord har uppdaterats."
 
 #: canaille/core/endpoints/account/auth/fido2.py:38
 #: canaille/core/endpoints/account/auth/fido2.py:58
 #: canaille/core/endpoints/account/auth/fido2.py:85
 #: canaille/core/endpoints/account/auth/fido2.py:96
 msgid "Credential not found."
-msgstr ""
+msgstr "Lösennyckeln hittades inte."
 
 #: canaille/core/endpoints/account/auth/fido2.py:53
 msgid "Name cannot be empty."
-msgstr ""
+msgstr "Namnet får inte vara tomt."
 
 #: canaille/core/endpoints/account/auth/fido2.py:63
 msgid "The passkey has been renamed."
-msgstr ""
+msgstr "Lösennyckeln har fått ett nytt namn."
 
 #: canaille/core/endpoints/account/auth/fido2.py:74
 msgid "All passkeys have been removed."
-msgstr ""
+msgstr "Alla lösennycklar har tagits bort."
 
 #: canaille/core/endpoints/account/auth/fido2.py:91
 msgid "The passkey has been removed."
-msgstr ""
+msgstr "Lösennyckeln har tagits bort."
 
 #: canaille/core/endpoints/account/auth/otp.py:61
 msgid "Authenticator application passcode authentication has been reset."
-msgstr ""
+msgstr "Autentisering med autentiseringsapp har återställts."
 
 #: canaille/core/endpoints/account/auth/password.py:69
 msgid "Password updated successfully."
-msgstr ""
+msgstr "Lösenordet har ändrats."
 
 #: canaille/core/endpoints/account/auth/password.py:98
 msgid ""
 "Sending password initialization link at the user email address. It should"
 " be received within a few minutes."
 msgstr ""
+"Vi skickar en länk för att ställa in lösenordet till användarens e-"
+"postadress. Den bör komma fram inom några minuter."
 
 #: canaille/core/endpoints/account/auth/password.py:106
 msgid ""
 "Sending password initialization code at the user email address. It should"
 " be received within a few minutes."
 msgstr ""
+"Vi skickar en kod för att ställa in lösenordet till användarens e-"
+"postadress. Den bör komma fram inom några minuter."
 
 #: canaille/core/endpoints/account/auth/password.py:119
 msgid ""
 "Sending password reset link to the user email address. It should be "
 "received within a few minutes."
 msgstr ""
+"Vi skickar en länk för att återställa lösenordet till användarens e-"
+"postadress. Den bör komma fram inom några minuter."
 
 #: canaille/core/endpoints/account/auth/password.py:127
 msgid ""
 "Sending password reset code to the user email address. It should be "
 "received within a few minutes."
 msgstr ""
+"Vi skickar en kod för att återställa lösenordet till användarens e-"
+"postadress. Den bör komma fram inom några minuter."
 
 #: canaille/core/endpoints/auth/__init__.py:83
 #, python-brace-format
 msgid "You switched to {user_name} session."
-msgstr ""
+msgstr "Du bytte till sessionen för {user_name}."
 
 #: canaille/core/endpoints/auth/__init__.py:109
 #: canaille/core/endpoints/auth/password.py:88
 #: canaille/core/endpoints/auth/password.py:100
 msgid "Login failed. Please check your information."
-msgstr ""
+msgstr "Inloggningen misslyckades. Kontrollera dina uppgifter."
 
 #: canaille/core/endpoints/auth/__init__.py:142
 #, python-brace-format
 msgid "You have been disconnected from {user_name} account."
-msgstr ""
+msgstr "Du har loggat ut från kontot {user_name}."
 
 #: canaille/core/endpoints/auth/__init__.py:148
 msgid "This session couldn't be closed. Please try again."
-msgstr ""
+msgstr "Det gick inte att avsluta sessionen. Försök igen."
 
 #: canaille/core/endpoints/auth/__init__.py:153
 msgid "All sessions have been closed."
-msgstr ""
+msgstr "Alla sessioner har avslutats."
 
 #: canaille/core/endpoints/auth/email.py:74
 #: canaille/core/endpoints/auth/otp.py:56
@@ -876,15 +916,15 @@ msgstr ""
 #: canaille/core/endpoints/auth/otp.py:139
 #: canaille/core/endpoints/auth/sms.py:74
 msgid "The passcode you entered is invalid. Please try again."
-msgstr ""
+msgstr "Koden du angav är ogiltig. Försök igen."
 
 #: canaille/core/endpoints/auth/email.py:107
 msgid "Sending new verification code."
-msgstr ""
+msgstr "Skickar en ny verifieringskod."
 
 #: canaille/core/endpoints/auth/fido.py:33
 msgid "This page has expired. Please reload it."
-msgstr ""
+msgstr "Den här sidan har gått ut. Ladda om den."
 
 #: canaille/core/endpoints/auth/fido.py:232
 #, python-brace-format
@@ -892,56 +932,66 @@ msgid ""
 "Maximum number of passkeys reached ({max}). Please remove one before "
 "adding another."
 msgstr ""
+"Du har nått högsta antalet lösennycklar ({max}). Ta bort en innan du lägger "
+"till en till."
 
 #: canaille/core/endpoints/auth/fido.py:354
 #: canaille/templates/core/account/auth/fido2.html:81
 msgid "My passkey"
-msgstr ""
+msgstr "Min lösennyckel"
 
 #: canaille/core/endpoints/auth/fido.py:363
 msgid "Passkey successfully registered."
-msgstr ""
+msgstr "Lösennyckeln har registrerats."
 
 #: canaille/core/endpoints/auth/otp.py:157
 msgid "Authenticator application correctly configured."
-msgstr ""
+msgstr "Autentiseringsappen har konfigurerats."
 
 #: canaille/core/endpoints/auth/password.py:132
 msgid ""
 "Sending password initialization link at your email address. It should be "
 "received within a few minutes."
 msgstr ""
+"Vi skickar en länk för att ställa in lösenordet till din e-postadress. Du "
+"bör få den inom några minuter."
 
 #: canaille/core/endpoints/auth/password.py:141
 msgid ""
 "Sending password initialization code at your email address. It should be "
 "received within a few minutes."
 msgstr ""
+"Vi skickar en kod för att ställa in lösenordet till din e-postadress. Du bör "
+"få den inom några minuter."
 
 #: canaille/core/endpoints/auth/password.py:172
 #: canaille/core/endpoints/auth/password.py:273
 msgid "This code is invalid or has expired. Please request a new one."
-msgstr ""
+msgstr "Koden är ogiltig eller har gått ut. Begär en ny."
 
 #: canaille/core/endpoints/auth/password.py:191
 msgid "Could not send the password reset link."
-msgstr ""
+msgstr "Det gick inte att skicka länken för återställning av lösenordet."
 
 #: canaille/core/endpoints/auth/password.py:193
 msgid "Could not send the password reset code."
-msgstr ""
+msgstr "Det gick inte att skicka koden för återställning av lösenordet."
 
 #: canaille/core/endpoints/auth/password.py:199
 msgid ""
 "Sending password reset link to your email address. You should receive it "
 "within a few minutes."
 msgstr ""
+"Vi skickar en länk för att återställa lösenordet till din e-postadress. Du "
+"bör få den inom några minuter."
 
 #: canaille/core/endpoints/auth/password.py:204
 msgid ""
 "Sending password reset code to your email address. You should receive it "
 "within a few minutes."
 msgstr ""
+"Vi skickar en kod för att återställa lösenordet till din e-postadress. Du "
+"bör få den inom några minuter."
 
 #: canaille/core/endpoints/auth/password.py:216
 #, python-format
@@ -949,139 +999,144 @@ msgid ""
 "The user '%(user)s' does not have permissions to update their password. "
 "We cannot send a password reset email."
 msgstr ""
+"Användaren '%(user)s' har inte behörighet att byta lösenord. Därför kan vi "
+"inte skicka något e-postmeddelande för återställning av lösenordet."
 
 #: canaille/core/endpoints/auth/password.py:252
 #, python-format
 msgid "The user '%(user)s' does not have permissions to update their password. "
-msgstr ""
+msgstr "Användaren '%(user)s' har inte behörighet att byta lösenord. "
 
 #: canaille/core/endpoints/auth/password.py:300
 msgid "The password reset link that brought you here was invalid."
-msgstr ""
+msgstr "Återställningslänken för lösenordet som tog dig hit var ogiltig."
 
 #: canaille/core/endpoints/auth/password.py:305
 msgid "The password reset code that brought you here was invalid."
-msgstr ""
+msgstr "Återställningskoden för lösenordet som tog dig hit var ogiltig."
 
 #: canaille/core/endpoints/auth/sms.py:107
 msgid "The new verification code has been sent."
-msgstr ""
+msgstr "Den nya verifieringskoden har skickats."
 
 #: canaille/oidc/utils.py:14
 msgid "Info about yourself, such as your name."
-msgstr ""
+msgstr "Information om dig själv, till exempel ditt namn."
 
 #: canaille/oidc/utils.py:16
 msgid "Your e-mail address."
-msgstr ""
+msgstr "Din e-postadress."
 
 #: canaille/oidc/utils.py:17
 msgid "Your postal address."
-msgstr ""
+msgstr "Din postadress."
 
 #: canaille/oidc/utils.py:18
 msgid "Your phone number."
-msgstr ""
+msgstr "Ditt telefonnummer."
 
 #: canaille/oidc/utils.py:19
 msgid "Groups you belong to."
-msgstr ""
+msgstr "Grupper som du tillhör."
 
 #: canaille/oidc/utils.py:20
 msgid "Read and edit your account, including your password."
-msgstr ""
+msgstr "Läsa och redigera ditt konto, inklusive lösenordet."
 
 #: canaille/oidc/endpoints/clients.py:66
 msgid "A new registration token has been generated."
-msgstr ""
+msgstr "En ny registreringstoken har skapats."
 
 #: canaille/oidc/endpoints/clients.py:77
 msgid "The client has not been added. Please check your information."
-msgstr ""
+msgstr "Klienten har inte lagts till. Kontrollera dina uppgifter."
 
 #: canaille/oidc/endpoints/clients.py:108
 msgid "The client has been created."
-msgstr ""
+msgstr "Klienten har skapats."
 
 #: canaille/oidc/endpoints/clients.py:163
 msgid "A new management token has been generated."
-msgstr ""
+msgstr "En ny hanteringstoken har skapats."
 
 #: canaille/oidc/endpoints/clients.py:175
 msgid "The client has not been edited. Please check your information."
-msgstr ""
+msgstr "Klienten har inte redigerats. Kontrollera dina uppgifter."
 
 #: canaille/oidc/endpoints/clients.py:231
 msgid "The client has been edited."
-msgstr ""
+msgstr "Klienten har redigerats."
 
 #: canaille/oidc/endpoints/clients.py:240
 msgid "The client has been deleted."
-msgstr ""
+msgstr "Klienten har tagits bort."
 
 #: canaille/oidc/endpoints/clients.py:258
 msgid "The client secret has been renewed. The new secret does not expire."
 msgstr ""
+"Klienthemligheten har förnyats. Den nya hemligheten upphör inte att gälla."
 
 #: canaille/oidc/endpoints/clients.py:266
 #, python-brace-format
 msgid "A token has been created for the client {client_name}."
-msgstr ""
+msgstr "En token har skapats för klienten {client_name}."
 
 #: canaille/oidc/endpoints/consents.py:75
 #: canaille/oidc/endpoints/consents.py:113
 msgid "This access couldn't be revoked."
-msgstr ""
+msgstr "Det gick inte att återkalla åtkomsten."
 
 #: canaille/oidc/endpoints/consents.py:78
 msgid "This access is already revoked."
-msgstr ""
+msgstr "Åtkomsten har redan återkallats."
 
 #: canaille/oidc/endpoints/consents.py:85
 #: canaille/oidc/endpoints/consents.py:128
 msgid "The access has been revoked."
-msgstr ""
+msgstr "Åtkomsten har återkallats."
 
 #: canaille/oidc/endpoints/consents.py:94
 msgid "This access couldn't be restored."
-msgstr ""
+msgstr "Det gick inte att återställa åtkomsten."
 
 #: canaille/oidc/endpoints/consents.py:97
 msgid "This access hasn't been revoked."
-msgstr ""
+msgstr "Åtkomsten har inte återkallats."
 
 #: canaille/oidc/endpoints/consents.py:104
 msgid "The access has been restored."
-msgstr ""
+msgstr "Åtkomsten har återställts."
 
 #: canaille/oidc/endpoints/forms.py:69
 msgid "This value is not a valid JSON string."
-msgstr ""
+msgstr "Värdet är inte en giltig JSON-sträng."
 
 #: canaille/oidc/endpoints/forms.py:75
 msgid "This value is not a valid JWK."
-msgstr ""
+msgstr "Värdet är inte en giltig JWK."
 
 #: canaille/oidc/endpoints/forms.py:80
 msgid "Private and symmetric keys are not allowed, as the client keys are public."
 msgstr ""
+"Privata nycklar och symmetriska nycklar tillåts inte eftersom "
+"klientnycklarna är offentliga."
 
 #: canaille/oidc/endpoints/forms.py:88
 msgid "This URL must not have a fragment"
-msgstr ""
+msgstr "Den här URL:en får inte innehålla ett fragment"
 
 #: canaille/oidc/endpoints/forms.py:95 canaille/oidc/endpoints/forms.py:569
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 #: canaille/oidc/endpoints/forms.py:105
 #, python-format
 msgid "%(name)s (group)"
-msgstr ""
+msgstr "%(name)s (grupp)"
 
 #: canaille/oidc/endpoints/forms.py:174
 msgid "Jane Doe, admins …"
-msgstr ""
+msgstr "Anna Andersson, administratörer …"
 
 #: canaille/oidc/endpoints/forms.py:176
 msgid ""
@@ -1089,68 +1144,79 @@ msgid ""
 "owner can edit the client, while group members can use it for "
 "authentication. Leave empty for a global client accessible to all users."
 msgstr ""
+"Användarna eller grupperna som äger klienten. För gruppägare gäller "
+"följande: ägaren kan redigera klienten, medan gruppmedlemmar kan använda den "
+"för autentisering. Lämna tomt för en global klient som alla användare kan "
+"använda."
 
 #: canaille/oidc/endpoints/forms.py:221
 msgid "Token audiences"
-msgstr ""
+msgstr "Tokenmottagare"
 
 #: canaille/oidc/endpoints/forms.py:229
 msgid "Client name …"
-msgstr ""
+msgstr "Klientnamn …"
 
 #: canaille/oidc/endpoints/forms.py:231
 msgid ""
 "The other clients that are intended to use the tokens emitted by this "
 "client."
 msgstr ""
+"De andra klienterna som ska använda token som utfärdas av den här klienten."
 
 #: canaille/oidc/endpoints/forms.py:245
 msgid ""
 "You and the groups you own that own this client. The group members can "
 "use the client."
 msgstr ""
+"Du och de grupper du äger som äger den här klienten. Gruppmedlemmarna kan "
+"använda klienten."
 
 #: canaille/oidc/endpoints/forms.py:265
 msgid ""
 "You can only add the groups you own, and remove yourself or the groups "
 "you own."
 msgstr ""
+"Du kan bara lägga till grupper som du äger och ta bort dig själv eller "
+"grupper som du äger."
 
 #: canaille/oidc/endpoints/forms.py:272
 msgid "You would not be able to edit this client anymore."
-msgstr ""
+msgstr "Då kan du inte längre redigera den här klienten."
 
 #: canaille/oidc/endpoints/forms.py:280
 msgid ""
 "This is the name that will be displayed on the web interface, and notably"
 " on the consent page."
-msgstr ""
+msgstr "Namnet som visas i webbgränssnittet, bland annat på samtyckessidan."
 
 #: canaille/oidc/endpoints/forms.py:286
 msgid "Contacts"
-msgstr ""
+msgstr "Kontaktpersoner"
 
 #: canaille/oidc/endpoints/forms.py:293
 msgid "Those are the email addresses of people responsible for the client."
-msgstr ""
+msgstr "E-postadresser till personer som ansvarar för klienten."
 
 #: canaille/oidc/endpoints/forms.py:299
 msgid "URI"
-msgstr ""
+msgstr "URI"
 
 #: canaille/oidc/endpoints/forms.py:306
 msgid "URL string of a web page providing information about the client."
-msgstr ""
+msgstr "URL till en webbsida med information om klienten."
 
 #: canaille/oidc/endpoints/forms.py:312
 msgid "Redirect URIs"
-msgstr ""
+msgstr "Omdirigerings-URI:er"
 
 #: canaille/oidc/endpoints/forms.py:322
 msgid ""
 "URIs for use in redirect-based flows such as the authorization code and "
 "implicit flows."
 msgstr ""
+"URI:er som används i omdirigeringsbaserade flöden, till exempel "
+"auktoriseringskodflödet och det implicita flödet."
 
 #: canaille/oidc/endpoints/forms.py:340
 #, python-brace-format
@@ -1158,149 +1224,156 @@ msgid ""
 "Kind of information that the client can request about users. You can pick"
 " among: {scopes}."
 msgstr ""
+"Typ av information som klienten kan begära om användare. Du kan välja "
+"mellan: {scopes}."
 
 #: canaille/oidc/endpoints/forms.py:352
 #, python-brace-format
 msgid "You cannot add the {scopes} scopes."
-msgstr ""
+msgstr "Du kan inte lägga till omfattningarna {scopes}."
 
 #: canaille/oidc/endpoints/forms.py:365
 msgid "You can only add or remove the clients you can edit."
-msgstr ""
+msgstr "Du kan bara lägga till eller ta bort klienter som du kan redigera."
 
 #: canaille/oidc/endpoints/forms.py:374
 #, python-brace-format
 msgid "Clients with owners cannot use the {grant_types} grant types."
-msgstr ""
+msgstr "Klienter med ägare kan inte använda beviljandetyperna {grant_types}."
 
 #: canaille/oidc/endpoints/forms.py:379
 msgid "Secret expiration"
-msgstr ""
+msgstr "Klienthemlighetens utgångsdatum"
 
 #: canaille/oidc/endpoints/forms.py:388
 msgid ""
 "Date after which the client secret cannot be used to authenticate "
 "anymore. Leave this empty so the secret never expires."
 msgstr ""
+"Datumet då klienthemligheten slutar fungera för autentisering. Lämna tomt om "
+"hemligheten aldrig ska upphöra att gälla."
 
 #: canaille/oidc/endpoints/forms.py:394
 msgid "Post logout redirect URIs"
-msgstr ""
+msgstr "Omdirigerings-URI:er efter utloggning"
 
 #: canaille/oidc/endpoints/forms.py:404
 msgid "URIs that the client may redirect users to after logging them out."
-msgstr ""
+msgstr "URI:er som klienten får omdirigera användare till efter utloggning."
 
 #: canaille/oidc/endpoints/forms.py:412
 msgid "Back-channel logout URI"
-msgstr ""
+msgstr "URI för utloggning via bakkanal"
 
 #: canaille/oidc/endpoints/forms.py:416
 msgid "URI where Canaille sends a logout token when a user session ends."
 msgstr ""
+"URI dit Canaille skickar en utloggningstoken när en användarsession avslutas."
 
 #: canaille/oidc/endpoints/forms.py:421
 msgid "Require the session identifier in logout tokens"
-msgstr ""
+msgstr "Kräv sessionsidentifierare i utloggningstoken"
 
 #: canaille/oidc/endpoints/forms.py:423
 msgid "Only send logout tokens that identify the session of the user."
-msgstr ""
+msgstr "Skicka bara utloggningstoken som identifierar användarens session."
 
 #: canaille/oidc/endpoints/forms.py:427
 msgid "Grant types"
-msgstr ""
+msgstr "Beviljandetyper"
 
 #: canaille/oidc/endpoints/forms.py:440
 msgid "Grant types that the client can use at the token endpoint."
-msgstr ""
+msgstr "Beviljandetyper som klienten kan använda vid tokenändpunkten."
 
 #: canaille/oidc/endpoints/forms.py:444
 #: canaille/templates/oidc/token_view.html:70
 msgid "Scope"
-msgstr ""
+msgstr "Omfattning"
 
 #: canaille/oidc/endpoints/forms.py:448
 msgid "Kind of information that the client can request about users."
-msgstr ""
+msgstr "Typ av information som klienten kan begära om användare."
 
 #: canaille/oidc/endpoints/forms.py:452
 msgid "Response types"
-msgstr ""
+msgstr "Svarstyper"
 
 #: canaille/oidc/endpoints/forms.py:457
 msgid "Response types that the client can use at the authorization endpoint."
-msgstr ""
+msgstr "Svarstyper som klienten kan använda vid auktoriseringsändpunkten."
 
 #: canaille/oidc/endpoints/forms.py:462
 msgid "Token endpoint authentication method"
-msgstr ""
+msgstr "Autentiseringsmetod för tokenändpunkten"
 
 #: canaille/oidc/endpoints/forms.py:473
 msgid "Authentication method that the client will use at the token endpoint."
-msgstr ""
+msgstr "Autentiseringsmetod som klienten använder vid tokenändpunkten."
 
 #: canaille/oidc/endpoints/forms.py:480
 msgid "Logo URI"
-msgstr ""
+msgstr "Logotypens URI"
 
 #: canaille/oidc/endpoints/forms.py:486
 msgid "An URL for the logo of this client."
-msgstr ""
+msgstr "URL till klientens logotyp."
 
 #: canaille/oidc/endpoints/forms.py:490
 msgid "Terms of service URI"
-msgstr ""
+msgstr "URI för användarvillkor"
 
 #: canaille/oidc/endpoints/forms.py:496
 msgid "URL to the terms of service of the client."
-msgstr ""
+msgstr "URL till klientens användarvillkor."
 
 #: canaille/oidc/endpoints/forms.py:500
 msgid "Policy URI"
-msgstr ""
+msgstr "URI för policy"
 
 #: canaille/oidc/endpoints/forms.py:506
 msgid "URL to the privacy policy of the client."
-msgstr ""
+msgstr "URL till integritetspolicyn."
 
 #: canaille/oidc/endpoints/forms.py:510
 msgid "Software ID"
-msgstr ""
+msgstr "Programvaru-ID"
 
 #: canaille/oidc/endpoints/forms.py:514
 msgid ""
 "Unique identifier for this client, that should be stable in time and "
 "common for all identity providers."
 msgstr ""
+"Unik identifierare för klienten, som bör vara beständig och gemensam för "
+"alla identitetsleverantörer."
 
 #: canaille/oidc/endpoints/forms.py:519
 msgid "Software Version"
-msgstr ""
+msgstr "Programvaruversion"
 
 #: canaille/oidc/endpoints/forms.py:522
 msgid "The version of the client."
-msgstr ""
+msgstr "Klientens version."
 
 #: canaille/oidc/endpoints/forms.py:526
 msgid "JSON Web Keys"
-msgstr ""
+msgstr "JSON Web-nycklar"
 
 #: canaille/oidc/endpoints/forms.py:529
 msgid "The public JSON Web Keys of the client."
-msgstr ""
+msgstr "Klientens offentliga JSON Web-nycklar."
 
 #: canaille/oidc/endpoints/forms.py:533
 msgid "JSON Web Keys URI"
-msgstr ""
+msgstr "URI för JSON Web-nycklar"
 
 #: canaille/oidc/endpoints/forms.py:539
 msgid "The URI that points to the public JSON Web Keys of the client."
-msgstr ""
+msgstr "URI till klientens offentliga JSON Web-nycklar."
 
 #: canaille/oidc/endpoints/forms.py:543
 msgid "Token endpoint authentication signing algorithm"
-msgstr ""
+msgstr "Signeringsalgoritm för autentisering vid tokenändpunkten"
 
 #: canaille/oidc/endpoints/forms.py:549
 msgid ""
@@ -1308,10 +1381,13 @@ msgid ""
 "the client at the token endpoint for the private_key_jwt and "
 "client_secret_jwt authentication methods."
 msgstr ""
+"JWS-algoritm som ska användas för att signera JWT:n som autentiserar "
+"klienten vid tokenändpunkten med metoden private_key_jwt eller "
+"client_secret_jwt."
 
 #: canaille/oidc/endpoints/forms.py:554
 msgid "Sector identifier URI"
-msgstr ""
+msgstr "URI för sektoridentifierare"
 
 #: canaille/oidc/endpoints/forms.py:561
 msgid ""
@@ -1319,30 +1395,38 @@ msgid ""
 "identifiers by the OP. The URL references a file with a single JSON array"
 " of redirect_uri values."
 msgstr ""
+"URL med schemat https som OpenID-leverantören (OP) använder för att beräkna "
+"pseudonyma identifierare. URL:en leder till en fil med en JSON-array av "
+"redirect_uri-värden."
 
 #: canaille/oidc/endpoints/forms.py:566
 msgid "Subject type"
-msgstr ""
+msgstr "Subjekttyp"
 
 #: canaille/oidc/endpoints/forms.py:574
 msgid ""
 "Subject identifier type requested for responses to this client. Valid "
 "types include pairwise and public."
 msgstr ""
+"Typ av subjektsidentifierare som begärs i svaren till klienten. Giltiga "
+"värden är pairwise och public."
 
 #: canaille/oidc/endpoints/forms.py:579
 msgid "Application type"
-msgstr ""
+msgstr "Applikationstyp"
 
 #: canaille/oidc/endpoints/forms.py:584
 msgid ""
 "Kind of the application. Web clients must use https redirect URIs. Native"
 " clients can use custom URI schemes or http loopback URLs."
 msgstr ""
+"Typ av applikation. Webbklienter måste använda omdirigerings-URI:er med "
+"https. Inbyggda klienter kan använda egna URI-scheman eller http-adresser "
+"till loopback-gränssnitt."
 
 #: canaille/oidc/endpoints/forms.py:589
 msgid "ID Token signed response algorithm"
-msgstr ""
+msgstr "Signeringsalgoritm för ID-token"
 
 #: canaille/oidc/endpoints/forms.py:596
 msgid ""
@@ -1350,10 +1434,13 @@ msgid ""
 "The value 'none' must not be used unless the client uses only response "
 "types that return no ID Token from the authorization endpoint."
 msgstr ""
+"JWS-algoritm som krävs för att signera ID-token som utfärdas till klienten. "
+"Värdet 'none' får bara användas om klienten enbart använder svarstyper som "
+"inte returnerar någon ID-token från auktoriseringsändpunkten."
 
 #: canaille/oidc/endpoints/forms.py:601
 msgid "UserInfo signed response algorithm"
-msgstr ""
+msgstr "Signeringsalgoritm för UserInfo-svar"
 
 #: canaille/oidc/endpoints/forms.py:605
 msgid ""
@@ -1362,10 +1449,14 @@ msgid ""
 "UserInfo response will return the claims as a UTF-8 encoded JSON object "
 "using the application/json content-type."
 msgstr ""
+"JWS-algoritm som krävs för att signera UserInfo-svar. Om en algoritm anges "
+"serialiseras svaret som en JWT och signeras med JWS. Annars returneras "
+"anspråken i UserInfo-svaret som ett UTF-8-kodat JSON-objekt med "
+"innehållstypen application/json."
 
 #: canaille/oidc/endpoints/forms.py:610
 msgid "Default maximum authentication age"
-msgstr ""
+msgstr "Standardvärde för högsta autentiseringsålder"
 
 #: canaille/oidc/endpoints/forms.py:614
 msgid ""
@@ -1374,20 +1465,26 @@ msgid ""
 "longer ago than the specified number of seconds. The max_age request "
 "parameter overrides this default value."
 msgstr ""
+"Standardvärde för högsta autentiseringsålder i sekunder. Användaren måste "
+"autentiseras aktivt om den senaste autentiseringen skedde tidigare än det "
+"angivna antalet sekunder. Begärans parameter max_age åsidosätter "
+"standardvärdet."
 
 #: canaille/oidc/endpoints/forms.py:619
 msgid "Require auth_time claim"
-msgstr ""
+msgstr "Kräv anspråket auth_time"
 
 #: canaille/oidc/endpoints/forms.py:622
 msgid ""
 "Boolean value specifying whether the auth_time claim in the ID Token is "
 "required. It is required when the value is true."
 msgstr ""
+"Booleskt värde som anger om anspråket auth_time måste finnas i ID-token. "
+"Anspråket krävs när värdet är true."
 
 #: canaille/oidc/endpoints/forms.py:628
 msgid "Default ACR values"
-msgstr ""
+msgstr "Standardvärden för ACR"
 
 #: canaille/oidc/endpoints/forms.py:635
 msgid ""
@@ -1396,20 +1493,25 @@ msgid ""
 "requested to use for processing requests from this client, with the "
 "values appearing in order of preference."
 msgstr ""
+"Standardvärden för begärd klassreferens för autentiseringskontext. En lista "
+"med strängar som anger vilka ACR-värden OpenID-leverantören ska använda som "
+"standard när begäranden från den här klienten behandlas, i prioritetsordning."
 
 #: canaille/oidc/endpoints/forms.py:643
 msgid "Initiate login URI"
-msgstr ""
+msgstr "URI för att starta inloggning"
 
 #: canaille/oidc/endpoints/forms.py:650
 msgid ""
 "URI using the https scheme that a third party can use to initiate a login"
 " by the RP. The URI must accept requests via both GET and POST."
 msgstr ""
+"URI med schemat https som en tredje part kan använda för att starta en "
+"inloggning hos RP:n. URI:n måste ta emot både GET- och POST-begäranden."
 
 #: canaille/oidc/endpoints/forms.py:655
 msgid "Request object signing algorithm"
-msgstr ""
+msgstr "Signeringsalgoritm för begärandeobjekt"
 
 #: canaille/oidc/endpoints/forms.py:659
 msgid ""
@@ -1419,10 +1521,15 @@ msgid ""
 "object is passed by value (using the request parameter) and when it is "
 "passed by reference (using the request_uri parameter)."
 msgstr ""
+"JWS-algoritm som ska användas för att signera begärandeobjekt som skickas "
+"till OpenID-leverantören (OP). Alla begärandeobjekt från klienten måste "
+"avvisas om de inte signerats med den här algoritmen. Algoritmen måste "
+"användas både när begärandeobjektet skickas direkt (med parametern request) "
+"och när det skickas som en referens (med parametern request_uri)."
 
 #: canaille/oidc/endpoints/forms.py:665
 msgid "Request URIs"
-msgstr ""
+msgstr "Begärande-URI:er"
 
 #: canaille/oidc/endpoints/forms.py:677
 msgid ""
@@ -1431,10 +1538,14 @@ msgid ""
 "object is signed in a way that is verifiable by the OP. Servers may cache"
 " the contents of the files referenced by these URIs."
 msgstr ""
+"Lista med request_uri-värden som har registrerats i förväg av RP:n för "
+"användning hos OP:n. URL:erna måste använda schemat https, såvida inte "
+"målobjektet har signerats på ett sätt som OP:n kan verifiera. Servrar kan "
+"cachelagra innehållet i filerna som URI:erna hänvisar till."
 
 #: canaille/oidc/endpoints/forms.py:683
 msgid "Require signed request object"
-msgstr ""
+msgstr "Kräv signerade begärandeobjekt"
 
 #: canaille/oidc/endpoints/forms.py:686
 msgid ""
@@ -1442,30 +1553,32 @@ msgid ""
 "request object and provided through either request or request_uri "
 "parameter."
 msgstr ""
+"Anger om auktoriseringsbegäran måste skyddas som ett begärandeobjekt och "
+"skickas med parametern request eller request_uri."
 
 #: canaille/oidc/endpoints/oauth.py:381 canaille/oidc/endpoints/oauth.py:418
 msgid "The user code is invalid or has expired."
-msgstr ""
+msgstr "Användarkoden är ogiltig eller har gått ut."
 
 #: canaille/oidc/endpoints/oauth.py:531 canaille/oidc/endpoints/oauth.py:566
 msgid "You have been disconnected"
-msgstr ""
+msgstr "Du har loggat ut"
 
 #: canaille/oidc/endpoints/oauth.py:557
 msgid "You have not been disconnected"
-msgstr ""
+msgstr "Du har inte loggat ut"
 
 #: canaille/oidc/endpoints/tokens.py:51
 msgid "The token has successfully been revoked."
-msgstr ""
+msgstr "Tokenen har återkallats."
 
 #: canaille/templates/base.html:30
 msgid "Authorization interface"
-msgstr ""
+msgstr "Auktoriseringsgränssnitt"
 
 #: canaille/templates/base.html:51
 msgid "Network error"
-msgstr ""
+msgstr "Nätverksfel"
 
 #: canaille/templates/base.html:54
 #, python-format
@@ -1473,6 +1586,8 @@ msgid ""
 "%(website_name)s could not be reached. Are you sure to be connected to "
 "the internet?"
 msgstr ""
+"%(website_name)s kunde inte nås. Är du säker på att du är ansluten till "
+"internet?"
 
 #: canaille/templates/base.html:68
 #, python-format
@@ -1481,123 +1596,128 @@ msgid ""
 "production.<br> Have a look at your server logs and at the <a "
 "href=\"%(documentation_url)s\">documentation</a> for more details."
 msgstr ""
+"Din Canaille-instans är inte fullständigt konfigurerad och är inte redo för "
+"produktionsbruk.<br> Läs serverloggarna och <a href=\"%(documentation_url)"
+"s\">dokumentationen</a> för mer information."
 
 #: canaille/templates/base.html:79
 msgid "Skip main menu"
-msgstr ""
+msgstr "Hoppa över huvudmenyn"
 
 #: canaille/templates/base.html:92
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 #: canaille/templates/base.html:99
 msgid "Consents"
-msgstr ""
+msgstr "Samtycken"
 
 #: canaille/templates/base.html:106 canaille/templates/core/users.html:18
 #: canaille/templates/core/users.html:44
 msgid "Users"
-msgstr ""
+msgstr "Användare"
 
 #: canaille/templates/base.html:119
 msgid "Admin"
-msgstr ""
+msgstr "Administration"
 
 #: canaille/templates/base.html:130 canaille/templates/base.html:145
 #: canaille/templates/base.html:168 canaille/templates/core/login.html:47
 #: canaille/templates/oidc/logout.html:18
 msgid "Log out"
-msgstr ""
+msgstr "Logga ut"
 
 #: canaille/templates/base.html:164 canaille/templates/core/auth/base.html:58
 #: canaille/templates/core/auth/fido-setup.html:46
 #: canaille/templates/core/auth/fido.html:41
 #: canaille/templates/core/auth/setup-otp.html:56
 msgid "Switch account"
-msgstr ""
+msgstr "Byt konto"
 
 #: canaille/templates/base.html:175
 #: canaille/templates/core/auth/password.html:34
 msgid "Sign in"
-msgstr ""
+msgstr "Logga in"
 
 #: canaille/templates/base.html:202 canaille/templates/core/about.html:22
 #: canaille/templates/core/about.html:33
 msgid "About Canaille"
-msgstr ""
+msgstr "Om Canaille"
 
 #: canaille/templates/error.html:29
 msgid "Bad request"
-msgstr ""
+msgstr "Felaktig begäran"
 
 #: canaille/templates/error.html:31
 msgid "Unauthorized"
-msgstr ""
+msgstr "Obehörig"
 
 #: canaille/templates/error.html:33
 msgid "Page not found"
-msgstr ""
+msgstr "Sidan hittades inte"
 
 #: canaille/templates/error.html:35
 msgid "Technical problem"
-msgstr ""
+msgstr "Tekniskt problem"
 
 #: canaille/templates/error.html:41
 msgid "The request you made is invalid"
-msgstr ""
+msgstr "Begäran är ogiltig"
 
 #: canaille/templates/error.html:43
 msgid "You do not have the authorizations to access this page"
-msgstr ""
+msgstr "Du har inte behörighet att komma åt den här sidan"
 
 #: canaille/templates/error.html:45
 msgid "The page you are looking for does not exist"
-msgstr ""
+msgstr "Sidan du söker finns inte"
 
 #: canaille/templates/error.html:47
 msgid "Please contact your administrator"
-msgstr ""
+msgstr "Kontakta administratören"
 
 #: canaille/templates/core/about.html:35
 msgid "Free and open-source identity provider."
-msgstr ""
+msgstr "Identitetsleverantör med fri och öppen källkod."
 
 #: canaille/templates/core/about.html:38
 #, python-format
 msgid "Version %(version)s"
-msgstr ""
+msgstr "Version %(version)s"
 
 #: canaille/templates/core/about.html:39
 msgid "Documentation"
-msgstr ""
+msgstr "Dokumentation"
 
 #: canaille/templates/core/about.html:40
 msgid "Source code"
-msgstr ""
+msgstr "Källkod"
 
 #: canaille/templates/core/add_group_members.html:15
 #: canaille/templates/core/add_group_members.html:37
 #, python-format
 msgid "Add members to %(group_name)s"
-msgstr ""
+msgstr "Lägg till medlemmar i %(group_name)s"
 
 #: canaille/templates/core/add_group_members.html:25
 #: canaille/templates/core/invite_group_member.html:29
 #: canaille/templates/core/invite_group_member.html:65
 #: canaille/templates/core/invite_group_member.html:101
 msgid "View Group"
-msgstr ""
+msgstr "Visa grupp"
 
 #: canaille/templates/core/add_group_members.html:29
 #: canaille/templates/core/group.html:124
 msgid "Add Members"
-msgstr ""
+msgstr "Lägg till medlemmar"
 
 #: canaille/templates/core/add_group_members.html:42
 msgid ""
 "The users are added to the group right away. To ask them first, invite "
 "them instead."
 msgstr ""
+"Användarna läggs till i gruppen direkt. Om du vill fråga dem först kan du "
+"bjuda in dem i stället."
 
 #: canaille/templates/core/add_group_members.html:56
 #: canaille/templates/core/modals/delete-account.html:32
@@ -1614,36 +1734,36 @@ msgstr ""
 #: canaille/templates/oidc/modals/delete-client.html:20
 #: canaille/templates/oidc/modals/revoke-token.html:20
 msgid "Cancel"
-msgstr ""
+msgstr "Avbryt"
 
 #: canaille/templates/core/account/add.html:38
 #: canaille/templates/core/add_group_members.html:59
 #: canaille/templates/core/group.html:37 canaille/templates/core/groups.html:28
 #: canaille/templates/core/invite.html:34 canaille/templates/core/users.html:29
 msgid "Add"
-msgstr ""
+msgstr "Lägg till"
 
 #: canaille/templates/core/group.html:24 canaille/templates/core/group.html:46
 msgid "Group creation"
-msgstr ""
+msgstr "Skapa grupp"
 
 #: canaille/templates/core/group.html:26 canaille/templates/core/group.html:48
 msgid "Group edition"
-msgstr ""
+msgstr "Redigera grupp"
 
 #: canaille/templates/core/account/add.html:34
 #: canaille/templates/core/group.html:33 canaille/templates/core/groups.html:24
 #: canaille/templates/core/invite.html:30 canaille/templates/core/users.html:25
 msgid "View"
-msgstr ""
+msgstr "Visa"
 
 #: canaille/templates/core/group.html:54
 msgid "Create a new group"
-msgstr ""
+msgstr "Skapa en ny grupp"
 
 #: canaille/templates/core/group.html:56
 msgid "Edit information about a group"
-msgstr ""
+msgstr "Redigera gruppinformation"
 
 #: canaille/templates/core/group.html:73
 msgid ""
@@ -1651,19 +1771,22 @@ msgid ""
 "remove you later by editing your profile when you will have added other "
 "members to the group."
 msgstr ""
+"Grupper måste ha minst en medlem. Därför läggs du till i gruppen. Du kan ta "
+"bort dig själv genom att redigera din profil när du har lagt till andra "
+"medlemmar i gruppen."
 
 #: canaille/templates/core/group.html:81
 msgid "Delete group"
-msgstr ""
+msgstr "Ta bort grupp"
 
 #: canaille/templates/core/group.html:87 canaille/templates/core/group.html:91
 #: canaille/templates/core/modals/step-down-group-owner.html:9
 msgid "Step down as owner"
-msgstr ""
+msgstr "Avsäg dig ägarskapet"
 
 #: canaille/templates/core/group.html:97
 msgid "Create group"
-msgstr ""
+msgstr "Skapa grupp"
 
 #: canaille/templates/core/account/auth/password.html:101
 #: canaille/templates/core/account/edit.html:185
@@ -1671,58 +1794,60 @@ msgstr ""
 #: canaille/templates/core/group.html:99
 #: canaille/templates/oidc/client_edit.html:140
 msgid "Edit"
-msgstr ""
+msgstr "Redigera"
 
 #: canaille/templates/core/group.html:111
 msgid "Group members"
-msgstr ""
+msgstr "Gruppmedlemmar"
 
 #: canaille/templates/core/group.html:119
 #: canaille/templates/core/invite_group_member.html:33
 msgid "Invite Members"
-msgstr ""
+msgstr "Bjud in medlemmar"
 
 #: canaille/templates/core/invite.html:20
 #: canaille/templates/core/invite.html:112
 msgid "Invite a user"
-msgstr ""
+msgstr "Bjud in en användare"
 
 #: canaille/templates/core/account/add.html:43
 #: canaille/templates/core/invite.html:38 canaille/templates/core/users.html:34
 msgid "Invite"
-msgstr ""
+msgstr "Bjud in"
 
 #: canaille/templates/core/invite.html:50
 #: canaille/templates/core/invite.html:86
 #: canaille/templates/core/invite_group_member.html:53
 msgid "Invitation link"
-msgstr ""
+msgstr "Inbjudningslänk"
 
 #: canaille/templates/core/invite.html:52
 #: canaille/templates/core/invite_group_member.html:44
 msgid "Invitation sent"
-msgstr ""
+msgstr "Inbjudan har skickats"
 
 #: canaille/templates/core/invite.html:54
 msgid "Invitation not sent"
-msgstr ""
+msgstr "Inbjudan skickades inte"
 
 #: canaille/templates/core/invite.html:62
 msgid ""
 "Here is the invitation link you can provide to the user you want to "
 "invite:"
-msgstr ""
+msgstr "Här är inbjudningslänken som du kan skicka till användaren:"
 
 #: canaille/templates/core/invite.html:69
 #, python-format
 msgid "This invitation link has been sent to %(email)s."
-msgstr ""
+msgstr "Inbjudningslänken har skickats till %(email)s."
 
 #: canaille/templates/core/invite.html:70
 msgid ""
 "If you need to provide this link by other ways than email, you can copy "
 "it there:"
 msgstr ""
+"Om du behöver skicka länken på något annat sätt än via e-post kan du kopiera "
+"den här:"
 
 #: canaille/templates/core/invite.html:77
 #, python-format
@@ -1730,12 +1855,15 @@ msgid ""
 "This invitation link could not be sent to %(email)s due to technical "
 "issues."
 msgstr ""
+"Det gick inte att skicka inbjudningslänken till %(email)s på grund av "
+"tekniska problem."
 
 #: canaille/templates/core/invite.html:78
 msgid ""
 "However you can copy the link there to provide it by other ways than "
 "email:"
 msgstr ""
+"Du kan ändå kopiera länken här och skicka den på annat sätt än via e-post:"
 
 #: canaille/templates/core/invite.html:89
 #: canaille/templates/core/invite_group_member.html:56
@@ -1746,65 +1874,71 @@ msgstr ""
 #: canaille/templates/oidc/token_view.html:146
 #: canaille/templates/oidc/token_view.html:157
 msgid "Copy"
-msgstr ""
+msgstr "Kopiera"
 
 #: canaille/templates/core/invite.html:96
 #: canaille/templates/core/invite.html:143
 msgid "Create a user"
-msgstr ""
+msgstr "Skapa användare"
 
 #: canaille/templates/core/invite.html:100
 msgid "Invite another user"
-msgstr ""
+msgstr "Bjud in en annan användare"
 
 #: canaille/templates/core/invite.html:117
 msgid ""
 "After this form is sent, the recipient your indicated will receive an "
 "email containing an account creation link."
 msgstr ""
+"När du skickat formuläret får mottagaren du angav ett e-postmeddelande med "
+"en länk för att skapa ett konto."
 
 #: canaille/templates/core/invite.html:146
 msgid "Generate a link"
-msgstr ""
+msgstr "Skapa länk"
 
 #: canaille/templates/core/invite.html:149
 #: canaille/templates/core/invite_group_member.html:104
 msgid "Send the invitation"
-msgstr ""
+msgstr "Skicka inbjudan"
 
 #: canaille/templates/core/invite_group_member.html:15
 #: canaille/templates/core/invite_group_member.html:79
 #, python-format
 msgid "Invite members to %(group_name)s"
-msgstr ""
+msgstr "Bjud in medlemmar till %(group_name)s"
 
 #: canaille/templates/core/invite_group_member.html:49
 msgid ""
 "If you need to provide this link by other ways than email, you can copy "
 "it here:"
 msgstr ""
+"Om du behöver skicka länken på något annat sätt än via e-post kan du kopiera "
+"den här:"
 
 #: canaille/templates/core/invite_group_member.html:68
 msgid "Invite another member"
-msgstr ""
+msgstr "Bjud in en annan medlem"
 
 #: canaille/templates/core/invite_group_member.html:84
 msgid ""
 "After this form is sent, the recipient will receive an email containing a"
 " link to join this group."
 msgstr ""
+"När du skickat formuläret får mottagaren ett e-postmeddelande med en länk "
+"för att gå med i gruppen."
 
 #: canaille/templates/core/account/add.html:20
 #: canaille/templates/core/account/add.html:53
 #: canaille/templates/core/account/edit.html:26
 #: canaille/templates/core/join.html:16 canaille/templates/core/join.html:36
 msgid "User creation"
-msgstr ""
+msgstr "Nytt användarkonto"
 
 #: canaille/templates/core/account/add.html:56
 #: canaille/templates/core/join.html:38
 msgid "Create a new user account"
-msgstr ""
+msgstr "Skapa ett nytt användarkonto"
 
 #: canaille/templates/core/join.html:44
 msgid ""
@@ -1812,6 +1946,8 @@ msgid ""
 "Then you will receive an email containing a link that will allow you to "
 "finish your registration."
 msgstr ""
+"Innan du kan skapa ett konto måste du ange en giltig e-postadress. Du får "
+"sedan ett e-postmeddelande med en länk för att slutföra registreringen."
 
 #: canaille/templates/core/account/add.html:213
 #: canaille/templates/core/auth/firstlogin-code.html:54
@@ -1820,7 +1956,7 @@ msgstr ""
 #: canaille/templates/core/auth/forgotten-password.html:58
 #: canaille/templates/core/join.html:64
 msgid "Login page"
-msgstr ""
+msgstr "Inloggningssida"
 
 #: canaille/templates/core/auth/forgotten-password-code.html:18
 #: canaille/templates/core/auth/forgotten-password-code.html:31
@@ -1829,47 +1965,47 @@ msgstr ""
 #: canaille/templates/core/auth/password.html:31
 #: canaille/templates/core/join.html:66
 msgid "Forgotten password"
-msgstr ""
+msgstr "Glömt lösenord"
 
 #: canaille/templates/core/account/add.html:216
 #: canaille/templates/core/auth/firstlogin-code.html:56
 #: canaille/templates/core/auth/forgotten-password-code.html:58
 #: canaille/templates/core/join.html:69
 msgid "Submit"
-msgstr ""
+msgstr "Skicka"
 
 #: canaille/templates/core/login.html:24
 msgid "Choose an account"
-msgstr ""
+msgstr "Välj ett konto"
 
 #: canaille/templates/core/login.html:39
 msgid "Logged in"
-msgstr ""
+msgstr "Inloggad"
 
 #: canaille/templates/core/login.html:53
 msgid "Remove from account list"
-msgstr ""
+msgstr "Ta bort från kontolistan"
 
 #: canaille/templates/core/login.html:78
 msgid "Or"
-msgstr ""
+msgstr "Eller"
 
 #: canaille/templates/core/login.html:84
 msgid "Use another account"
-msgstr ""
+msgstr "Använd ett annat konto"
 
 #: canaille/templates/core/auth/forgotten-password-code.html:54
 #: canaille/templates/core/auth/forgotten-password.html:56
 #: canaille/templates/core/login.html:96
 msgid "Create an account"
-msgstr ""
+msgstr "Skapa ett konto"
 
 #: canaille/templates/core/login.html:103
 #: canaille/templates/core/mails/registration.txt:5
 #: canaille/templates/oidc/device.html:117
 #: canaille/templates/oidc/form_post.html:13
 msgid "Continue"
-msgstr ""
+msgstr "Fortsätt"
 
 #: canaille/templates/core/account/add.html:61
 #: canaille/templates/core/account/auth/fido2.html:23
@@ -1881,14 +2017,14 @@ msgstr ""
 #: canaille/templates/core/auth/fido-setup.html:23
 #: canaille/templates/core/auth/setup-otp.html:26
 msgid "Personal information"
-msgstr ""
+msgstr "Personuppgifter"
 
 #: canaille/templates/core/account/add.html:72
 #: canaille/templates/core/account/add.html:82
 #: canaille/templates/core/account/edit.html:84
 #: canaille/templates/core/account/edit.html:94
 msgid "Click to upload a photo"
-msgstr ""
+msgstr "Klicka för att ladda upp ett foto"
 
 #: canaille/templates/core/account/add.html:170
 #: canaille/templates/core/account/auth/fido2.html:27
@@ -1901,21 +2037,23 @@ msgstr ""
 #: canaille/templates/core/auth/fido-setup.html:27
 #: canaille/templates/core/auth/setup-otp.html:30
 msgid "Account settings"
-msgstr ""
+msgstr "Kontoinställningar"
 
 #: canaille/templates/core/account/add.html:197
 msgid "User password is not mandatory"
-msgstr ""
+msgstr "Användaren behöver inte ange ett lösenord"
 
 #: canaille/templates/core/account/add.html:201
 msgid ""
 "The user will not be able to authenticate unless the password is set, but"
 " they will be able to ask for a password initialization mail."
 msgstr ""
+"Användaren kan inte autentisera sig utan lösenord, men kan begära ett e-"
+"postmeddelande med en länk för att ställa in lösenordet."
 
 #: canaille/templates/core/account/add.html:203
 msgid "The user will not be able to authenticate unless the password is set."
-msgstr ""
+msgstr "Användaren kan inte autentisera sig utan lösenord."
 
 #: canaille/templates/core/account/auth/fido2.html:14
 #: canaille/templates/core/account/auth/index.html:13
@@ -1925,7 +2063,7 @@ msgstr ""
 #: canaille/templates/core/account/edit.html:58
 #: canaille/templates/core/account/settings.html:25
 msgid "My profile"
-msgstr ""
+msgstr "Min profil"
 
 #: canaille/templates/core/account/auth/fido2.html:16
 #: canaille/templates/core/account/auth/index.html:15
@@ -1935,7 +2073,7 @@ msgstr ""
 #: canaille/templates/core/account/edit.html:60
 #: canaille/templates/core/account/settings.html:27
 msgid "User profile edition"
-msgstr ""
+msgstr "Redigera användarprofil"
 
 #: canaille/templates/core/account/auth/fido2.html:31
 #: canaille/templates/core/account/auth/index.html:30
@@ -1947,149 +2085,153 @@ msgstr ""
 #: canaille/templates/core/auth/fido-setup.html:31
 #: canaille/templates/core/auth/setup-otp.html:34
 msgid "Authentication"
-msgstr ""
+msgstr "Autentisering"
 
 #: canaille/templates/core/account/edit.html:66
 msgid "Edit your personal information"
-msgstr ""
+msgstr "Redigera dina personuppgifter"
 
 #: canaille/templates/core/account/edit.html:68
 msgid "Edit information about a user"
-msgstr ""
+msgstr "Redigera användaruppgifter"
 
 #: canaille/templates/core/account/edit.html:195
 msgid "My email addresses"
-msgstr ""
+msgstr "Mina e-postadresser"
 
 #: canaille/templates/core/account/edit.html:214
 msgid "Remove this email address"
-msgstr ""
+msgstr "Ta bort den här e-postadressen"
 
 #: canaille/templates/core/account/settings.html:53
 #, python-format
 msgid "Created on %(creation_datetime)s"
-msgstr ""
+msgstr "Skapades %(creation_datetime)s"
 
 #: canaille/templates/core/account/settings.html:74
 msgid "Unlock"
-msgstr ""
+msgstr "Lås upp"
 
 #: canaille/templates/core/account/settings.html:77
 msgid "This user account is locked"
-msgstr ""
+msgstr "Det här användarkontot är låst"
 
 #: canaille/templates/core/account/settings.html:80
 msgid "The user won't be able to connect until their account is unlocked."
-msgstr ""
+msgstr "Användaren kan inte logga in förrän kontot har låsts upp."
 
 #: canaille/templates/core/account/settings.html:89
 msgid "Lock the account"
-msgstr ""
+msgstr "Lås kontot"
 
 #: canaille/templates/core/account/settings.html:96
 msgid "Delete the user"
-msgstr ""
+msgstr "Ta bort användaren"
 
 #: canaille/templates/core/account/settings.html:98
 msgid "Delete my account"
-msgstr ""
+msgstr "Ta bort mitt konto"
 
 #: canaille/templates/core/account/settings.html:105
 #: canaille/templates/core/modals/impersonate-user.html:21
 msgid "Impersonate"
-msgstr ""
+msgstr "Logga in som användaren"
 
 #: canaille/templates/core/account/auth/fido2.html:39
 #: canaille/templates/core/account/auth/index.html:88
 msgid "Passkeys"
-msgstr ""
+msgstr "Lösennycklar"
 
 #: canaille/templates/core/account/auth/fido2.html:48
 #, python-format
 msgid "You have %(count)s passkey configured."
 msgid_plural "You have %(count)s passkeys configured."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Du har konfigurerat %(count)s lösennyckel."
+msgstr[1] "Du har konfigurerat %(count)s lösennycklar."
 
 #: canaille/templates/core/account/auth/fido2.html:55
 msgid "Passkeys can be used for authentication."
-msgstr ""
+msgstr "Lösennycklar kan användas för autentisering."
 
 #: canaille/templates/core/account/auth/fido2.html:59
 msgid ""
 "As they are unrecoverable in case of loss, it is generally recommended to"
 " register at least one additional backup key."
 msgstr ""
+"Eftersom lösennycklar inte går att återställa om de förloras rekommenderar "
+"vi att du registrerar minst en extra reservnyckel."
 
 #: canaille/templates/core/account/auth/fido2.html:71
 msgid "Registered"
-msgstr ""
+msgstr "Registrerad"
 
 #: canaille/templates/core/account/auth/fido2.html:72
 msgid "Last used"
-msgstr ""
+msgstr "Senast använd"
 
 #: canaille/templates/core/account/auth/fido2.html:73
 #: canaille/templates/core/partial/group-members.html:19
 #: canaille/templates/core/partial/groups.html:10
 msgid "Actions"
-msgstr ""
+msgstr "Åtgärder"
 
 #: canaille/templates/core/account/auth/fido2.html:82
 msgid "Rename"
-msgstr ""
+msgstr "Byt namn"
 
 #: canaille/templates/core/account/auth/fido2.html:92
 msgid "Never"
-msgstr ""
+msgstr "Aldrig"
 
 #: canaille/templates/core/account/auth/fido2.html:96
 #: canaille/templates/core/modals/delete-account.html:33
 #: canaille/templates/core/modals/delete-group.html:25
 #: canaille/templates/oidc/modals/delete-client.html:21
 msgid "Delete"
-msgstr ""
+msgstr "Ta bort"
 
 #: canaille/templates/core/account/auth/fido2.html:110
 #: canaille/templates/core/account/auth/fido2.html:115
 msgid "Add another key"
-msgstr ""
+msgstr "Lägg till en nyckel till"
 
 #: canaille/templates/core/account/auth/fido2.html:113
 #, python-format
 msgid "Maximum limit reached (%(max)s)"
-msgstr ""
+msgstr "Maxgränsen har nåtts (%(max)s)"
 
 #: canaille/templates/core/account/auth/fido2.html:119
 msgid "Remove all keys"
-msgstr ""
+msgstr "Ta bort alla nycklar"
 
 #: canaille/templates/core/account/auth/fido2.html:126
 msgid ""
 "You have no passkey configured. Click on the following button to register"
 " your passkey."
 msgstr ""
+"Du har inte konfigurerat någon lösennyckel. Klicka på knappen nedan för att "
+"registrera en."
 
 #: canaille/templates/core/account/auth/fido2.html:134
 msgid "Set-up"
-msgstr ""
+msgstr "Konfigurera"
 
 #: canaille/templates/core/account/auth/index.html:43
 msgid "Configured"
-msgstr ""
+msgstr "Konfigurerad"
 
 #: canaille/templates/core/account/auth/index.html:48
 msgid "Not configured"
-msgstr ""
+msgstr "Inte konfigurerad"
 
 #: canaille/templates/core/account/auth/index.html:64
 msgid "Manage your authentication methods"
-msgstr ""
+msgstr "Hantera dina autentiseringsmetoder"
 
 #: canaille/templates/core/account/auth/index.html:79
 #: canaille/templates/core/account/auth/otp.html:39
 msgid "Authenticator application"
-msgstr ""
+msgstr "Autentiseringsapp"
 
 #: canaille/templates/core/account/auth/otp.html:46
 msgid ""
@@ -2097,10 +2239,13 @@ msgid ""
 "this application anymore, you can reset its configuration. After this, "
 "you will be able to set up a new authenticator application configuration."
 msgstr ""
+"Du har konfigurerat en autentiseringsapp. Om du inte längre kommer åt den "
+"kan du återställa konfigurationen. Därefter kan du konfigurera en ny "
+"autentiseringsapp."
 
 #: canaille/templates/core/account/auth/otp.html:55
 msgid "Reset"
-msgstr ""
+msgstr "Återställ"
 
 #: canaille/templates/core/account/auth/password.html:47
 msgid ""
@@ -2109,37 +2254,44 @@ msgid ""
 "password that you will remember, not a complicated password that your use"
 " for all your accounts."
 msgstr ""
+"Här kan du byta lösenord genom att ange det i båda fälten nedan. Ju längre "
+"lösenord, desto starkare. Ett bra lösenord är långt och lätt för dig att "
+"komma ihåg, inte komplicerat och återanvänt på alla dina konton."
 
 #: canaille/templates/core/account/auth/password.html:67
 #: canaille/templates/core/account/auth/password.html:88
 msgid "Send mail"
-msgstr ""
+msgstr "Skicka e-post"
 
 #: canaille/templates/core/account/auth/password.html:71
 msgid "This user does not have a password yet"
-msgstr ""
+msgstr "Användaren har inget lösenord ännu"
 
 #: canaille/templates/core/account/auth/password.html:74
 msgid "You can solve this by:"
-msgstr ""
+msgstr "Du kan åtgärda det så här:"
 
 #: canaille/templates/core/account/auth/password.html:76
 msgid "setting a password using this form;"
-msgstr ""
+msgstr "ställa in ett lösenord i det här formuläret;"
 
 #: canaille/templates/core/account/auth/password.html:77
 msgid "sending the user a password initialization mail, by clicking this button;"
 msgstr ""
+"skicka användaren ett e-postmeddelande med en länk för att ställa in "
+"lösenordet genom att klicka på den här knappen;"
 
 #: canaille/templates/core/account/auth/password.html:78
 msgid ""
 "or simply waiting for the user to sign-in a first time, and then receive "
 "a password initialization mail."
 msgstr ""
+"eller vänta tills användaren loggar in för första gången och får ett e-"
+"postmeddelande med en länk för att ställa in lösenordet."
 
 #: canaille/templates/core/account/auth/password.html:81
 msgid "The user will not be able to authenticate unless the password is set"
-msgstr ""
+msgstr "Användaren kan inte autentisera sig utan lösenord"
 
 #: canaille/templates/core/account/auth/password.html:91
 #: canaille/templates/core/auth/reset-password.html:33
@@ -2147,30 +2299,32 @@ msgstr ""
 #: canaille/templates/core/mails/admin.html:101
 #: canaille/templates/core/mails/reset.html:19
 msgid "Password reset"
-msgstr ""
+msgstr "Återställ lösenord"
 
 #: canaille/templates/core/account/auth/password.html:93
 msgid ""
 "If the user has forgotten his password, you can send him a password reset"
 " email by clicking this button."
 msgstr ""
+"Om användaren har glömt lösenordet kan du skicka ett e-postmeddelande med en "
+"länk för att återställa det genom att klicka på den här knappen."
 
 #: canaille/templates/core/auth/base.html:36
 #, python-format
 msgid "Sign in at %(website)s"
-msgstr ""
+msgstr "Logga in på %(website)s"
 
 #: canaille/templates/core/auth/base.html:39
 msgid "Manage your information and your authorizations"
-msgstr ""
+msgstr "Hantera dina uppgifter och behörigheter"
 
 #: canaille/templates/core/auth/email.html:16
 msgid "Email verification code."
-msgstr ""
+msgstr "Verifieringskod via e-post."
 
 #: canaille/templates/core/auth/email.html:24
 msgid "Check your mailbox"
-msgstr ""
+msgstr "Kontrollera din inkorg"
 
 #: canaille/templates/core/auth/email.html:26
 msgid ""
@@ -2178,49 +2332,54 @@ msgid ""
 "has been sent to your mail address. Please fill the code in the following"
 " form to continue."
 msgstr ""
+"Om inloggningen du angav finns har ett e-postmeddelande med en "
+"verifieringskod skickats till din e-postadress. Ange koden i formuläret "
+"nedan för att fortsätta."
 
 #: canaille/templates/core/auth/email.html:39
 #: canaille/templates/core/auth/sms.html:39
 msgid "Send another code"
-msgstr ""
+msgstr "Skicka en ny kod"
 
 #: canaille/templates/core/auth/fido-setup.html:37
 #: canaille/templates/core/auth/fido-setup.html:66
 msgid "Passkey registration"
-msgstr ""
+msgstr "Registrering av lösennyckel"
 
 #: canaille/templates/core/auth/fido-setup.html:51
 #: canaille/templates/core/auth/fido-setup.html:81
 msgid "Register"
-msgstr ""
+msgstr "Registrera"
 
 #: canaille/templates/core/auth/fido.html:15
 msgid "Passkey authentication"
-msgstr ""
+msgstr "Autentisering med lösennyckel"
 
 #: canaille/templates/core/auth/fido.html:25
 msgid "Use your passkey"
-msgstr ""
+msgstr "Använd din lösennyckel"
 
 #: canaille/templates/core/auth/fido.html:27
 msgid ""
 "Insert your passkey or use your device biometric authentication, then "
 "press the button below, and finally authenticate with your passkey."
 msgstr ""
+"Anslut din lösennyckel eller använd enhetens biometriska autentisering. "
+"Tryck sedan på knappen nedan och slutför autentiseringen med lösennyckeln."
 
 #: canaille/templates/core/auth/fido.html:46
 msgid "Authenticate"
-msgstr ""
+msgstr "Autentisera"
 
 #: canaille/templates/core/auth/firstlogin-code.html:19
 #: canaille/templates/core/auth/firstlogin-code.html:32
 #: canaille/templates/core/auth/firstlogin.html:27
 msgid "First login"
-msgstr ""
+msgstr "Första inloggningen"
 
 #: canaille/templates/core/auth/firstlogin-code.html:39
 msgid "Please enter the password initialization code you received via email."
-msgstr ""
+msgstr "Ange koden för att ställa in lösenordet som du fick via e-post."
 
 #: canaille/templates/core/auth/firstlogin.html:35
 msgid ""
@@ -2230,6 +2389,10 @@ msgid ""
 "to set a password. Please click on the \"Send the initialization email\" "
 "button below to send the email."
 msgstr ""
+"Det verkar vara första gången du loggar in här. Ställ in ett lösenord för "
+"att slutföra kontokonfigurationen. Vi skickar ett e-postmeddelande med en "
+"länk för att ställa in lösenordet. Klicka på knappen ”Skicka e-post för att "
+"ställa in lösenordet” nedan för att skicka meddelandet."
 
 #: canaille/templates/core/auth/firstlogin.html:42
 msgid ""
@@ -2239,18 +2402,22 @@ msgid ""
 "to set a password. Please click on the \"Send the initialization email\" "
 "button below to send the email."
 msgstr ""
+"Det verkar vara första gången du loggar in här. Ställ in ett lösenord för "
+"att slutföra kontokonfigurationen. Vi skickar ett e-postmeddelande med en "
+"kod för att ställa in lösenordet. Klicka på knappen ”Skicka e-post för att "
+"ställa in lösenordet” nedan för att skicka meddelandet."
 
 #: canaille/templates/core/auth/firstlogin.html:60
 msgid "I already have a code"
-msgstr ""
+msgstr "Jag har redan en kod"
 
 #: canaille/templates/core/auth/firstlogin.html:62
 msgid "Send the initialization email"
-msgstr ""
+msgstr "Skicka e-post för att ställa in lösenordet"
 
 #: canaille/templates/core/auth/forgotten-password-code.html:38
 msgid "Please enter the reset password code you received via email."
-msgstr ""
+msgstr "Ange återställningskoden för lösenordet som du fick via e-post."
 
 #: canaille/templates/core/auth/forgotten-password.html:38
 msgid ""
@@ -2258,49 +2425,53 @@ msgid ""
 "exists, you will receive an email containing a link or code that will "
 "allow you to reset your password."
 msgstr ""
+"När du skickat formuläret får du ett e-postmeddelande med en länk eller kod "
+"för att återställa lösenordet, om den angivna e-postadressen eller "
+"inloggningen finns."
 
 #: canaille/templates/core/auth/forgotten-password.html:61
 msgid "Send again"
-msgstr ""
+msgstr "Skicka igen"
 
 #: canaille/templates/core/auth/forgotten-password.html:63
 #: canaille/templates/core/mails/admin.html:46
 msgid "Send"
-msgstr ""
+msgstr "Skicka"
 
 #: canaille/templates/core/auth/otp.html:15
 msgid "One-time passcode authentication."
-msgstr ""
+msgstr "Autentisering med engångskod."
 
 #: canaille/templates/core/auth/otp.html:23
 msgid "Open your authenticator application"
-msgstr ""
+msgstr "Öppna autentiseringsappen"
 
 #: canaille/templates/core/auth/otp.html:25
 msgid ""
 "Generate a one-time passcode with your authenticator application and fill"
 " it in the form below."
 msgstr ""
+"Generera en engångskod i autentiseringsappen och ange den i formuläret nedan."
 
 #: canaille/templates/core/auth/password.html:11
 msgid "Please enter your password for this account."
-msgstr ""
+msgstr "Ange lösenordet för det här kontot."
 
 #: canaille/templates/core/auth/setup-otp.html:40
 msgid "Authenticator application set-up."
-msgstr ""
+msgstr "Konfigurera autentiseringsapp."
 
 #: canaille/templates/core/auth/setup-otp.html:79
 msgid "Set up multi-factor authentication."
-msgstr ""
+msgstr "Konfigurera multifaktorautentisering."
 
 #: canaille/templates/core/auth/sms.html:16
 msgid "SMS verification code."
-msgstr ""
+msgstr "Verifieringskod via SMS."
 
 #: canaille/templates/core/auth/sms.html:24
 msgid "Check your messages"
-msgstr ""
+msgstr "Kontrollera dina meddelanden"
 
 #: canaille/templates/core/auth/sms.html:26
 msgid ""
@@ -2308,68 +2479,76 @@ msgid ""
 "been sent to your phone number. Please fill the code in the following "
 "form to continue."
 msgstr ""
+"Om inloggningen du angav finns har ett SMS med verifieringskod skickats till "
+"ditt telefonnummer. Ange koden i formuläret nedan för att fortsätta."
 
 #: canaille/templates/core/auth/partials/fido_errors.html:18
 msgid ""
 "Please click the button below first, then touch your passkey when "
 "prompted."
 msgstr ""
+"Klicka först på knappen nedan och tryck sedan på lösennyckeln när du "
+"uppmanas till det."
 
 #: canaille/templates/core/auth/partials/fido_errors.html:25
 msgid "Failed to parse the passkey options."
-msgstr ""
+msgstr "Det gick inte att tolka alternativen för lösennyckeln."
 
 #: canaille/templates/core/auth/partials/fido_errors.html:32
 msgid "The operation was cancelled or timed out."
-msgstr ""
+msgstr "Åtgärden avbröts eller tog för lång tid."
 
 #: canaille/templates/core/auth/partials/fido_errors.html:39
 msgid "This passkey is already registered."
-msgstr ""
+msgstr "Den här lösennyckeln är redan registrerad."
 
 #: canaille/templates/core/auth/partials/fido_errors.html:46
 msgid "Your browser does not support passkeys."
-msgstr ""
+msgstr "Webbläsaren har inte stöd för lösennycklar."
 
 #: canaille/templates/core/auth/partials/fido_errors.html:53
 msgid "Security error. Make sure you are using HTTPS."
-msgstr ""
+msgstr "Säkerhetsfel. Kontrollera att du använder HTTPS."
 
 #: canaille/templates/core/auth/partials/fido_errors.html:60
 msgid "An unknown error occurred."
-msgstr ""
+msgstr "Ett okänt fel inträffade."
 
 #: canaille/templates/core/auth/partials/fido_setup_content.html:12
 msgid "Set up passkey authentication"
-msgstr ""
+msgstr "Konfigurera autentisering med lösennyckel"
 
 #: canaille/templates/core/auth/partials/fido_setup_content.html:14
 msgid "Follow these steps to register your passkey:"
-msgstr ""
+msgstr "Följ stegen nedan för att registrera din lösennyckel:"
 
 #: canaille/templates/core/auth/partials/fido_setup_content.html:16
 msgid ""
 "Insert your passkey (YubiKey, USB key, etc.) or prepare your biometric "
 "device (fingerprint, face recognition)."
 msgstr ""
+"Anslut din lösennyckel (YubiKey, USB-nyckel osv.) eller förbered din "
+"biometriska enhet (fingeravtryck eller ansiktsigenkänning)."
 
 #: canaille/templates/core/auth/partials/fido_setup_content.html:17
 msgid "Optionally, choose a name for the key."
-msgstr ""
+msgstr "Du kan välja ett namn på nyckeln."
 
 #: canaille/templates/core/auth/partials/fido_setup_content.html:18
 msgid "Click the \"Register\" button below."
-msgstr ""
+msgstr "Klicka på knappen ”Registrera” nedan."
 
 #: canaille/templates/core/auth/partials/fido_setup_content.html:19
 msgid ""
 "Follow your device's prompts: touch your passkey or use your biometric "
 "authentication."
 msgstr ""
+"Följ anvisningarna på enheten: tryck på lösennyckeln eller använd biometrisk "
+"autentisering."
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:3
 msgid "Authenticator application configuration"
-msgstr ""
+msgstr "Konfigurera autentiseringsapp"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:5
 #, python-format
@@ -2377,30 +2556,34 @@ msgid ""
 "You need to install an authenticator application to generate one-time "
 "passcodes for %(website_name)s."
 msgstr ""
+"Du måste installera en autentiseringsapp för att generera engångskoder för %"
+"(website_name)s."
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:6
 msgid ""
 "Then, configure the authenticator application with one of the following "
 "methods:"
-msgstr ""
+msgstr "Konfigurera sedan autentiseringsappen på något av följande sätt:"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:14
 msgid "1 - Automatic configuration"
-msgstr ""
+msgstr "1 – Automatisk konfiguration"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:17
 msgid ""
 "If the authenticator application is installed on the device that you are "
 "currently using, you can configure it by clicking on this button:"
 msgstr ""
+"Om autentiseringsappen är installerad på enheten du använder kan du "
+"konfigurera den genom att klicka på knappen:"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:24
 msgid "Open authenticator application"
-msgstr ""
+msgstr "Öppna autentiseringsapp"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:32
 msgid "2 - QR Code scanning"
-msgstr ""
+msgstr "2 – Skanna QR-kod"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:35
 msgid ""
@@ -2408,39 +2591,45 @@ msgid ""
 "is installed on another device, please open it and use it to scan the "
 "following qrcode:"
 msgstr ""
+"Om knappen ovan inte fungerade eller om autentiseringsappen är installerad "
+"på en annan enhet öppnar du appen och skannar följande QR-kod:"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:40
 msgid "Secret token"
-msgstr ""
+msgstr "Hemlig token"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:48
 msgid "3 - Secret token"
-msgstr ""
+msgstr "3 – Hemlig token"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:51
 msgid ""
 "If your device cannot scan images, you can configure your authenticator "
 "application by manually copying this secret token:"
 msgstr ""
+"Om enheten inte kan skanna bilder kan du konfigurera autentiseringsappen "
+"manuellt genom att kopiera den här hemliga tokenen:"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:60
 msgid "Copy secret"
-msgstr ""
+msgstr "Kopiera hemlig token"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:70
 msgid "Passcode confirmation"
-msgstr ""
+msgstr "Bekräfta engångskoden"
 
 #: canaille/templates/core/auth/partials/otp_setup_content.html:72
 msgid ""
 "Once your authenticator application is correctly configured, you need to "
 "generate a one-time passcode and fill it in the form below."
 msgstr ""
+"När autentiseringsappen har konfigurerats genererar du en engångskod och "
+"anger den i formuläret nedan."
 
 #: canaille/templates/core/mails/admin.html:5
 #: canaille/templates/core/mails/admin.html:11
 msgid "Emails"
-msgstr ""
+msgstr "E-postmeddelanden"
 
 #: canaille/templates/core/mails/admin.html:16
 #: canaille/templates/oidc/client_add.html:30
@@ -2451,7 +2640,7 @@ msgstr ""
 #: canaille/templates/oidc/token_list.html:26
 #: canaille/templates/oidc/token_view.html:30
 msgid "Applications"
-msgstr ""
+msgstr "Applikationer"
 
 #: canaille/templates/core/mails/admin.html:20
 #: canaille/templates/oidc/client_add.html:35
@@ -2462,62 +2651,65 @@ msgstr ""
 #: canaille/templates/oidc/token_list.html:38
 #: canaille/templates/oidc/token_view.html:34
 msgid "Tokens"
-msgstr ""
+msgstr "Token"
 
 #: canaille/templates/core/mails/admin.html:29
 msgid "Mail sending test"
-msgstr ""
+msgstr "Testa e-postutskick"
 
 #: canaille/templates/core/mails/admin.html:36
 msgid ""
 "This form will send a dummy email to the address you want. This should be"
 " used for testing mail configuration."
 msgstr ""
+"Det här formuläret skickar ett testmeddelande till den angivna adressen. "
+"Använd det för att testa e-postkonfigurationen."
 
 #: canaille/templates/core/mails/admin.html:54
 msgid "No mail server has been configured. The mail sending test is disabled."
 msgstr ""
+"Ingen e-postserver har konfigurerats. Test av e-postutskick är inaktiverat."
 
 #: canaille/templates/core/mails/admin.html:65
 msgid "Email preview"
-msgstr ""
+msgstr "Förhandsgranskning av e-post"
 
 #: canaille/templates/core/mails/admin.html:77
 #: canaille/templates/core/mails/test.html:19
 #: canaille/templates/core/mails/test.txt:1
 msgid "Connectivity test"
-msgstr ""
+msgstr "Anslutningstest"
 
 #: canaille/templates/core/mails/admin.html:89
 #: canaille/templates/core/mails/firstlogin.html:19
 #: canaille/templates/core/mails/reset.txt:1
 msgid "Password initialization"
-msgstr ""
+msgstr "Ställa in lösenord"
 
 #: canaille/templates/core/mails/admin.html:113
 #: canaille/templates/core/mails/email-confirmation.txt:1
 msgid "Email verification"
-msgstr ""
+msgstr "Verifiering av e-postadress"
 
 #: canaille/templates/core/mails/admin.html:125
 msgid "Invitation"
-msgstr ""
+msgstr "Inbjudan"
 
 #: canaille/templates/core/mails/admin.html:137
 #: canaille/templates/core/mails/registration.html:19
 #: canaille/templates/core/mails/registration.txt:1
 msgid "Registration"
-msgstr ""
+msgstr "Registrering"
 
 #: canaille/templates/core/mails/admin.html:150
 #: canaille/templates/core/mails/compromised_password_check_failure.html:19
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:1
 msgid "Compromised password check failure"
-msgstr ""
+msgstr "Kontrollen av läckta lösenord misslyckades"
 
 #: canaille/templates/core/mails/admin.html:163
 msgid "Email one-time passcode"
-msgstr ""
+msgstr "Engångskod via e-post"
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:28
 #, python-format
@@ -2525,6 +2717,8 @@ msgid ""
 "Our services were unable to verify if the %(user_name)s's password is "
 "compromised."
 msgstr ""
+"Våra tjänster kunde inte kontrollera om lösenordet för användaren %"
+"(user_name)s har läckt."
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:31
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:5
@@ -2533,22 +2727,24 @@ msgid ""
 "You have to check manually if the new password of the user %(user_name)s "
 "is compromised."
 msgstr ""
+"Du måste själv kontrollera om användaren %(user_name)s nya lösenord har "
+"läckt."
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:32
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:6
 msgid "Follow this steps :"
-msgstr ""
+msgstr "Följ de här stegen:"
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:33
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:7
 msgid "1. click on the link above \"Check if password is compromised\"."
-msgstr ""
+msgstr "1. Klicka på länken ”Kontrollera om lösenordet har läckt” ovan."
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:40
 #: canaille/templates/core/mails/compromised_password_check_failure.html:75
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:13
 msgid "Check if password is compromised"
-msgstr ""
+msgstr "Kontrollera om lösenordet har läckt"
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:47
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:8
@@ -2557,25 +2753,28 @@ msgid ""
 "2. in the page that will open, search the following hashed password in "
 "the page : %(hashed_password)s"
 msgstr ""
+"2. Sök efter det hashade lösenordet på sidan som öppnas: %(hashed_password)s"
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:48
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:9
 msgid "3. if the password is in the list :"
-msgstr ""
+msgstr "3. Om lösenordet finns i listan:"
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:49
 msgid "3.1. open this link and reset user's password."
-msgstr ""
+msgstr "3.1. Öppna den här länken och återställ användarens lösenord."
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:57
 #, python-format
 msgid "Reset %(user_name)s's password"
-msgstr ""
+msgstr "Återställ lösenordet för %(user_name)s"
 
 #: canaille/templates/core/mails/compromised_password_check_failure.html:64
 #, python-format
 msgid "3.2. send an email to the user to explain the situation : %(user_email)s"
 msgstr ""
+"3.2. Skicka ett e-postmeddelande till användaren och förklara situationen: %"
+"(user_email)s"
 
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:3
 #, python-format
@@ -2583,6 +2782,8 @@ msgid ""
 "Our services were unable to verify if the "
 "%(site_url)s/profile/%(user_name)s/settings's password is compromised."
 msgstr ""
+"Våra tjänster kunde inte kontrollera om lösenordet på %(site_url)s/profile/%"
+"(user_name)s/settings har läckt."
 
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:10
 #, python-format
@@ -2590,15 +2791,19 @@ msgid ""
 "3.1. open this link %(site_url)s/profile/%(user_name)s/settings and reset"
 " user's password."
 msgstr ""
+"3.1. Öppna länken %(site_url)s/profile/%(user_name)s/settings och återställ "
+"användarens lösenord."
 
 #: canaille/templates/core/mails/compromised_password_check_failure.txt:11
 #, python-format
 msgid "3.2. send an email to the user to explain the situation : %(user_email)s."
 msgstr ""
+"3.2. Skicka ett e-postmeddelande till användaren och förklara situationen: %"
+"(user_email)s."
 
 #: canaille/templates/core/mails/email-confirmation.html:19
 msgid "Email address confirmation"
-msgstr ""
+msgstr "Bekräfta e-postadress"
 
 #: canaille/templates/core/mails/email-confirmation.html:27
 #, python-format
@@ -2607,10 +2812,12 @@ msgid ""
 " on the \"Validate email address\" button below to confirm your email "
 "address."
 msgstr ""
+"Du lade till en e-postadress på %(site_name)s. Klicka på knappen ”Bekräfta e-"
+"postadress” nedan för att bekräfta adressen."
 
 #: canaille/templates/core/mails/email-confirmation.html:39
 msgid "Validate email address"
-msgstr ""
+msgstr "Verifiera e-postadress"
 
 #: canaille/templates/core/mails/email-confirmation.txt:3
 #, python-format
@@ -2618,15 +2825,17 @@ msgid ""
 "You added an email address to your account on %(site_name)s. Please click"
 " on the link below to confirm your email address."
 msgstr ""
+"Du har lagt till en e-postadress på %(site_name)s. Klicka på länken nedan "
+"för att bekräfta adressen."
 
 #: canaille/templates/core/mails/email-confirmation.txt:8
 msgid "Verification link"
-msgstr ""
+msgstr "Verifieringslänk"
 
 #: canaille/templates/core/mails/email_otp.html:19
 #: canaille/templates/core/mails/email_otp.txt:1
 msgid "One-time passcode authentication"
-msgstr ""
+msgstr "Autentisering med engångskod via e-post"
 
 #: canaille/templates/core/mails/email_otp.html:27
 #, python-format
@@ -2636,10 +2845,13 @@ msgid ""
 "enter the one-time passcode below at %(site_name)s to complete your "
 "authentication."
 msgstr ""
+"Någon, troligen du, begärde en engångskod på %(site_name)s. Ignorera det här "
+"meddelandet om du inte begärde koden. Ange koden nedan på %(site_name)s för "
+"att slutföra autentiseringen."
 
 #: canaille/templates/core/mails/email_otp.html:30
 msgid "Your one-time passcode"
-msgstr ""
+msgstr "Din engångskod"
 
 #: canaille/templates/core/mails/email_otp.txt:3
 #, python-format
@@ -2647,10 +2859,11 @@ msgid ""
 "Please enter the one-time passcode below at %(site_name)s to complete "
 "your authentication."
 msgstr ""
+"Ange engångskoden nedan på %(site_name)s för att slutföra autentiseringen."
 
 #: canaille/templates/core/mails/email_otp.txt:5
 msgid "One-time passcode"
-msgstr ""
+msgstr "Engångskod"
 
 #: canaille/templates/core/mails/firstlogin.html:28
 #: canaille/templates/core/mails/firstlogin.txt:4
@@ -2659,13 +2872,15 @@ msgid ""
 "In order to finalize your account configuration at %(site_name)s, we need"
 " to setup your password. Please enter the code below at %(site_name)s."
 msgstr ""
+"För att slutföra konfigurationen av ditt konto på %(site_name)s behöver du "
+"ställa in ett lösenord. Ange koden nedan på %(site_name)s."
 
 #: canaille/templates/core/mails/firstlogin.html:31
 #: canaille/templates/core/mails/firstlogin.txt:5
 #: canaille/templates/core/mails/reset.html:30
 #: canaille/templates/core/mails/reset.txt:5
 msgid "Your code"
-msgstr ""
+msgstr "Din kod"
 
 #: canaille/templates/core/mails/firstlogin.html:44
 #, python-format
@@ -2674,6 +2889,9 @@ msgid ""
 " to setup your password. Please click on the \"Initialize password\" "
 "button below and follow the instructions."
 msgstr ""
+"För att slutföra konfigurationen av ditt konto på %(site_name)s behöver du "
+"ställa in ett lösenord. Klicka på knappen ”Ställ in lösenord” nedan och följ "
+"anvisningarna."
 
 #: canaille/templates/core/mails/firstlogin.html:55
 #: canaille/templates/core/mails/firstlogin.txt:1
@@ -2681,7 +2899,7 @@ msgstr ""
 #: canaille/templates/core/mails/invitation.txt:5
 #: canaille/templates/core/mails/reset.txt:10
 msgid "Initialize password"
-msgstr ""
+msgstr "Ställ in lösenord"
 
 #: canaille/templates/core/mails/firstlogin.txt:7
 #: canaille/templates/core/mails/reset.txt:8
@@ -2691,11 +2909,13 @@ msgid ""
 " to setup your password. Please click on the link below and follow the "
 "instructions."
 msgstr ""
+"För att slutföra konfigurationen av ditt konto på %(site_name)s behöver du "
+"ställa in ett lösenord. Klicka på länken nedan och följ anvisningarna."
 
 #: canaille/templates/core/mails/group_invitation.html:19
 #: canaille/templates/core/mails/group_invitation.txt:1
 msgid "Group Invitation"
-msgstr ""
+msgstr "Inbjudan till grupp"
 
 #: canaille/templates/core/mails/group_invitation.html:27
 #, python-format
@@ -2704,16 +2924,19 @@ msgid ""
 "%(site_name)s. To accept this invitation, click on the \"Join Group\" "
 "button below."
 msgstr ""
+"%(inviter_name)s har bjudit in dig att gå med i gruppen ”%(group_name)s” på %"
+"(site_name)s. Klicka på knappen ”Gå med i gruppen” nedan för att tacka ja "
+"till inbjudan."
 
 #: canaille/templates/core/mails/group_invitation.html:31
 #: canaille/templates/core/mails/group_invitation.txt:5
 msgid "You will be an owner of this group, and you will be able to manage it."
-msgstr ""
+msgstr "Du blir ägare till gruppen och kan hantera den."
 
 #: canaille/templates/core/mails/group_invitation.html:41
 #: canaille/templates/core/mails/group_invitation.txt:10
 msgid "Join Group"
-msgstr ""
+msgstr "Gå med i gruppen"
 
 #: canaille/templates/core/mails/group_invitation.txt:3
 #, python-format
@@ -2721,15 +2944,17 @@ msgid ""
 "%(inviter_name)s has invited you to join the group \"%(group_name)s\" on "
 "%(site_name)s."
 msgstr ""
+"%(inviter_name)s har bjudit in dig att gå med i gruppen ”%(group_name)s” på %"
+"(site_name)s."
 
 #: canaille/templates/core/mails/group_invitation.txt:8
 msgid "To accept this invitation, click on the link below:"
-msgstr ""
+msgstr "Klicka på länken nedan för att tacka ja till inbjudan:"
 
 #: canaille/templates/core/mails/invitation.html:19
 #: canaille/templates/core/mails/invitation.txt:1
 msgid "Account creation"
-msgstr ""
+msgstr "Skapa konto"
 
 #: canaille/templates/core/mails/invitation.html:27
 #, python-format
@@ -2738,10 +2963,12 @@ msgid ""
 "you can click on the \"Create my account\" button below and follow the "
 "instructions."
 msgstr ""
+"Du har blivit inbjuden att skapa ett konto på %(site_name)s. Klicka på "
+"knappen ”Skapa mitt konto” nedan och följ anvisningarna."
 
 #: canaille/templates/core/mails/invitation.html:38
 msgid "Create my account"
-msgstr ""
+msgstr "Skapa mitt konto"
 
 #: canaille/templates/core/mails/invitation.txt:3
 #, python-format
@@ -2749,6 +2976,8 @@ msgid ""
 "You have been invited to create an account at %(site_name)s. To proceed "
 "you can click on the link below and follow the instructions."
 msgstr ""
+"Du har blivit inbjuden att skapa ett konto på %(site_name)s. Klicka på "
+"länken nedan och följ anvisningarna."
 
 #: canaille/templates/core/mails/registration.html:27
 #, python-format
@@ -2757,10 +2986,12 @@ msgid ""
 "can click on the \"Continue account creation\" button below and follow "
 "the instructions."
 msgstr ""
+"Du har påbörjat registreringen på %(site_name)s. Klicka på knappen ”Fortsätt "
+"skapa konto” nedan och följ anvisningarna."
 
 #: canaille/templates/core/mails/registration.html:38
 msgid "Continue account creation"
-msgstr ""
+msgstr "Fortsätt skapa konto"
 
 #: canaille/templates/core/mails/registration.txt:3
 #, python-format
@@ -2768,6 +2999,8 @@ msgid ""
 "You've started the registration process at %(site_name)s. To proceed you "
 "can click on the link below and follow the instructions."
 msgstr ""
+"Du har påbörjat registreringen på %(site_name)s. Klicka på länken nedan och "
+"följ anvisningarna."
 
 #: canaille/templates/core/mails/reset.html:27
 #: canaille/templates/core/mails/reset.txt:4
@@ -2778,6 +3011,9 @@ msgid ""
 "you need to reset your password, please enter the code below at "
 "%(site_name)s."
 msgstr ""
+"Någon, troligen du, har begärt att återställa lösenordet på %(site_name)s. "
+"Ignorera det här meddelandet om du inte begärde återställningen. Ange koden "
+"nedan på %(site_name)s för att återställa lösenordet."
 
 #: canaille/templates/core/mails/reset.html:43
 #, python-format
@@ -2787,10 +3023,14 @@ msgid ""
 "you need to reset your password, please click on the \"Reset password\" "
 "button below and follow the instructions."
 msgstr ""
+"Någon, troligen du, har begärt en länk för att återställa lösenordet på %"
+"(site_name)s. Ignorera det här meddelandet om du inte begärde "
+"återställningen. Klicka på knappen ”Återställ lösenord” nedan och följ "
+"anvisningarna."
 
 #: canaille/templates/core/mails/reset.html:54
 msgid "Reset password"
-msgstr ""
+msgstr "Återställ lösenord"
 
 #: canaille/templates/core/mails/test.html:27
 #: canaille/templates/core/mails/test.txt:3
@@ -2799,10 +3039,12 @@ msgid ""
 "This email is a test to check that you receive communications from "
 "%(site_name)s."
 msgstr ""
+"Det här e-postmeddelandet är ett test för att kontrollera att du får "
+"meddelanden från %(site_name)s."
 
 #: canaille/templates/core/modals/delete-account.html:9
 msgid "Account deletion"
-msgstr ""
+msgstr "Ta bort konto"
 
 #: canaille/templates/core/modals/delete-account.html:14
 #, python-format
@@ -2810,47 +3052,52 @@ msgid ""
 "Are you sure you want to delete the account of %(user_name)s? This action"
 " is unrevokable and all the data about this user will be removed."
 msgstr ""
+"Är du säker på att du vill ta bort användaren %(user_name)s? Åtgärden går "
+"inte att ångra och all information om användaren tas bort."
 
 #: canaille/templates/core/modals/delete-account.html:18
 msgid ""
 "Are you sure you want to delete your account? This action is unrevokable "
 "and all your data will be removed forever."
 msgstr ""
+"Är du säker på att du vill ta bort ditt konto? Det går inte att ångra och "
+"alla dina uppgifter tas bort permanent."
 
 #: canaille/templates/core/modals/delete-account.html:24
 msgid "The groups whose only member is this account will be deleted."
-msgstr ""
+msgstr "Grupper där det här kontot är den enda medlemmen tas bort."
 
 #: canaille/templates/core/modals/delete-account.html:26
 msgid "The clients owned only by this account or by these groups will be deleted."
 msgstr ""
+"Klienter som enbart ägs av det här kontot eller av de här grupperna tas bort."
 
 #: canaille/templates/core/modals/delete-credential.html:10
 msgid "Delete passkey"
-msgstr ""
+msgstr "Ta bort lösennyckel"
 
 #: canaille/templates/core/modals/delete-credential.html:15
 #, python-format
 msgid "Are you sure you want to delete the passkey \"%(name)s\"?"
-msgstr ""
+msgstr "Är du säker på att du vill ta bort lösennyckeln ”%(name)s”?"
 
 #: canaille/templates/core/modals/delete-credential.html:19
 msgid "Are you sure you want to delete this passkey?"
-msgstr ""
+msgstr "Är du säker på att du vill ta bort den här lösennyckeln?"
 
 #: canaille/templates/core/modals/delete-credential.html:25
 msgid "This action cannot be undone."
-msgstr ""
+msgstr "Åtgärden går inte att ångra."
 
 #: canaille/templates/core/modals/delete-credential.html:32
 #: canaille/templates/core/modals/reset-fido.html:28
 #: canaille/templates/core/modals/reset-otp.html:28
 msgid "Confirm"
-msgstr ""
+msgstr "Bekräfta"
 
 #: canaille/templates/core/modals/delete-group.html:9
 msgid "Group deletion"
-msgstr ""
+msgstr "Ta bort grupp"
 
 #: canaille/templates/core/modals/delete-group.html:13
 #, python-format
@@ -2858,10 +3105,12 @@ msgid ""
 "Are you sure you want to delete the group \"%(group_name)s\"? This action"
 " is unrevokable and all the data about this group will be removed."
 msgstr ""
+"Är du säker på att du vill ta bort gruppen ”%(group_name)s”? Åtgärden går "
+"inte att ångra och all information om gruppen tas bort."
 
 #: canaille/templates/core/modals/impersonate-user.html:9
 msgid "Account impersonation"
-msgstr ""
+msgstr "Logga in som en annan användare"
 
 #: canaille/templates/core/modals/impersonate-user.html:13
 #, python-format
@@ -2870,10 +3119,13 @@ msgid ""
 "you will perform will be attributed to them. Log out to get back to your "
 "own session."
 msgstr ""
+"Är du säker på att du vill öppna en session som %(user_name)s? Alla åtgärder "
+"du utför kopplas till användaren. Logga ut för att återgå till din egen "
+"session."
 
 #: canaille/templates/core/modals/join-group.html:9
 msgid "Join group"
-msgstr ""
+msgstr "Gå med i grupp"
 
 #: canaille/templates/core/modals/join-group.html:14
 #, python-format
@@ -2881,6 +3133,8 @@ msgid ""
 "You have been invited to join the group \"%(group_name)s\" as an owner. "
 "You will be able to manage it. Do you want to join it?"
 msgstr ""
+"Du har blivit inbjuden att gå med i gruppen ”%(group_name)s” som ägare. Du "
+"kan hantera gruppen. Vill du gå med?"
 
 #: canaille/templates/core/modals/join-group.html:19
 #, python-format
@@ -2888,14 +3142,15 @@ msgid ""
 "You have been invited to join the group \"%(group_name)s\". Do you want "
 "to join it?"
 msgstr ""
+"Du har blivit inbjuden att gå med i gruppen ”%(group_name)s”. Vill du gå med?"
 
 #: canaille/templates/core/modals/join-group.html:32
 msgid "Join"
-msgstr ""
+msgstr "Gå med"
 
 #: canaille/templates/core/modals/leave-group.html:9
 msgid "Leave group"
-msgstr ""
+msgstr "Lämna grupp"
 
 #: canaille/templates/core/modals/leave-group.html:13
 #, python-format
@@ -2903,15 +3158,17 @@ msgid ""
 "Are you sure you want to leave the group \"%(group_name)s\"? You will no "
 "longer have access to this group unless you are invited again."
 msgstr ""
+"Är du säker på att du vill lämna gruppen ”%(group_name)s”? Du får inte "
+"längre åtkomst till gruppen om du inte blir inbjuden igen."
 
 #: canaille/templates/core/modals/leave-group.html:25
 #: canaille/templates/core/partial/groups.html:40
 msgid "Leave"
-msgstr ""
+msgstr "Lämna"
 
 #: canaille/templates/core/modals/lock-account.html:9
 msgid "Account locking"
-msgstr ""
+msgstr "Lås konto"
 
 #: canaille/templates/core/modals/lock-account.html:14
 #, python-format
@@ -2919,20 +3176,24 @@ msgid ""
 "Are you sure you want to lock the account of %(user_name)s ? The user "
 "won't be able to login until their account is unlocked."
 msgstr ""
+"Är du säker på att du vill låsa kontot för %(user_name)s? Användaren kan "
+"inte logga in förrän kontot har låsts upp."
 
 #: canaille/templates/core/modals/lock-account.html:18
 msgid ""
 "Are you sure you want to lock your account? You won't be able to login "
 "until your account is unlocked."
 msgstr ""
+"Är du säker på att du vill låsa ditt konto? Du kan inte logga in förrän "
+"kontot har låsts upp."
 
 #: canaille/templates/core/modals/lock-account.html:27
 msgid "Lock"
-msgstr ""
+msgstr "Lås"
 
 #: canaille/templates/core/modals/remove-group-member.html:10
 msgid "Group member deletion"
-msgstr ""
+msgstr "Ta bort gruppmedlem"
 
 #: canaille/templates/core/modals/remove-group-member.html:14
 #, python-format
@@ -2940,29 +3201,31 @@ msgid ""
 "Are you sure you want to remove %(user_name)s from the group "
 "\"%(group_name)s\"?"
 msgstr ""
+"Är du säker på att du vill ta bort %(user_name)s från gruppen ”%(group_name)s"
+"”?"
 
 #: canaille/templates/core/modals/remove-group-member.html:25
 #: canaille/templates/core/partial/group-members.html:76
 #: canaille/templates/core/partial/group-members.html:81
 msgid "Remove"
-msgstr ""
+msgstr "Ta bort"
 
 #: canaille/templates/core/modals/reset-fido.html:9
 msgid "Passkey reset"
-msgstr ""
+msgstr "Återställ lösennyckel"
 
 #: canaille/templates/core/modals/reset-fido.html:14
 #, python-format
 msgid "Are you sure you want to remove the passkey for %(user_name)s?"
-msgstr ""
+msgstr "Är du säker på att du vill ta bort lösennyckeln för %(user_name)s?"
 
 #: canaille/templates/core/modals/reset-fido.html:18
 msgid "Are you sure you want to remove your passkey?"
-msgstr ""
+msgstr "Är du säker på att du vill ta bort din lösennyckel?"
 
 #: canaille/templates/core/modals/reset-otp.html:9
 msgid "One-time passcode authentication reset"
-msgstr ""
+msgstr "Återställ autentisering med engångskod"
 
 #: canaille/templates/core/modals/reset-otp.html:14
 #, python-format
@@ -2970,12 +3233,16 @@ msgid ""
 "Are you sure you want to reset the authenticator application "
 "configuration for %(user_name)s?"
 msgstr ""
+"Är du säker på att du vill återställa autentiseringsappens konfiguration för "
+"%(user_name)s?"
 
 #: canaille/templates/core/modals/reset-otp.html:18
 msgid ""
 "Are you sure you want to reset your authenticator application "
 "configuration?"
 msgstr ""
+"Är du säker på att du vill återställa konfigurationen för din "
+"autentiseringsapp?"
 
 #: canaille/templates/core/modals/step-down-group-owner.html:13
 #, python-format
@@ -2984,31 +3251,33 @@ msgid ""
 "\"%(group_name)s\"? Only an administrator or another owner can make you "
 "an owner again."
 msgstr ""
+"Är du säker på att du vill avsäga dig ägarskapet för gruppen ”%(group_name)s"
+"”? Endast en administratör eller en annan ägare kan göra dig till ägare igen."
 
 #: canaille/templates/core/modals/step-down-group-owner.html:24
 msgid "Step down"
-msgstr ""
+msgstr "Avsäg ägarskapet"
 
 #: canaille/templates/core/partial/captcha_field.html:31
 msgid "Listen to the audio security code"
-msgstr ""
+msgstr "Lyssna på säkerhetskoden"
 
 #: canaille/templates/core/partial/captcha_field.html:35
 msgid "Refresh the security code"
-msgstr ""
+msgstr "Förnya säkerhetskoden"
 
 #: canaille/templates/core/partial/group-members.html:30
 #: canaille/templates/core/partial/users.html:29
 msgid "This account is locked"
-msgstr ""
+msgstr "Kontot är låst"
 
 #: canaille/templates/core/partial/group-members.html:49
 msgid "Group owner"
-msgstr ""
+msgstr "Gruppägare"
 
 #: canaille/templates/core/partial/group-members.html:80
 msgid "Groups must have at least one member"
-msgstr ""
+msgstr "Grupper måste ha minst en medlem"
 
 #: canaille/templates/core/partial/group-members.html:96
 #: canaille/templates/core/partial/groups.html:54
@@ -3016,7 +3285,7 @@ msgstr ""
 #: canaille/templates/oidc/partial/client_list.html:51
 #: canaille/templates/oidc/partial/token_list.html:45
 msgid "No item matches your request"
-msgstr ""
+msgstr "Inga objekt matchar din sökning"
 
 #: canaille/templates/core/partial/group-members.html:98
 #: canaille/templates/core/partial/groups.html:56
@@ -3024,7 +3293,7 @@ msgstr ""
 #: canaille/templates/oidc/partial/client_list.html:53
 #: canaille/templates/oidc/partial/token_list.html:47
 msgid "Maybe try with different criteria?"
-msgstr ""
+msgstr "Prova med andra sökvillkor?"
 
 #: canaille/templates/core/partial/group-members.html:101
 #: canaille/templates/core/partial/groups.html:59
@@ -3033,66 +3302,66 @@ msgstr ""
 #: canaille/templates/oidc/partial/token_list.html:50
 #: canaille/templates/oidc/trusted_list.html:120
 msgid "There is nothing here"
-msgstr ""
+msgstr "Inget finns här"
 
 #: canaille/templates/core/partial/groups.html:9
 msgid "Number of members"
-msgstr ""
+msgstr "Antal medlemmar"
 
 #: canaille/templates/core/sms/sms_otp.txt:1
 #, python-format
 msgid "Here is the one-time passcode you requested for %(website_name)s: %(otp)s"
-msgstr ""
+msgstr "Här är engångskoden som du begärde för %(website_name)s: %(otp)s"
 
 #: canaille/templates/macro/form.html:89 canaille/templates/macro/form.html:90
 msgid "Toggle password visibility"
-msgstr ""
+msgstr "Visa eller dölj lösenordet"
 
 #: canaille/templates/macro/form.html:99 canaille/templates/macro/form.html:213
 #: canaille/templates/oidc/client_edit.html:102
 msgid "This field is not editable"
-msgstr ""
+msgstr "Det här fältet kan inte redigeras"
 
 #: canaille/templates/macro/form.html:103
 msgid "This field is required"
-msgstr ""
+msgstr "Det här fältet är obligatoriskt"
 
 #: canaille/templates/macro/form.html:122
 msgid "Remove this field"
-msgstr ""
+msgstr "Ta bort det här fältet"
 
 #: canaille/templates/macro/form.html:127
 msgid "Add another field"
-msgstr ""
+msgstr "Lägg till ett fält till"
 
 #: canaille/templates/macro/form.html:152
 msgid "Password strength"
-msgstr ""
+msgstr "Lösenordsstyrka"
 
 #: canaille/templates/macro/table.html:11
 msgid "Search…"
-msgstr ""
+msgstr "Sök …"
 
 #: canaille/templates/macro/table.html:62
 msgid "Page"
-msgstr ""
+msgstr "Sida"
 
 #: canaille/templates/macro/table.html:109
 #, python-format
 msgid "%(nb_items_formatted)s item"
 msgid_plural "%(nb_items_formatted)s items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(nb_items_formatted)s objekt"
+msgstr[1] "%(nb_items_formatted)s objekt"
 
 #: canaille/templates/oidc/auth.html:37
 #, python-format
 msgid "Re-authenticate for %(client)s"
-msgstr ""
+msgstr "Autentisera dig igen för %(client)s"
 
 #: canaille/templates/oidc/auth.html:39
 #, python-format
 msgid "Sign in to %(client)s"
-msgstr ""
+msgstr "Logga in på %(client)s"
 
 #: canaille/templates/oidc/auth.html:54
 #, python-format
@@ -3100,6 +3369,8 @@ msgid ""
 "The application %(client_name)s requires that you sign in to your "
 "%(website_name)s account."
 msgstr ""
+"Programmet %(client_name)s kräver att du loggar in på ditt konto hos %"
+"(website_name)s."
 
 #: canaille/templates/oidc/auth.html:64
 #, python-format
@@ -3107,148 +3378,156 @@ msgid ""
 "You are already logged in, but %(client_name)s is requesting identity "
 "confirmation."
 msgstr ""
+"Du är redan inloggad, men %(client_name)s begär att du bekräftar din "
+"identitet."
 
 #: canaille/templates/oidc/auth.html:80
 msgid "Privacy policy"
-msgstr ""
+msgstr "Integritetspolicy"
 
 #: canaille/templates/oidc/auth.html:88
 #: canaille/templates/oidc/authorize.html:74
 #: canaille/templates/oidc/consent_list.html:107
 #: canaille/templates/oidc/trusted_list.html:105
 msgid "Terms of service"
-msgstr ""
+msgstr "Användarvillkor"
 
 #: canaille/templates/oidc/authorize.html:29
 #, python-format
 msgid "The application %(name)s is requesting access to:"
-msgstr ""
+msgstr "Programmet %(name)s begär åtkomst till:"
 
 #: canaille/templates/oidc/authorize.html:34
 #, python-format
 msgid "The application %(application_name)s does not allow user authentication."
-msgstr ""
+msgstr "Programmet %(application_name)s tillåter inte användarautentisering."
 
 #: canaille/templates/oidc/authorize.html:39
 #: canaille/templates/oidc/authorize.html:81
 #: canaille/templates/oidc/device.html:89
 #, python-format
 msgid "You are logged in as %(name)s"
-msgstr ""
+msgstr "Du är inloggad som %(name)s"
 
 #: canaille/templates/oidc/authorize.html:61
 #, python-format
 msgid "Read %(application_name)s's privacy policy :"
-msgstr ""
+msgstr "Läs integritetspolicyn för %(application_name)s:"
 
 #: canaille/templates/oidc/authorize.html:65
 #: canaille/templates/oidc/consent_list.html:99
 #: canaille/templates/oidc/trusted_list.html:97
 msgid "Policy"
-msgstr ""
+msgstr "Integritetspolicy"
 
 #: canaille/templates/oidc/authorize.html:70
 #, python-format
 msgid "Read %(application_name)s's terms of service :"
-msgstr ""
+msgstr "Läs användarvillkoren för %(application_name)s:"
 
 #: canaille/templates/oidc/authorize.html:88
 #: canaille/templates/oidc/device.html:97
 msgid "Deny"
-msgstr ""
+msgstr "Neka"
 
 #: canaille/templates/oidc/authorize.html:91
 msgid "Switch user"
-msgstr ""
+msgstr "Byt användare"
 
 #: canaille/templates/oidc/authorize.html:94
 #: canaille/templates/oidc/device.html:100
 msgid "Accept"
-msgstr ""
+msgstr "Godkänn"
 
 #: canaille/templates/oidc/client_add.html:20
 #: canaille/templates/oidc/client_add.html:70
 #: canaille/templates/oidc/client_list.html:45
 msgid "Add an application"
-msgstr ""
+msgstr "Lägg till ett program"
 
 #: canaille/templates/oidc/client_add.html:45
 msgid "Registration token"
-msgstr ""
+msgstr "Registreringstoken"
 
 #: canaille/templates/oidc/client_add.html:48
 msgid ""
 "This token can be used to register a new application through the OAuth "
 "2.0 Dynamic Client Registration Protocol."
 msgstr ""
+"Den här tokenen kan användas för att registrera ett nytt program med "
+"protokollet OAuth 2.0 Dynamic Client Registration."
 
 #: canaille/templates/oidc/client_add.html:49
 #: canaille/templates/oidc/client_edit.html:51
 msgid "Read more…"
-msgstr ""
+msgstr "Läs mer …"
 
 #: canaille/templates/oidc/client_add.html:56
 #: canaille/templates/oidc/client_edit.html:58
 #: canaille/templates/oidc/client_edit.html:117
 msgid "Renew"
-msgstr ""
+msgstr "Förnya"
 
 #: canaille/templates/oidc/client_add.html:77
 msgid "Create"
-msgstr ""
+msgstr "Skapa"
 
 #: canaille/templates/oidc/client_edit.html:22
 #: canaille/templates/oidc/client_edit.html:71
 msgid "Edit an application"
-msgstr ""
+msgstr "Redigera ett program"
 
 #: canaille/templates/oidc/client_edit.html:47
 msgid "Management token"
-msgstr ""
+msgstr "Hanteringstoken"
 
 #: canaille/templates/oidc/client_edit.html:50
 msgid ""
 "This token can be used to edit the application details through the OAuth "
 "2.0 Dynamic Client Registration Management Protocol."
 msgstr ""
+"Den här tokenen kan användas för att redigera programmets uppgifter med "
+"protokollet OAuth 2.0 Dynamic Client Registration Management."
 
 #: canaille/templates/oidc/client_edit.html:73
 msgid ""
 "The domain of this application is trusted and thus it bypasses user "
 "consent"
 msgstr ""
+"Programmets domän är betrodd och behöver därför inte begära användarens "
+"samtycke"
 
 #: canaille/templates/oidc/client_edit.html:75
 msgid "Trusted"
-msgstr ""
+msgstr "Betrodd"
 
 #: canaille/templates/oidc/client_edit.html:79
 msgid "This application cannot authenticate anymore until its secret is renewed"
-msgstr ""
+msgstr "Programmet kan inte autentisera sig förrän dess hemlighet har förnyats"
 
 #: canaille/templates/oidc/client_edit.html:81
 msgid "Expired secret"
-msgstr ""
+msgstr "Utgången hemlighet"
 
 #: canaille/templates/oidc/client_edit.html:89
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: canaille/templates/oidc/client_edit.html:99
 msgid "Issued at"
-msgstr ""
+msgstr "Utfärdad"
 
 #: canaille/templates/oidc/client_edit.html:112
 msgid "Secret"
-msgstr ""
+msgstr "Hemlighet"
 
 #: canaille/templates/oidc/client_edit.html:133
 msgid "New access token"
-msgstr ""
+msgstr "Ny åtkomsttoken"
 
 #: canaille/templates/oidc/client_edit.html:137
 msgid "Delete the client"
-msgstr ""
+msgstr "Ta bort klienten"
 
 #: canaille/templates/oidc/consent_list.html:25
 #: canaille/templates/oidc/consent_list.html:31
@@ -3256,188 +3535,188 @@ msgstr ""
 #: canaille/templates/oidc/trusted_list.html:27
 #: canaille/templates/oidc/trusted_list.html:33
 msgid "My consents"
-msgstr ""
+msgstr "Mina samtycken"
 
 #: canaille/templates/oidc/consent_list.html:36
 #: canaille/templates/oidc/trusted_list.html:38
 #: canaille/templates/oidc/trusted_list.html:47
 msgid "Pre-authorized applications"
-msgstr ""
+msgstr "Förhandsgodkända program"
 
 #: canaille/templates/oidc/consent_list.html:48
 msgid "Consult and revoke the authorization you gave to websites."
-msgstr ""
+msgstr "Visa och återkalla den behörighet du har gett till webbplatser."
 
 #: canaille/templates/oidc/consent_list.html:66
 msgid "From:"
-msgstr ""
+msgstr "Från:"
 
 #: canaille/templates/oidc/consent_list.html:69
 msgid "Revoked:"
-msgstr ""
+msgstr "Återkallad:"
 
 #: canaille/templates/oidc/consent_list.html:74
 msgid "Had access to:"
-msgstr ""
+msgstr "Hade åtkomst till:"
 
 #: canaille/templates/oidc/consent_list.html:76
 #: canaille/templates/oidc/trusted_list.html:75
 msgid "Has access to:"
-msgstr ""
+msgstr "Har åtkomst till:"
 
 #: canaille/templates/oidc/consent_list.html:114
 msgid "Restore access"
-msgstr ""
+msgstr "Återställ åtkomst"
 
 #: canaille/templates/oidc/consent_list.html:119
 #: canaille/templates/oidc/trusted_list.html:111
 msgid "Revoke access"
-msgstr ""
+msgstr "Återkalla åtkomst"
 
 #: canaille/templates/oidc/consent_list.html:129
 msgid "You did not authorize applications yet."
-msgstr ""
+msgstr "Du har inte godkänt några program än."
 
 #: canaille/templates/oidc/device.html:33
 msgid "Device authorized"
-msgstr ""
+msgstr "Enheten har godkänts"
 
 #: canaille/templates/oidc/device.html:37
 #, python-format
 msgid "You may now go back to %(name)s on your device."
-msgstr ""
+msgstr "Du kan nu återgå till %(name)s på enheten."
 
 #: canaille/templates/oidc/device.html:43
 msgid "Device authorization denied"
-msgstr ""
+msgstr "Enhetsauktorisering nekad"
 
 #: canaille/templates/oidc/device.html:47
 msgid "The authorization request has been denied. You may close this page."
-msgstr ""
+msgstr "Auktoriseringsbegäran har nekats. Du kan stänga sidan."
 
 #: canaille/templates/oidc/device.html:58
 #, python-format
 msgid "The device %(name)s is requesting access to:"
-msgstr ""
+msgstr "Enheten %(name)s begär åtkomst till:"
 
 #: canaille/templates/oidc/device.html:84
 msgid "Make sure this code matches the one displayed on your device."
-msgstr ""
+msgstr "Kontrollera att koden stämmer överens med den som visas på enheten."
 
 #: canaille/templates/oidc/device.html:110
 msgid "Authorize a device"
-msgstr ""
+msgstr "Auktorisera en enhet"
 
 #: canaille/templates/oidc/device.html:112
 msgid "Enter the code displayed on your device to authorize it."
-msgstr ""
+msgstr "Ange koden som visas på enheten för att auktorisera den."
 
 #: canaille/templates/oidc/form_post.html:12
 msgid "You are being redirected to the application."
-msgstr ""
+msgstr "Du skickas vidare till programmet."
 
 #: canaille/templates/oidc/form_post.html:20
 msgid "Redirecting"
-msgstr ""
+msgstr "Skickar vidare"
 
 #: canaille/templates/oidc/logout.html:19
 msgid "Do you want to log out?"
-msgstr ""
+msgstr "Vill du logga ut?"
 
 #: canaille/templates/oidc/logout.html:23
 #, python-format
 msgid "You are currently logged in as %(username)s."
-msgstr ""
+msgstr "Du är inloggad som %(username)s."
 
 #: canaille/templates/oidc/logout.html:25
 #, python-format
 msgid "The application %(client_name)s wants to disconnect your account."
-msgstr ""
+msgstr "Programmet %(client_name)s vill koppla från ditt konto."
 
 #: canaille/templates/oidc/logout.html:36
 msgid "Stay logged"
-msgstr ""
+msgstr "Fortsätt vara inloggad"
 
 #: canaille/templates/oidc/logout.html:39
 msgid "Logout"
-msgstr ""
+msgstr "Logga ut"
 
 #: canaille/templates/oidc/token_view.html:20
 #: canaille/templates/oidc/token_view.html:41
 msgid "Token details"
-msgstr ""
+msgstr "Tokenuppgifter"
 
 #: canaille/templates/oidc/partial/token_list.html:6
 #: canaille/templates/oidc/token_view.html:48
 msgid "Application"
-msgstr ""
+msgstr "Program"
 
 #: canaille/templates/oidc/partial/token_list.html:7
 #: canaille/templates/oidc/token_view.html:56
 msgid "Subject"
-msgstr ""
+msgstr "Ämne"
 
 #: canaille/templates/oidc/token_view.html:80
 msgid "Audience"
-msgstr ""
+msgstr "Mottagare"
 
 #: canaille/templates/oidc/token_view.html:94
 msgid "Issue date"
-msgstr ""
+msgstr "Utfärdandedatum"
 
 #: canaille/templates/oidc/token_view.html:98
 msgid "Access token expiration date"
-msgstr ""
+msgstr "Åtkomsttokenens utgångsdatum"
 
 #: canaille/templates/oidc/token_view.html:103
 #: canaille/templates/oidc/token_view.html:115
 msgid "This token has expired."
-msgstr ""
+msgstr "Den här tokenen har gått ut."
 
 #: canaille/templates/oidc/token_view.html:110
 msgid "Refresh token expiration date"
-msgstr ""
+msgstr "Uppdateringstokenens utgångsdatum"
 
 #: canaille/templates/oidc/token_view.html:122
 msgid "Revokation date"
-msgstr ""
+msgstr "Återkallandedatum"
 
 #: canaille/templates/oidc/token_view.html:128
 msgid "Revoke token"
-msgstr ""
+msgstr "Återkalla token"
 
 #: canaille/templates/oidc/token_view.html:131
 msgid "This token has not been revoked"
-msgstr ""
+msgstr "Den här tokenen har inte återkallats"
 
 #: canaille/templates/oidc/token_view.html:137
 msgid "Token type"
-msgstr ""
+msgstr "Tokentyp"
 
 #: canaille/templates/oidc/token_view.html:141
 msgid "Access token"
-msgstr ""
+msgstr "Åtkomsttoken"
 
 #: canaille/templates/oidc/token_view.html:152
 msgid "Refresh token"
-msgstr ""
+msgstr "Uppdateringstoken"
 
 #: canaille/templates/oidc/token_view.html:154
 msgid "No refresh token"
-msgstr ""
+msgstr "Ingen uppdateringstoken"
 
 #: canaille/templates/oidc/trusted_list.html:50
 msgid "Those applications automatically have authorizations to access you data."
-msgstr ""
+msgstr "De programmen har automatiskt behörighet att komma åt dina uppgifter."
 
 #: canaille/templates/oidc/trusted_list.html:65
 #: canaille/templates/oidc/trusted_list.html:70
 msgid "Trusted application"
-msgstr ""
+msgstr "Betrott program"
 
 #: canaille/templates/oidc/modals/delete-client.html:9
 msgid "Client deletion"
-msgstr ""
+msgstr "Borttagning av klient"
 
 #: canaille/templates/oidc/modals/delete-client.html:13
 #, python-format
@@ -3445,40 +3724,42 @@ msgid ""
 "Are you sure you want to delete the client %(client_name)s? This action "
 "is unrevokable and all the data about this client will be removed."
 msgstr ""
+"Vill du ta bort klienten %(client_name)s? Åtgärden kan inte ångras och alla "
+"uppgifter om klienten tas bort."
 
 #: canaille/templates/oidc/modals/revoke-token.html:9
 msgid "Token revokation"
-msgstr ""
+msgstr "Återkallande av token"
 
 #: canaille/templates/oidc/modals/revoke-token.html:13
 msgid "Are you sure you want to revoke this token? This action is unrevokable."
-msgstr ""
+msgstr "Vill du återkalla tokenen? Åtgärden kan inte ångras."
 
 #: canaille/templates/oidc/modals/revoke-token.html:21
 msgid "Revoke"
-msgstr ""
+msgstr "Återkalla"
 
 #: canaille/templates/oidc/partial/client_list.html:7
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: canaille/templates/oidc/partial/client_list.html:8
 #: canaille/templates/oidc/partial/token_list.html:8
 msgid "Created"
-msgstr ""
+msgstr "Skapad"
 
 #: canaille/templates/oidc/partial/client_list.html:17
 msgid "Application logo"
-msgstr ""
+msgstr "Programlogotyp"
 
 #: canaille/templates/oidc/partial/client_list.html:26
 msgid "This application is trusted"
-msgstr ""
+msgstr "Det här programmet är betrott"
 
 #: canaille/templates/oidc/partial/client_list.html:29
 msgid "The secret of this application has expired"
-msgstr ""
+msgstr "Programmets hemlighet har gått ut"
 
 #: canaille/templates/oidc/partial/token_list.html:5
 msgid "Token"
-msgstr ""
+msgstr "Token"
