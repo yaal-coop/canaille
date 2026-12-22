@@ -106,13 +106,17 @@ class MemoryBackend(Backend):
             states = self.index(model).values()
             return [model(**state) for state in states]
 
-        # get the ids from the attribute indexes
-        ids = {
-            id
-            for attribute, values in kwargs.items()
-            for value in model.serialize(listify(values))
-            for id in self.attribute_index(model, attribute).get(value, [])
-        }
+        # get the ids that match all the attributes from the attribute indexes
+        ids = set.intersection(
+            *(
+                {
+                    id
+                    for value in model.serialize(listify(values))
+                    for id in self.attribute_index(model, attribute).get(value, [])
+                }
+                for attribute, values in kwargs.items()
+            )
+        )
 
         # get the states from the ids
         states = [self.index(model)[id] for id in ids]

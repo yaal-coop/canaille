@@ -191,6 +191,17 @@ def test_fuzzy_unique_attribute(user, moderator, admin, backend):
     assert set(backend.fuzzy(models.User, "ack")) == {moderator}
 
 
+def test_query_multiple_filters(user, moderator, backend):
+    """Test that queries only return the instances that match all the filters."""
+    matching = backend.query(models.User, user_name=user.user_name, emails=user.emails)
+    assert list(matching) == [user]
+
+    other = backend.query(
+        models.User, user_name=user.user_name, emails=moderator.emails
+    )
+    assert not list(other)
+
+
 def test_fuzzy_with_filters(user, moderator, admin, foo_group, backend):
     """Test that fuzzy search only returns the instances that match the filters."""
     backend.reload(user)
